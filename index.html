@@ -1,22 +1,99 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>2027 流年风水罗盘 · 2027 Yearly Feng Shui Compass</title>
+  <meta name="theme-color" id="metaThemeColor" content="#090a0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 居家流年罗盘 · 丁未年九宫飞星</title>
   <style>
-    :root {
-      --bg: #0c0f14;
-      --surface: #151a22;
-      --surface-2: #1c232e;
-      --border: rgba(212, 175, 55, 0.24);
-      --gold: #d4af37;
-      --gold-light: #f3d778;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --danger: #ef4444;
-      --good: #22c55e;
-      --warn: #f59e0b;
+    /* ============================================================
+       THREE MUSEUM-GRADE THEMES (Obsidian / Song Porcelain / Mineral)
+       ============================================================ */
+    :root,
+    [data-theme="obsidian"] {
+      --bg-canvas: #090a0d;
+      --bg-surface: #12141a;
+      --bg-dial: #0e1015;
+      --bg-elevated: #1a1d26;
+      --border-hairline: rgba(212, 184, 122, 0.14);
+      --border-strong: rgba(212, 184, 122, 0.36);
+      --text-primary: #f3efe6;
+      --text-secondary: #9699a3;
+      --text-muted: #5b5f6b;
+      --accent-gold: #d4b475;
+      --accent-gold-soft: rgba(212, 180, 117, 0.12);
+      --accent-gold-ink: #0a0b0e;
+      --sem-good: #3fb984;
+      --sem-good-bg: rgba(63, 185, 132, 0.13);
+      --sem-warn: #d98245;
+      --sem-warn-bg: rgba(217, 130, 69, 0.14);
+      --sem-bad: #d94f4f;
+      --sem-bad-bg: rgba(217, 79, 79, 0.14);
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.42);
+      --dial-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 184, 122, 0.18);
+      --nav-bg: rgba(12, 14, 19, 0.86);
+      --spotlight: rgba(212, 180, 117, 0.11);
+      --center-hub-bg: #0c0e13;
+      --reticle: rgba(243, 239, 230, 0.12);
+      --is-mineral: 0;
+    }
+
+    [data-theme="porcelain"] {
+      --bg-canvas: #f5f1e8;
+      --bg-surface: #fcf9f2;
+      --bg-dial: #faf7f0;
+      --bg-elevated: #efe9dc;
+      --border-hairline: rgba(44, 40, 34, 0.10);
+      --border-strong: rgba(154, 116, 50, 0.36);
+      --text-primary: #1e1d1a;
+      --text-secondary: #6b665c;
+      --text-muted: #9e978b;
+      --accent-gold: #9a7432;
+      --accent-gold-soft: rgba(154, 116, 50, 0.10);
+      --accent-gold-ink: #fcf9f2;
+      --sem-good: #267358;
+      --sem-good-bg: rgba(38, 115, 88, 0.11);
+      --sem-warn: #b86425;
+      --sem-warn-bg: rgba(184, 100, 37, 0.11);
+      --sem-bad: #b83834;
+      --sem-bad-bg: rgba(184, 56, 52, 0.11);
+      --card-shadow: 0 6px 24px rgba(30, 29, 26, 0.06);
+      --dial-shadow: 0 18px 42px rgba(30, 29, 26, 0.10), 0 0 0 1px rgba(154, 116, 50, 0.22);
+      --nav-bg: rgba(252, 249, 242, 0.88);
+      --spotlight: rgba(154, 116, 50, 0.10);
+      --center-hub-bg: #fcf9f2;
+      --reticle: rgba(30, 29, 26, 0.10);
+      --is-mineral: 0;
+    }
+
+    [data-theme="mineral"] {
+      --bg-canvas: #121110;
+      --bg-surface: #1c1a17;
+      --bg-dial: #171512;
+      --bg-elevated: #26231e;
+      --border-hairline: rgba(212, 175, 106, 0.18);
+      --border-strong: rgba(216, 178, 92, 0.42);
+      --text-primary: #f4efe4;
+      --text-secondary: #a39b8b;
+      --text-muted: #6e675c;
+      --accent-gold: #d8b25c;
+      --accent-gold-soft: rgba(216, 178, 92, 0.13);
+      --accent-gold-ink: #14120f;
+      --sem-good: #4e9f72;
+      --sem-good-bg: rgba(78, 159, 114, 0.15);
+      --sem-warn: #d48a3b;
+      --sem-warn-bg: rgba(212, 138, 59, 0.15);
+      --sem-bad: #c8433b;
+      --sem-bad-bg: rgba(200, 67, 59, 0.15);
+      --card-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.04), 0 12px 32px rgba(0, 0, 0, 0.45);
+      --dial-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(216, 178, 92, 0.24);
+      --nav-bg: rgba(20, 18, 15, 0.88);
+      --spotlight: rgba(216, 178, 92, 0.13);
+      --center-hub-bg: #151310;
+      --reticle: rgba(244, 239, 228, 0.12);
+      --is-mineral: 1;
     }
 
     * {
@@ -27,174 +104,195 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at 50% 0%, #1a2130 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "PingFang SC", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans SC", sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.28s ease, color 0.28s ease;
     }
 
-    .app {
-      max-width: 560px;
+    .serif {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", Georgia, serif;
+    }
+
+    .shell {
+      max-width: 480px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));
+      min-height: 100vh;
     }
 
-    /* Header */
-    .header {
+    /* Compact Header (48px) */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      height: 44px;
+      margin-bottom: 10px;
     }
 
     .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #f8e399, #d4af37, #f5d67b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       margin: 0;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
+      font-size: 1.08rem;
+      font-weight: 600;
       letter-spacing: 0.05em;
-    }
-
-    .header-actions {
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .pill-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+    .brand-year {
+      font-size: 0.68rem;
       font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ghost-icon-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .pill-btn:hover {
-      border-color: var(--gold);
-      background: var(--surface-2);
+    .ghost-icon-btn:hover,
+    .ghost-icon-btn:active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
     }
 
-    /* Status & Live Readout Bar */
-    .hud-card {
-      background: rgba(21, 26, 34, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    .ghost-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
-    .heading-block {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .heading-deg {
-      font-size: 2rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      color: var(--gold-light);
-    }
-
-    .heading-dir {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .star-summary {
-      text-align: right;
-      display: flex;
+    /* Views */
+    .view {
+      display: none;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
+      gap: 12px;
+      animation: fadeSlide 0.2s ease;
     }
 
-    .star-name-row {
+    .view.active {
       display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Goal Finder Strip (Zero Emojis, 1.5px Stroke SVGs) */
+    .goal-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+
+    .goal-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .goal-chip {
+      appearance: none;
+      flex-shrink: 0;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.98rem;
-      font-weight: 700;
+      transition: all 0.18s ease;
     }
 
-    .badge {
-      display: inline-flex;
+    .goal-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .goal-chip.active {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border-color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Guided Turn Micro-Banner */
+    .turn-banner {
+      display: none;
       align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--accent-gold);
     }
 
-    .badge-great {
-      background: rgba(34, 197, 94, 0.18);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.4);
+    .turn-banner.show {
+      display: flex;
     }
 
-    .badge-good {
-      background: rgba(250, 204, 21, 0.16);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.4);
+    .turn-banner.aligned {
+      background: var(--sem-good-bg);
+      border-color: var(--sem-good);
+      color: var(--sem-good);
     }
 
-    .badge-warn {
-      background: rgba(249, 115, 22, 0.18);
-      color: #fb923c;
-      border: 1px solid rgba(251, 146, 60, 0.4);
+    .turn-clear {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 0.74rem;
+      opacity: 0.78;
+      cursor: pointer;
+      padding: 2px 6px;
     }
 
-    .badge-bad {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-      border: 1px solid rgba(248, 113, 113, 0.45);
-    }
-
-    .star-range {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Compass Stage */
-    .compass-stage {
+    /* Horological Dial Stage */
+    .dial-stage {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      margin: 2px auto;
+      max-width: 316px;
+      margin: 4px auto 2px;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -203,46 +301,21 @@
       touch-action: none;
     }
 
-    /* Fixed top sighting pointer */
-    .lubber-line {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .lubber-arrow {
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 16px solid #ef4444;
-      filter: drop-shadow(0 2px 6px rgba(239, 68, 68, 0.8));
-    }
-
-    .lubber-beam {
-      width: 2px;
-      height: 22px;
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.95), rgba(239, 68, 68, 0));
-    }
-
-    .compass-svg-wrap {
+    .wheel-shell {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      box-shadow:
-        0 0 0 3px rgba(212, 175, 55, 0.5),
-        0 0 36px rgba(212, 175, 55, 0.14),
-        0 18px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--dial-shadow);
+      background: var(--bg-dial);
       cursor: grab;
+      transition: box-shadow 0.28s ease;
     }
 
-    .compass-svg-wrap:active {
+    .wheel-shell.aligned {
+      box-shadow: 0 0 0 1.5px var(--sem-good), 0 0 34px rgba(63, 185, 132, 0.25), var(--dial-shadow);
+    }
+
+    .wheel-shell:active {
       cursor: grabbing;
     }
 
@@ -252,371 +325,686 @@
       display: block;
     }
 
-    #dialGroup {
-      transform-origin: 300px 300px;
+    #dialRotor {
+      transform-origin: 180px 180px;
       will-change: transform;
     }
 
-    .sector-group {
-      cursor: pointer;
+    .dial-subhint {
+      text-align: center;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      min-height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    /* Controls Bar */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .dial-subhint.warn {
+      color: var(--sem-warn);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .live-dot.on {
+      background: var(--sem-good);
+      box-shadow: 0 0 8px var(--sem-good);
+    }
+
+    .live-dot.locked {
+      background: var(--sem-bad);
+    }
+
+    /* Floating Action Row */
+    .action-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .btn-primary {
+    .cta-primary {
       appearance: none;
-      border: 1px solid rgba(243, 215, 120, 0.5);
-      background: linear-gradient(135deg, #d4af37, #a88218);
-      color: #111318;
-      font-weight: 700;
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
       font-size: 0.86rem;
-      padding: 11px 14px;
-      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, filter 0.18s ease;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.16s ease, background 0.2s ease;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-primary:active {
+    .cta-primary:active {
       transform: scale(0.98);
     }
 
-    .btn-primary.live {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      border-color: rgba(134, 239, 172, 0.5);
-      color: #052e16;
+    .cta-primary.live {
+      background: var(--sem-good);
+      color: #071911;
     }
 
-    .btn-secondary {
+    .cta-primary svg,
+    .circle-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .circle-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 11px 14px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: var(--surface-2);
+    .circle-btn:active {
+      transform: scale(0.96);
     }
 
-    .btn-secondary.locked {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: #f59e0b;
-      color: #fcd34d;
+    .circle-btn.active {
+      border-color: var(--sem-warn);
+      background: var(--sem-warn-bg);
+      color: var(--sem-warn);
     }
 
-    /* Manual Slider & Sensor Status */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    /* Active Verdict Card (Above the Fold, Zero Jargon First) */
+    .verdict-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .verdict-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .verdict-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .verdict-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .sem-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .sem-pill.good { background: var(--sem-good-bg); color: var(--sem-good); }
+    .sem-pill.warn { background: var(--sem-warn-bg); color: var(--sem-warn); }
+    .sem-pill.bad { background: var(--sem-bad-bg); color: var(--sem-bad); }
+
+    .verdict-headline {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .lore-tag {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .verdict-summary {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Clean Accent-Bar Do/Dont Split (No Harsh Box Borders) */
+    .split-advice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .advice-col {
+      padding-left: 10px;
+      border-left: 2px solid var(--sem-good);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .advice-col.dont {
+      border-left-color: var(--sem-bad);
+    }
+
+    .advice-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--sem-good);
+      letter-spacing: 0.03em;
+    }
+
+    .advice-col.dont .advice-label {
+      color: var(--sem-bad);
+    }
+
+    .advice-body {
+      font-size: 0.78rem;
+      line-height: 1.52;
+      color: var(--text-primary);
+    }
+
+    .lore-drawer {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lore-drawer.open {
+      display: flex;
+    }
+
+    /* Tab 2: My Home Audit */
+    .audit-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-cell {
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .stat-val.good { color: var(--sem-good); }
+    .stat-val.bad { color: var(--sem-bad); }
+
+    .stat-lbl {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .room-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .status-row {
+    .room-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .room-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
     }
 
-    .status-dot-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .room-title {
+      font-size: 0.92rem;
       font-weight: 600;
-      color: var(--text);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #9ca3af;
-      display: inline-block;
-    }
-
-    .dot.live {
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    .dot.manual {
-      background: #f59e0b;
-    }
-
-    .dot.locked {
-      background: #ef4444;
-    }
-
-    .accuracy-warn {
-      font-size: 0.75rem;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 7px 10px;
-      display: none;
-    }
-
-    .accuracy-warn.show {
-      display: block;
-    }
-
-    .slider-row {
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+
+    .text-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .text-btn:hover {
+      color: var(--sem-bad);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-hairline);
+      border-radius: 16px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    /* Tab 3: 2027 Guide */
+    .lichun-note {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+
+    .center-palace {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      flex: 1;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border-color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .slider-row.hidden {
-      display: none;
+    .guide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .slider-label {
+    .locate-link {
+      appearance: none;
+      align-self: flex-start;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-hairline);
+      padding: 6px 16px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.69rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .nav-count {
+      position: absolute;
+      top: 1px;
+      right: calc(50% - 20px);
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      font-size: 0.62rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-count.show {
+      display: inline-flex;
+    }
+
+    /* Bottom Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .close-x {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-copy {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .step-copy strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-opt {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 10px 6px;
       font-size: 0.76rem;
-      color: var(--muted);
-      white-space: nowrap;
-      min-width: 76px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-opt.active {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .slider-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
     }
 
     input[type="range"] {
       flex: 1;
-      accent-color: var(--gold);
-      height: 6px;
+      accent-color: var(--accent-gold);
       cursor: pointer;
     }
 
-    .mini-reset-btn {
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .calib-toggle {
-      appearance: none;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.75rem;
-      padding: 2px 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .calib-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .calib-box.hidden {
-      display: none;
-    }
-
-    .quick-dirs {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-    }
-
-    .qdir-btn {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: var(--surface-2);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 2px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .qdir-btn:hover {
-      color: var(--text);
-      border-color: var(--gold);
-    }
-
-    .qdir-btn.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold-light);
-    }
-
-    /* Active Sector Detail */
-    .detail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .detail-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .detail-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .star-chip {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.82rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .detail-desc {
-      font-size: 0.82rem;
-      line-height: 1.55;
-      color: #d1d5db;
-      margin: 0;
-    }
-
-    /* Tabs for 8-Sector Reference */
-    .accordion-toggle {
-      appearance: none;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .sector-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .sector-list.hidden {
-      display: none;
-    }
-
-    .sector-item {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .sector-item:hover {
-      border-color: var(--gold);
-    }
-
-    .sector-item.active {
-      border-color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-    }
-
-    .sector-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .sector-item-mid {
-      font-size: 0.78rem;
-      color: var(--gold-light);
+    .tag-btn.active {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border-color: var(--accent-gold);
       font-weight: 600;
     }
 
-    .sector-item-bot {
-      font-size: 0.7rem;
-      color: var(--muted);
+    .input-box {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      outline: none;
     }
 
-    /* Toast */
+    .input-box:focus {
+      border-color: var(--accent-gold);
+    }
+
     .toast {
       position: fixed;
-      bottom: 24px;
+      top: calc(14px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(20, 25, 34, 0.96);
-      border: 1px solid var(--gold);
-      color: var(--text);
-      padding: 10px 16px;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 50;
-      max-width: 92vw;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      max-width: 90vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
     }
 
     .toast.show {
@@ -624,181 +1012,323 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .hint-box {
-      font-size: 0.74rem;
-      line-height: 1.5;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    @media (max-width: 400px) {
-      .heading-deg {
-        font-size: 1.7rem;
-      }
-      .sector-list {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 360px) {
+      .split-advice { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand">
-        <h1 class="brand-title" id="appTitle">2027 流年风水罗盘</h1>
-        <span class="brand-sub" id="appSub">丁未年九宫飞星 · 2027 YEARLY FENG SHUI COMPASS</span>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="pill-btn" id="langBtn">EN</button>
+  <div class="shell">
+    <!-- Compact Top Bar -->
+    <header class="topbar">
+      <h1 class="brand-title serif">
+        <span id="appTitle">居家流年罗盘</span>
+        <span class="brand-year">2027 丁未</span>
+      </h1>
+      <div class="top-actions">
+        <button type="button" class="ghost-icon-btn" id="themeBtn" aria-label="切换主题风格">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span id="themeBtnText">黑金</span>
+        </button>
+        <button type="button" class="ghost-icon-btn" id="helpBtn" aria-label="新手教程">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span id="helpBtnText">怎么测</span>
+        </button>
+        <button type="button" class="ghost-icon-btn" id="langBtn">EN</button>
       </div>
     </header>
 
-    <!-- Live Heading HUD -->
-    <section class="hud-card" aria-live="polite">
-      <div class="heading-block">
-        <span class="heading-deg" id="headingDeg">0°</span>
-        <span class="heading-dir" id="headingDir">北 N</span>
+    <!-- TAB 1: COMPASS -->
+    <main class="view active" id="viewCompass">
+      <!-- Goal Finder Pills (Crisp Minimal SVGs, Zero Emojis) -->
+      <div class="goal-strip" id="goalStrip"></div>
+
+      <!-- Guided Turn Prompt -->
+      <div class="turn-banner" id="turnBanner" aria-live="polite">
+        <span id="turnBannerText"></span>
+        <button type="button" class="turn-clear" id="turnClearBtn">取消</button>
       </div>
-      <div class="star-summary">
-        <div class="star-name-row">
-          <span id="hudStarName">五黄星 (5)</span>
-          <span class="badge badge-bad" id="hudRating">大凶位</span>
-        </div>
-        <span class="star-range" id="hudRange">337.6° - 22.5°</span>
-      </div>
-    </section>
 
-    <!-- Interactive Feng Shui Compass Wheel -->
-    <section class="compass-stage" id="compassStage">
-      <div class="lubber-line" aria-hidden="true">
-        <div class="lubber-arrow"></div>
-        <div class="lubber-beam"></div>
-      </div>
-      <div class="compass-svg-wrap" id="compassWrap" title="可拖动旋转罗盘">
-        <svg id="compassSvg" viewBox="0 0 600 600" role="img" aria-label="2027 流年风水罗盘">
-          <defs>
-            <radialGradient id="goldBezel" cx="50%" cy="50%" r="50%">
-              <stop offset="86%" stop-color="#f6df8c" />
-              <stop offset="93%" stop-color="#b8891d" />
-              <stop offset="97%" stop-color="#f5df8e" />
-              <stop offset="100%" stop-color="#7c590c" />
-            </radialGradient>
-            <radialGradient id="centerBezel" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#6b3fa0" />
-              <stop offset="55%" stop-color="#3c1f63" />
-              <stop offset="100%" stop-color="#1b0d30" />
-            </radialGradient>
-            <radialGradient id="glassShine" cx="35%" cy="28%" r="65%">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
-              <stop offset="45%" stop-color="rgba(255,255,255,0.04)" />
-              <stop offset="100%" stop-color="rgba(0,0,0,0.22)" />
-            </radialGradient>
-          </defs>
+      <!-- Horological Astrolabe Compass Dial -->
+      <section class="dial-stage">
+        <div class="wheel-shell" id="compassWrap" title="可拖动旋转罗盘">
+          <svg id="compassSvg" viewBox="0 0 360 360" role="img" aria-label="2027 丁未年九宫飞星罗盘">
+            <defs>
+              <radialGradient id="spotlightGrad" cx="50%" cy="0%" r="100%">
+                <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.16" />
+                <stop offset="85%" stop-color="var(--accent-gold)" stop-opacity="0.01" />
+                <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="arcGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-          <!-- Outer Gold Bezel -->
-          <circle cx="300" cy="300" r="296" fill="url(#goldBezel)" />
-          <circle cx="300" cy="300" r="287" fill="#18181b" />
+            <!-- Fixed 12 O'clock 45-degree Spotlight Wedge -->
+            <path d="M 180 180 L 112 16 A 176 176 0 0 1 248 16 Z" fill="url(#spotlightGrad)" pointer-events="none" />
 
-          <!-- Rotating Compass Dial -->
-          <g id="dialGroup">
-            <g id="sectorsLayer"></g>
-            <g id="ticksLayer"></g>
-          </g>
-
-          <!-- Fixed Center Mini Compass Housing -->
-          <g id="centerHub">
-            <circle cx="300" cy="300" r="56" fill="url(#centerBezel)" stroke="#d4af37" stroke-width="2.5" />
-            <circle cx="300" cy="300" r="45" fill="#12141a" stroke="#64748b" stroke-width="1" />
-            <!-- Rotating mini-compass inner ring synced with dial -->
-            <g id="miniDialGroup" style="transform-origin: 300px 300px;">
-              <text x="300" y="268" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="800">N</text>
-              <text x="300" y="340" text-anchor="middle" fill="#e5e7eb" font-size="10" font-weight="700">S</text>
-              <text x="334" y="304" text-anchor="middle" fill="#e5e7eb" font-size="10" font-weight="700">E</text>
-              <text x="266" y="304" text-anchor="middle" fill="#e5e7eb" font-size="10" font-weight="700">W</text>
-              <!-- Magnetic needle pointing North on dial -->
-              <polygon points="300,272 295,300 305,300" fill="#4ade80" />
-              <polygon points="300,328 295,300 305,300" fill="#cbd5e1" />
+            <!-- Rotating Astrolabe Rotor -->
+            <g id="dialRotor">
+              <g id="mineralFillsLayer"></g>
+              <g id="rimArcsLayer"></g>
+              <g id="ringsAndTicksLayer"></g>
+              <g id="labelsLayer"></g>
             </g>
-            <!-- Crosshair & Center Pivot -->
-            <line x1="300" y1="256" x2="300" y2="262" stroke="#ef4444" stroke-width="2" />
-            <circle cx="300" cy="300" r="4.5" fill="#f3d778" stroke="#111" stroke-width="1.2" />
-            <circle cx="300" cy="300" r="45" fill="url(#glassShine)" pointer-events="none" />
-          </g>
-        </svg>
-      </div>
-    </section>
 
-    <!-- Primary Action Buttons -->
-    <section class="controls-grid">
-      <button type="button" class="btn-primary" id="sensorBtn">
-        <span id="sensorBtnIcon">🧭</span>
-        <span id="sensorBtnText">开启手机传感器</span>
-      </button>
-      <button type="button" class="btn-secondary" id="lockBtn">
-        <span id="lockBtnIcon">🔓</span>
-        <span id="lockBtnText">锁定方位</span>
-      </button>
-    </section>
+            <!-- Fixed 12 O'Clock Precision Chamfered Gold Index -->
+            <g id="lubberIndex" pointer-events="none">
+              <polygon points="180,3 184,8 180,13 176,8" fill="var(--accent-gold)" />
+              <line x1="180" y1="13" x2="180" y2="27" stroke="var(--accent-gold)" stroke-width="1.8" stroke-linecap="round" />
+            </g>
 
-    <!-- Sensor Status & Manual Simulation Controls -->
-    <section class="panel">
-      <div class="status-row">
-        <span class="status-dot-wrap">
-          <span class="dot manual" id="statusDot"></span>
-          <span id="statusText">手动模拟模式</span>
-        </span>
-        <span id="sensorSourceText">拖动罗盘或滑动调节</span>
-      </div>
+            <!-- Fixed Center Digital Complication Hub (Replaces Redundant Top Card!) -->
+            <g id="centerHub" pointer-events="none">
+              <circle cx="180" cy="180" r="46" fill="var(--center-hub-bg)" stroke="var(--border-strong)" stroke-width="1" />
+              <!-- Subtle Flatness Reticle -->
+              <circle cx="180" cy="180" r="36" fill="none" stroke="var(--reticle)" stroke-width="0.7" stroke-dasharray="2 3" />
+              <line x1="168" y1="180" x2="192" y2="180" stroke="var(--reticle)" stroke-width="0.6" />
+              <line x1="180" y1="168" x2="180" y2="192" stroke="var(--reticle)" stroke-width="0.6" />
+              <!-- Live Tilt Bubble -->
+              <circle id="tiltBubble" cx="180" cy="180" r="3" fill="var(--accent-gold)" opacity="0.55" />
+              <!-- Live Degree & Direction -->
+              <text id="hubDeg" x="180" y="177" text-anchor="middle" dominant-baseline="middle" fill="var(--text-primary)" font-size="23" font-weight="300" style="font-variant-numeric: tabular-nums;">0°</text>
+              <text id="hubDir" x="180" y="198" text-anchor="middle" dominant-baseline="middle" fill="var(--accent-gold)" font-size="10.5" font-weight="600" letter-spacing="1.2">正北 N</text>
+            </g>
+          </svg>
+        </div>
+      </section>
 
-      <div class="accuracy-warn" id="accuracyWarn"></div>
-
-      <div class="slider-row" id="manualSliderRow">
-        <span class="slider-label" id="manualLabel">手动角度</span>
-        <input type="range" id="angleSlider" min="0" max="359" step="1" value="0" aria-label="手动调节方位角度" />
+      <!-- Whisper-quiet Status Line -->
+      <div class="dial-subhint" id="statusLine">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="statusText">拖动罗盘预览 · 点击下方开启实景感应</span>
       </div>
 
-      <div class="quick-dirs" id="quickDirs"></div>
+      <!-- Sleek Floating Action Row -->
+      <section class="action-row">
+        <button type="button" class="cta-primary" id="sensorBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span id="sensorBtnText">开启实景罗盘</span>
+        </button>
+        <button type="button" class="circle-btn" id="lockBtn" aria-label="锁定方位" title="锁定方位">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+        <button type="button" class="circle-btn" id="saveRoomBtn" aria-label="记下此方位" title="记下此方位">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button type="button" class="circle-btn" id="tuneBtn" aria-label="角度微调与主题" title="微调与校准">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
+      </section>
 
-      <button type="button" class="calib-toggle" id="calibToggleBtn" aria-expanded="false">
-        <span id="calibToggleLabel">校准与微调（偏移 0°）</span>
-        <span id="calibToggleArrow">▼</span>
+      <!-- Active Sector Verdict Card (Immediately Visible Above the Fold!) -->
+      <section class="verdict-card" aria-live="polite">
+        <div class="verdict-top">
+          <div class="verdict-left">
+            <div class="verdict-badges">
+              <span class="sem-pill bad" id="verdictPill">大凶 · 宜静避动</span>
+              <span style="font-size:0.72rem;color:var(--text-muted);" id="verdictRange">337.6° - 22.5°</span>
+            </div>
+            <div class="verdict-headline" id="verdictHeadline">正北 · 避动土位</div>
+          </div>
+          <button type="button" class="lore-tag" id="loreToggleBtn">五黄星 · 5 ▾</button>
+        </div>
+
+        <p class="verdict-summary" id="verdictSummary"></p>
+
+        <div class="split-advice">
+          <div class="advice-col">
+            <span class="advice-label" id="doLabel">宜这样做</span>
+            <span class="advice-body" id="doBody"></span>
+          </div>
+          <div class="advice-col dont">
+            <span class="advice-label" id="dontLabel">忌这样做</span>
+            <span class="advice-body" id="dontBody"></span>
+          </div>
+        </div>
+
+        <div class="lore-drawer" id="loreDrawer">
+          <div id="loreElement"></div>
+          <div id="loreColors"></div>
+          <div id="lorePeriod9"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: MY HOME AUDIT -->
+    <main class="view" id="viewHome">
+      <section class="audit-hero">
+        <div>
+          <div class="serif" style="font-size:1.02rem;font-weight:600;color:var(--text-primary);" id="homeTitle">我的 2027 家居方位本</div>
+          <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px;" id="homeSub">站在客厅正中面对各房间，点击罗盘页「书签」按钮即可记录</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-cell">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-lbl" id="statTotalLbl">已记录</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val good" id="statGood">0</div>
+            <div class="stat-lbl" id="statGoodLbl">落在吉位</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val bad" id="statBad">0</div>
+            <div class="stat-lbl" id="statBadLbl">需静守避坑</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="cta-primary" style="height:40px;font-size:0.82rem;" id="goTagRoomBtn">去罗盘标记房间</button>
+          <button type="button" class="ghost-icon-btn" style="border:1px solid var(--border-hairline);height:40px;padding:0 14px;" id="copyReportBtn">复制报告</button>
+        </div>
+      </section>
+
+      <section class="room-list" id="roomList"></section>
+    </main>
+
+    <!-- TAB 3: 2027 AUTHORITATIVE GUIDE -->
+    <main class="view" id="viewGuide">
+      <div class="lichun-note" id="lichunNote">
+        <strong>生效时间：</strong>2027 丁未年流年飞星自 <strong>2027 年 2 月 4 日 09:46 立春</strong>起生效。今年流年盘与下元九运运盘完全重叠（双星叠临），吉者更吉、凶者更需静守。
+      </div>
+
+      <section class="center-palace">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong class="serif" style="font-size:0.95rem;color:var(--text-primary);" id="centerTitle">中宫（屋宅正中央）· 九紫右弼星 (#9)</strong>
+          <span class="sem-pill good" id="centerBadge">九运第一大吉</span>
+        </div>
+        <p style="margin:0;font-size:0.79rem;line-height:1.55;color:var(--text-secondary);" id="centerDesc">
+          2027 双九叠临中宫，为下元九运（2024–2043）当旺第一大吉星，主喜庆、旺财、名气与晋升（五行属火）。
+        </p>
+        <div class="split-advice">
+          <div class="advice-col">
+            <span class="advice-label" id="centerDoLbl">宜这样做</span>
+            <span class="advice-body" id="centerDo">保持客厅中央明亮开阔常走动；宜绿植、暖光灯或红/紫色点缀（木生火、火助火）。</span>
+          </div>
+          <div class="advice-col dont">
+            <span class="advice-label" id="centerDontLbl">忌这样做</span>
+            <span class="advice-body" id="centerDont">忌昏暗堆杂物；忌摆放大型鱼缸、流动水景或大面积黑蓝色（水克火）。</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-pills" id="guideFilters">
+        <button type="button" class="filter-pill active" data-filter="all" id="filterAll">全部八方 (8)</button>
+        <button type="button" class="filter-pill" data-filter="good" id="filterGood">吉位催旺 (3)</button>
+        <button type="button" class="filter-pill" data-filter="bad" id="filterBad">凶位静守 (5)</button>
+      </div>
+
+      <section class="guide-list" id="guideList"></section>
+    </main>
+  </div>
+
+  <!-- Translucent Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="主导航">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="compass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span id="navCompass">测方位</span>
       </button>
+      <button type="button" class="nav-btn" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="navHome">我家记录</span>
+        <span class="nav-count" id="homeCount">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span id="navGuide">2027 指南</span>
+      </button>
+    </div>
+  </nav>
 
-      <div class="calib-box hidden" id="calibBox">
-        <div class="slider-row">
-          <span class="slider-label" id="offsetLabel">校准偏移 0°</span>
-          <input type="range" id="offsetSlider" min="-30" max="30" step="1" value="0" aria-label="磁偏角校准偏移" />
-          <button type="button" class="mini-reset-btn" id="resetOffsetBtn">归零</button>
+  <!-- Sheet 1: 30s Beginner Tutorial -->
+  <div class="backdrop" id="helpModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title serif" id="helpTitle">30 秒学会测家里方位</h2>
+        <button type="button" class="close-x" data-close="helpModal">×</button>
+      </div>
+      <div class="step-row">
+        <span class="step-badge">1</span>
+        <div class="step-copy" id="step1">
+          <strong>站到客厅（或房间）正中央</strong>
+          方位是相对中心点算的。测整间屋子就站客厅中央，测单间卧室就站卧室中央，不要走到墙角里测。
         </div>
       </div>
-
-      <div class="hint-box" id="hintBox">
-        提示：请将手机平放（屏幕朝上），手机顶部指向的方向即上方红箭头所指的方位。若与自带指南针有轻微偏差，请做 8 字形晃动校准或远离金属/磁铁手机壳。
-      </div>
-    </section>
-
-    <!-- Active Sector Detail -->
-    <section class="detail-card" id="detailCard">
-      <div class="detail-head">
-        <div class="detail-title">
-          <span class="star-chip" id="detailChip">5</span>
-          <span id="detailTitle">正北 · 五黄星</span>
+      <div class="step-row">
+        <span class="step-badge">2</span>
+        <div class="step-copy" id="step2">
+          <strong>手机放平，点「开启实景罗盘」</strong>
+          屏幕朝上水平托在胸前，远离铁门、路由器、电视与磁吸手机壳。圆心小光点在虚线圈内代表已放平。
         </div>
-        <span class="badge badge-bad" id="detailStars">★★★★★</span>
       </div>
-      <p class="detail-desc" id="detailDesc"></p>
-    </section>
+      <div class="step-row">
+        <span class="step-badge">3</span>
+        <div class="step-copy" id="step3">
+          <strong>原地慢慢转身，看顶部金色指针</strong>
+          顶部金色指针照亮的就是你正前方的方位。点上方「找财位 / 找文昌」等按钮，页面会直接提示往左或往右转。
+        </div>
+      </div>
+      <button type="button" class="cta-primary" data-close="helpModal" id="helpOkBtn">明白了，开始测位</button>
+    </div>
+  </div>
 
-    <!-- Expandable All 8 Sectors Reference -->
-    <section>
-      <button type="button" class="accordion-toggle" id="toggleAllBtn" aria-expanded="false">
-        <span id="toggleAllLabel">查看 2027 全部八方位飞星一览</span>
-        <span id="toggleAllArrow">▼</span>
-      </button>
-      <div class="sector-list hidden" id="sectorList"></div>
-    </section>
+  <!-- Sheet 2: Save Room Spot -->
+  <div class="backdrop" id="saveModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title serif" id="saveTitle">记下正前方的区域</h2>
+        <button type="button" class="close-x" data-close="saveModal">×</button>
+      </div>
+      <div style="font-size:0.82rem;color:var(--text-secondary);" id="savePreview"></div>
+      <div class="tag-grid" id="presetTags"></div>
+      <input type="text" class="input-box" id="roomNameInput" placeholder="或输入自定义名称（如：书房电脑桌）" maxlength="20" />
+      <button type="button" class="cta-primary" id="confirmSaveBtn">保存到「我家记录」</button>
+    </div>
+  </div>
+
+  <!-- Sheet 3: Theme, Manual Angle & Calibration -->
+  <div class="backdrop" id="tuneModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tuneTitle">
+      <div class="sheet-head">
+        <h2 class="sheet-title serif" id="tuneTitle">外观风格与角度微调</h2>
+        <button type="button" class="close-x" data-close="tuneModal">×</button>
+      </div>
+
+      <div style="font-size:0.75rem;color:var(--text-secondary);" id="themePickLabel">罗盘配色主题</div>
+      <div class="theme-grid" id="themeGrid">
+        <button type="button" class="theme-opt active" data-set-theme="obsidian">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#0e1015 55%,#d4b475 100%);"></span>
+          <span id="thObsidian">黑金星盘</span>
+        </button>
+        <button type="button" class="theme-opt" data-set-theme="porcelain">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#f5f1e8 55%,#9a7432 100%);"></span>
+          <span id="thPorcelain">雅致宣纸</span>
+        </button>
+        <button type="button" class="theme-opt" data-set-theme="mineral">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#25703a 33%,#c9a44c 66%,#b8423b 100%);"></span>
+          <span id="thMineral">矿物传统</span>
+        </button>
+      </div>
+
+      <div class="slider-line">
+        <span id="manualAngleLbl" style="min-width:86px;">模拟角度 0°</span>
+        <input type="range" id="angleSlider" min="0" max="359" step="1" value="0" aria-label="手动模拟角度" />
+      </div>
+
+      <div class="slider-line">
+        <span id="offsetLbl" style="min-width:86px;">校准偏移 0°</span>
+        <input type="range" id="offsetSlider" min="-30" max="30" step="1" value="0" aria-label="磁偏角校准偏移" />
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="ghost-icon-btn" style="flex:1;justify-content:center;border:1px solid var(--border-hairline);height:40px;" id="resetOffsetBtn">偏移归零 (0°)</button>
+        <button type="button" class="cta-primary" style="flex:1;height:40px;" data-close="tuneModal" id="tuneDoneBtn">完成</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -807,7 +1337,10 @@
     (function () {
       'use strict';
 
-      // Exact 2027 Yearly Feng Shui Compass data transcribed from the physical compass
+      // ============================================================
+      // FACT-CHECKED 2027 (丁未年 / PERIOD 9) NINE FLYING STARS DATA
+      // Verified against Master Paw 2027 Compass & Period 9 Five Elements
+      // ============================================================
       const SECTORS = [
         {
           id: 'N',
@@ -820,19 +1353,31 @@
           dirEn: 'N',
           fullZh: '正北',
           fullEn: 'North',
-          starZh: '五黄星',
+          shortZh: '五黄',
+          shortEn: '5 Yellow',
+          starZh: '五黄廉贞星',
           starEn: 'Five Yellow Star',
-          ratingZh: '大凶位',
-          ratingEn: 'Major Unfavorable',
-          ratingLevel: 'bad',
-          starCount: 5,
-          starStyle: 'black',
-          bgColor: '#F3EA1D',
-          textColor: '#111111',
-          accentColor: '#C81E1E',
-          hasNorthPointer: true,
-          descZh: '2027 年五黄廉贞星飞临正北（337.6° - 22.5°），属流年大凶位。此方位宜静不宜动，避免动土、装修或堆放杂物与红色物品，保持整洁安静为佳。',
-          descEn: 'In 2027, the #5 Five Yellow Star flies to the North (337.6° - 22.5°), a major unfavorable sector. Keep this area quiet, clean, and undisturbed; avoid renovations or bright red decor.'
+          plainTitleZh: '正北 · 避动土位',
+          plainTitleEn: 'North · Stillness Sector',
+          verdictShortZh: '大凶',
+          verdictShortEn: 'Avoid',
+          verdictPillZh: '大凶 · 宜静避动',
+          verdictPillEn: 'Major Caution · Keep Still',
+          sem: 'bad',
+          isGood: false,
+          mineralFill: 'rgba(201, 164, 76, 0.16)',
+          elementZh: '五行属土（金泄土化煞）',
+          elementEn: 'Element: Earth (Calm with Metal)',
+          colorsZh: '化解色：白、金、银、浅灰',
+          colorsEn: 'Remedy Colors: White, Gold, Silver, Light Gray',
+          period9Zh: '2027 双五叠临，全年第一大凶位，最怕动土惊动。',
+          period9En: 'Double #5 in 2027 — primary affliction sector; keep completely undisturbed.',
+          summaryZh: '2027 年最忌敲打装修的方位，保持安静整洁就是最好的化解。',
+          summaryEn: 'The #1 sector to leave untouched in 2027. Keeping it quiet and tidy is key.',
+          doZh: '保持干净安静；可放铜葫芦、六帝钱等金属摆件，或白/银灰色饰品泄土气。',
+          doEn: 'Keep clean and quiet; add brass/metal decor or white & silver accents.',
+          dontZh: '严禁装修钻孔、敲打动土；忌大面积红、紫、黄色装饰及强光暖灯（火土助煞）。',
+          dontEn: 'No drilling or renovations; avoid red, purple, yellow decor or strong warm lights.'
         },
         {
           id: 'NE',
@@ -845,19 +1390,31 @@
           dirEn: 'NE',
           fullZh: '东北',
           fullEn: 'Northeast',
-          starZh: '是非星',
+          shortZh: '是非',
+          shortEn: 'Dispute',
+          starZh: '三碧禄存星',
           starEn: 'Quarrelsome Star',
-          ratingZh: '岁破位 凶位',
-          ratingEn: 'Year Breaker · Unfavorable',
-          ratingLevel: 'bad',
-          starCount: 3,
-          starStyle: 'black',
-          bgColor: '#2D8A3E',
-          textColor: '#FFFFFF',
-          accentColor: '#FFFFFF',
-          hasNorthPointer: false,
-          descZh: '2027 年三碧禄存是非星飞临东北，兼临岁破位（22.6° - 67.5°），易招口舌争执与人际摩擦。此方位忌动土敲打，保持光线明亮柔和，处事宜以和为贵。',
-          descEn: 'The #3 Quarrelsome Star and Year Breaker occupy the Northeast (22.6° - 67.5°), linked to disputes and friction. Avoid ground-breaking or noisy activity here and keep lighting warm.'
+          plainTitleZh: '东北 · 防口舌位',
+          plainTitleEn: 'Northeast · Calm Friction',
+          verdictShortZh: '凶位',
+          verdictShortEn: 'Caution',
+          verdictPillZh: '岁破 · 忌争执动土',
+          verdictPillEn: 'Year Breaker · Avoid Conflict',
+          sem: 'bad',
+          isGood: false,
+          mineralFill: 'rgba(62, 142, 104, 0.16)',
+          elementZh: '五行属木（火泄木化煞）',
+          elementEn: 'Element: Wood (Calm with Fire)',
+          colorsZh: '化解色：暖红、粉、紫',
+          colorsEn: 'Remedy Colors: Warm Red, Pink, Purple',
+          period9Zh: '2027 三碧叠岁破位，失令主口舌误会，且岁破方忌动土。',
+          period9En: 'Star #3 meets the 2027 Year Breaker; avoid renovations and arguments.',
+          summaryZh: '兼临 2027 岁破位，容易引发人际误会与情绪摩擦，宜用暖色调柔和。',
+          summaryEn: 'Combined with the Year Breaker — keep lighting warm and communication patient.',
+          doZh: '保持光线温暖柔和；可用暖光小夜灯、粉色/紫色抱枕或中国结泄木气。',
+          doEn: 'Keep warmly lit; use soft red, pink, or purple cushions to soften tension.',
+          dontZh: '忌动土施工；忌放大型绿植、仙人掌，以及鱼缸水景或大面积蓝黑色（水木助煞）。',
+          dontEn: 'No renovations; avoid tall plants, cacti, aquariums, or heavy blue/black.'
         },
         {
           id: 'E',
@@ -870,19 +1427,31 @@
           dirEn: 'E',
           fullZh: '正东',
           fullEn: 'East',
-          starZh: '盗窃星',
+          shortZh: '盗窃',
+          shortEn: 'Loss',
+          starZh: '七赤破军星',
           starEn: 'Robbery / Loss Star',
-          ratingZh: '小凶位',
-          ratingEn: 'Minor Unfavorable',
-          ratingLevel: 'warn',
-          starCount: 2,
-          starStyle: 'black',
-          bgColor: '#B81D24',
-          textColor: '#FFFFFF',
-          accentColor: '#FFFFFF',
-          hasNorthPointer: false,
-          descZh: '2027 年七赤破军星飞临正东（67.6° - 112.5°），属小凶位，主破财、防盗与意外损耗。注意门窗安全及财务保管，避免在此摆放过多尖锐金属物品。',
-          descEn: 'The #7 Robbery Star enters the East (67.6° - 112.5°), a minor unfavorable sector associated with financial loss or theft. Pay attention to home security and avoid sharp metal clutter.'
+          plainTitleZh: '正东 · 防破财位',
+          plainTitleEn: 'East · Security Sector',
+          verdictShortZh: '小凶',
+          verdictShortEn: 'Minor',
+          verdictPillZh: '小凶 · 注意防盗理财',
+          verdictPillEn: 'Minor Caution · Security',
+          sem: 'warn',
+          isGood: false,
+          mineralFill: 'rgba(184, 66, 59, 0.16)',
+          elementZh: '五行属金（水泄金化煞）',
+          elementEn: 'Element: Metal (Calm with Water)',
+          colorsZh: '化解色：蓝、黑、深灰',
+          colorsEn: 'Remedy Colors: Blue, Black, Slate',
+          period9Zh: '2027 双七叠临，九运退运星，主意外开销、防盗与金属磕碰。',
+          period9En: 'Double #7 in Period 9 — watch security, contracts, and unplanned expenses.',
+          summaryZh: '主破财损耗与防盗，留意此方门窗锁具及重要单据妥善收纳。',
+          summaryEn: 'Associated with minor financial leaks or theft; keep locks checked and valuables stored.',
+          doZh: '检查门窗锁具、收妥重要合同；可放蓝色地垫、水培绿植或一杯清水泄金气。',
+          doEn: 'Check locks and store documents neatly; add blue/black accents or still water.',
+          dontZh: '忌堆放剪刀刀具等尖锐金属，也避免大量黄/棕色重石陶瓷（土生金助煞）。',
+          dontEn: 'Avoid sharp metal clutter and heavy yellow/brown ceramics or stones.'
         },
         {
           id: 'SE',
@@ -895,19 +1464,31 @@
           dirEn: 'SE',
           fullZh: '东南',
           fullEn: 'Southeast',
-          starZh: '正财星',
+          shortZh: '正财',
+          shortEn: 'Wealth',
+          starZh: '八白左辅星',
           starEn: 'Wealth Star',
-          ratingZh: '吉位',
-          ratingEn: 'Auspicious',
-          ratingLevel: 'good',
-          starCount: 4,
-          starStyle: 'gold',
-          bgColor: '#F5F5F0',
-          textColor: '#111111',
-          accentColor: '#111111',
-          hasNorthPointer: false,
-          descZh: '2027 年八白左辅正财星飞临东南（112.6° - 157.5°），为流年吉位，利正财收入、事业稳健发展与置业。保持此方明亮通畅、常活动，有助催旺财运。',
-          descEn: 'The #8 Wealth Star illuminates the Southeast (112.6° - 157.5°), an auspicious sector supporting steady income and career progress. Keep it bright, tidy, and active.'
+          plainTitleZh: '东南 · 稳健正财位',
+          plainTitleEn: 'Southeast · Steady Wealth',
+          verdictShortZh: '吉位',
+          verdictShortEn: 'Lucky',
+          verdictPillZh: '吉位 · 利正财蓄财',
+          verdictPillEn: 'Auspicious · Steady Income',
+          sem: 'good',
+          isGood: true,
+          mineralFill: 'rgba(226, 220, 203, 0.11)',
+          elementZh: '五行属土（火生土、土助土）',
+          elementEn: 'Element: Earth (Boost with Fire/Earth)',
+          colorsZh: '开运色：黄、米、棕、暖红、暖光',
+          colorsEn: 'Lucky Colors: Yellow, Beige, Terracotta, Warm Red',
+          period9Zh: '八白在九运已转退气，但仍为传统正财星，2027 宜稳健守成、踏实蓄财。',
+          period9En: 'In Period 9, #8 is a maturing wealth star — best for steady income and saving.',
+          summaryZh: '2027 传统正财位，保持明亮通畅、常来往活动，利本职收入与稳健蓄财。',
+          summaryEn: '2027 traditional income sector — keep bright and active to support steady finances.',
+          doZh: '保持明亮整洁常走动；宜放黄水晶、陶瓷聚宝盆或一盏暖光灯（火土相生）。',
+          doEn: 'Keep bright and tidy; add citrine, ceramic decor, or a warm lamp.',
+          dontZh: '忌昏暗积灰或放垃圾桶；忌摆高大绿植或发财树（木克土会压制财星）。',
+          dontEn: 'Avoid clutter, trash bins, or tall green plants (Wood weakens Earth).'
         },
         {
           id: 'S',
@@ -920,19 +1501,31 @@
           dirEn: 'S',
           fullZh: '正南',
           fullEn: 'South',
-          starZh: '文昌星',
-          starEn: 'Academic / Wisdom Star',
-          ratingZh: '大吉位',
-          ratingEn: 'Highly Auspicious',
-          ratingLevel: 'great',
-          starCount: 5,
-          starStyle: 'gold',
-          bgColor: '#8FD41A',
-          textColor: '#111111',
-          accentColor: '#111111',
-          hasNorthPointer: false,
-          descZh: '2027 年四绿文曲文昌星飞临正南（157.6° - 202.5°），属大吉位，极利学业考试、创意灵感、文职晋升与人脉拓展。适合作为书桌、办公或学习区域。',
-          descEn: 'The #4 Academic & Wisdom Star shines in the South (157.6° - 202.5°), a highly auspicious sector for study, exams, creativity, and career growth. Ideal for a desk or workspace.'
+          shortZh: '文昌',
+          shortEn: 'Study',
+          starZh: '四绿文曲星',
+          starEn: 'Academic Star',
+          plainTitleZh: '正南 · 学业事业位',
+          plainTitleEn: 'South · Study & Career',
+          verdictShortZh: '大吉',
+          verdictShortEn: 'Great',
+          verdictPillZh: '大吉 · 旺考试创意',
+          verdictPillEn: 'Highly Auspicious · Focus',
+          sem: 'good',
+          isGood: true,
+          mineralFill: 'rgba(62, 142, 104, 0.18)',
+          elementZh: '五行属木（水生木、木助木）',
+          elementEn: 'Element: Wood (Boost with Water/Wood)',
+          colorsZh: '开运色：绿、青、蓝、黑',
+          colorsEn: 'Lucky Colors: Green, Teal, Blue, Black',
+          period9Zh: '2027 四绿文昌星飞临正南，极利读书考试、写作研发与职场企划。',
+          period9En: 'Star #4 brings clarity, learning, exams, and creative breakthroughs in 2027.',
+          summaryZh: '2027 最适合放书桌、电脑办公与备考冲刺的方位，思路清晰易出成果。',
+          summaryEn: 'Best 2027 sector for a study desk, laptop workstation, exams, and creative projects.',
+          doZh: '设书桌或办公区最加分；可放四支水培富贵竹、绿植或整齐的书架文昌塔。',
+          doEn: 'Ideal for your desk or study space; add 4 stalks of lucky bamboo or neat books.',
+          dontZh: '忌杂乱噪音；忌堆放过多尖锐金属摆件（金克木）或大面积炽热正红色。',
+          dontEn: 'Avoid messy clutter, sharp metal objects (Metal cuts Wood), or excessive bright red.'
         },
         {
           id: 'SW',
@@ -945,19 +1538,31 @@
           dirEn: 'SW',
           fullZh: '西南',
           fullEn: 'Southwest',
-          starZh: '权力星',
-          starEn: 'Authority / Noble Star',
-          ratingZh: '太岁位 凶位',
-          ratingEn: 'Grand Duke · Caution',
-          ratingLevel: 'warn',
-          starCount: 3,
-          starStyle: 'black',
-          bgColor: '#F5F5F0',
-          textColor: '#111111',
-          accentColor: '#111111',
-          hasNorthPointer: false,
-          descZh: '2027 年六白武曲权力星飞临西南（202.6° - 247.5°），同时为丁未年太岁位。虽有贵人与权力之象，但“太岁头上不可动土”，宜保持整洁安静、切忌敲打施工。',
-          descEn: 'The #6 Authority Star lands in the Southwest (202.6° - 247.5°), which is also the 2027 Grand Duke (Tai Sui) sector. Keep it neat and undisturbed; avoid renovations or drilling.'
+          shortZh: '权力',
+          shortEn: 'Authority',
+          starZh: '六白武曲星',
+          starEn: 'Authority Star',
+          plainTitleZh: '西南 · 太岁贵人位',
+          plainTitleEn: 'Southwest · Tai Sui Sector',
+          verdictShortZh: '太岁',
+          verdictShortEn: 'Tai Sui',
+          verdictPillZh: '太岁 · 借贵人忌动土',
+          verdictPillEn: 'Grand Duke · Keep Still',
+          sem: 'warn',
+          isGood: false,
+          mineralFill: 'rgba(226, 220, 203, 0.11)',
+          elementZh: '五行属金（土生金、金助金）',
+          elementEn: 'Element: Metal (Support with Earth/Metal)',
+          colorsZh: '宜用色：黄、米、白、金',
+          colorsEn: 'Balanced Colors: Yellow, Cream, White, Gold',
+          period9Zh: '六白本为权力贵人吉星，但 2027 叠丁未太岁位，故须以静制胜、严忌动土。',
+          period9En: '#6 supports authority and mentors, but overlapping 2027 Tai Sui demands stillness.',
+          summaryZh: '贵人权力星与 2027 太岁同宫，保持干净庄重可借贵人势，但绝不可动土。',
+          summaryEn: 'Authority star meets the 2027 Grand Duke — keep spotless and quiet, never renovate.',
+          doZh: '保持整洁庄重、通风安静；可放陶瓷、玉石或简洁白金色摆件稳固贵人运。',
+          doEn: 'Keep orderly, calm, and airy; ceramic, jade, or minimalist white/gold accents fit well.',
+          dontZh: '太岁头上不可动土，严禁砸墙钻孔；忌大面积红/紫色与重火电器（火克金）。',
+          dontEn: 'No drilling or construction; avoid heavy red/purple decor or high-heat appliances.'
         },
         {
           id: 'W',
@@ -970,19 +1575,31 @@
           dirEn: 'W',
           fullZh: '正西',
           fullEn: 'West',
-          starZh: '病符星',
+          shortZh: '病符',
+          shortEn: 'Illness',
+          starZh: '二黑巨门星',
           starEn: 'Illness Star',
-          ratingZh: '三煞位 大凶位',
-          ratingEn: 'Three Killings · Major Unfavorable',
-          ratingLevel: 'bad',
-          starCount: 5,
-          starStyle: 'hollow',
-          bgColor: '#18181A',
-          textColor: '#FFFFFF',
-          accentColor: '#FFFFFF',
-          hasNorthPointer: false,
-          descZh: '2027 年二黑巨门病符星飞临正西，且叠加三煞位（247.6° - 292.5°），属流年大凶位，主健康隐患与疲劳。此方忌动土装修，注意空气流通与环境卫生。',
-          descEn: 'The #2 Illness Star combines with the Three Killings in the West (247.6° - 292.5°), a major unfavorable sector tied to health and fatigue. Avoid renovations and keep the space airy and clean.'
+          plainTitleZh: '正西 · 养生静守位',
+          plainTitleEn: 'West · Health Caution',
+          verdictShortZh: '大凶',
+          verdictShortEn: 'Avoid',
+          verdictPillZh: '三煞 · 护健康忌动土',
+          verdictPillEn: 'Three Killings · Health Care',
+          sem: 'bad',
+          isGood: false,
+          mineralFill: 'rgba(43, 46, 54, 0.38)',
+          elementZh: '五行属土（金泄土化煞）',
+          elementEn: 'Element: Earth (Calm with Metal)',
+          colorsZh: '化解色：白、金、银、浅灰',
+          colorsEn: 'Remedy Colors: White, Gold, Silver, Light Gray',
+          period9Zh: '2027 双二叠三煞位（申酉戌），双重犯煞，全年须以大凶静守、顾健康论。',
+          period9En: 'Double #2 combines with the 2027 Three Killings — prioritize hygiene and stillness.',
+          summaryZh: '病符星叠加 2027 三煞位，重点关注作息卫生与空气流通，切忌动土装修。',
+          summaryEn: 'Illness star meets Three Killings — keep dry, clean, and well-ventilated; no renovations.',
+          doZh: '勤开窗通风、除湿防西晒；可挂铜葫芦或用白/银灰色床品金属件化泄土气。',
+          doEn: 'Ventilate and dehumidify regularly; use brass/metal decor or crisp white linens.',
+          dontZh: '严禁动土装修；忌潮湿杂乱，忌红、紫、黄色装饰及长明暖灯（火土助病气）。',
+          dontEn: 'No renovations or damp clutter; avoid red, purple, yellow decor or bright warm lamps.'
         },
         {
           id: 'NW',
@@ -995,189 +1612,354 @@
           dirEn: 'NW',
           fullZh: '西北',
           fullEn: 'Northwest',
-          starZh: '桃花星',
+          shortZh: '桃花',
+          shortEn: 'Social',
+          starZh: '一白贪狼星',
           starEn: 'Romance & Social Star',
-          ratingZh: '大吉位',
-          ratingEn: 'Highly Auspicious',
-          ratingLevel: 'great',
-          starCount: 5,
-          starStyle: 'gold',
-          bgColor: '#F5F5F0',
-          textColor: '#111111',
-          accentColor: '#111111',
-          hasNorthPointer: false,
-          descZh: '2027 年一白贪狼桃花星飞临西北（292.6° - 337.5°），为流年大吉位，利人缘、桃花感情、贵人相助及商业合作。保持整洁清新可增强好人缘与机遇。',
-          descEn: 'The #1 Romance & Social Star graces the Northwest (292.6° - 337.5°), a highly auspicious sector for relationships, networking, and helpful mentors. Keep it fresh and welcoming.'
+          plainTitleZh: '西北 · 人缘贵人位',
+          plainTitleEn: 'Northwest · Love & Allies',
+          verdictShortZh: '大吉',
+          verdictShortEn: 'Great',
+          verdictPillZh: '大吉 · 未来生气旺人缘',
+          verdictPillEn: 'Highly Auspicious · Rising Star',
+          sem: 'good',
+          isGood: true,
+          mineralFill: 'rgba(226, 220, 203, 0.11)',
+          elementZh: '五行属水（金生水、水助水）',
+          elementEn: 'Element: Water (Boost with Metal/Water)',
+          colorsZh: '开运色：白、金、蓝、黑',
+          colorsEn: 'Lucky Colors: White, Gold, Blue, Black',
+          period9Zh: '一白为下元九运「未来生气」近旺大吉星，2027 双一叠临，大旺人缘、感情与升迁。',
+          period9En: 'Rising Future Prosperity star in Period 9 (double #1 in 2027) for love, mentors & promotion.',
+          summaryZh: '2027 近旺大吉位，极利拓展人脉、感情桃花、贵人提携与商业合作。',
+          summaryEn: 'Top rising star for relationships, networking, mentors, and career opportunities in 2027.',
+          doZh: '适合作为会客、办公或卧室；可放清水鲜花、白/金色金属饰品助旺水气。',
+          doEn: 'Great for living, working, or sleeping; add fresh flowers in clear water or white/gold accents.',
+          dontZh: '忌放枯萎假花、破损杂物，也避免堆放大量黄/棕色厚重土石器（土克水）。',
+          dontEn: 'Avoid wilted flowers, broken items, or heavy yellow/brown stoneware (Earth blocks Water).'
         }
       ];
 
+      // Minimal 1.5px stroke SVG icons (zero emojis)
+      const GOAL_ICONS = {
+        SE: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="0.5"/></svg>',
+        S: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7a3 3 0 0 1 3 3v10a2 2 0 0 0-2-2H2z"/><path d="M22 6h-7a3 3 0 0 0-3 3v10a2 2 0 0 1 2-2h8z"/></svg>',
+        NW: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg>',
+        N: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        W: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+      };
+
+      const GOALS = [
+        { sectorId: 'SE', zh: '找财位', en: 'Wealth' },
+        { sectorId: 'S', zh: '找文昌', en: 'Study' },
+        { sectorId: 'NW', zh: '找桃花', en: 'Social' },
+        { sectorId: 'N', zh: '避五黄', en: 'Avoid #5' },
+        { sectorId: 'W', zh: '避病符', en: 'Avoid #2' }
+      ];
+
+      const THEME_ORDER = ['obsidian', 'porcelain', 'mineral'];
+      const THEME_META_COLOR = { obsidian: '#090a0d', porcelain: '#f5f1e8', mineral: '#121110' };
+
+      const ROOM_PRESETS = {
+        zh: ['大门', '客厅', '主卧', '书桌', '次卧', '厨房', '阳台', '床头'],
+        en: ['Main Door', 'Living Room', 'Master Bed', 'Desk', 'Bedroom 2', 'Kitchen', 'Balcony', 'Bedhead']
+      };
+
       const I18N = {
         zh: {
-          title: '2027 流年风水罗盘',
-          sub: '丁未年九宫飞星 · 2027 YEARLY FENG SHUI COMPASS',
-          langToggle: 'EN',
-          enableSensor: '开启手机传感器',
-          stopSensor: '停止传感器',
-          lock: '锁定方位',
-          unlock: '已锁定 (点击解锁)',
-          statusManual: '手动模拟模式',
-          statusLive: '手机传感器实时追踪',
-          statusLocked: '方位已锁定',
-          sourceDrag: '拖动罗盘或滑动调节',
-          sourceIOS: 'iOS 磁力计 (webkitCompassHeading)',
-          sourceAndroidAbs: 'Android 绝对方位传感器',
-          sourceAndroidRel: '设备方向传感器 (相对)',
-          manualLabel: '手动角度',
-          calibToggle: (v) => `校准与微调（当前偏移 ${v > 0 ? '+' : ''}${v}°）`,
-          offsetLabel: (v) => `校准偏移 ${v > 0 ? '+' : ''}${v}°`,
-          resetOffset: '归零',
-          accuracyLow: (acc) =>
-            acc < 0
-              ? '磁力计尚未校准：请手持手机在空中画“8”字校准，或远离磁吸手机壳。'
-              : `当前磁力计误差约 ±${Math.round(acc)}°，建议平放手机并远离强磁场。`,
-          hint: '提示：请将手机平放（屏幕朝上），手机顶部指向的方向即上方红箭头所指的方位。若与自带指南针有偏差，请做“8”字形晃动校准或取下磁吸手机壳。',
-          toggleAll: '查看 2027 全部八方位飞星一览',
-          toastGranted: '传感器已开启！请平放手机并缓慢转动',
-          toastDenied: '未获得传感器权限，已切换回手动模拟模式',
-          toastUnsupported: '当前设备或浏览器不支持真实指南针传感器，可使用拖动/滑块模拟',
-          toastNoData: '未检测到磁力计数据（可能为桌面端或非 HTTPS），已保持手动模式',
-          toastLocked: '已锁定当前方位读数',
-          toastUnlocked: '已解除方位锁定',
-          toastResetOffset: '校准偏移已归零 (0°)'
+          title: '居家流年罗盘',
+          themes: { obsidian: '黑金', porcelain: '宣纸', mineral: '传统' },
+          themesFull: { obsidian: '黑金星盘', porcelain: '雅致宣纸', mineral: '矿物传统' },
+          helpBtn: '怎么测',
+          langBtn: 'EN',
+          enableSensor: '开启实景罗盘',
+          stopSensor: '停止感应',
+          statusManual: '拖动罗盘预览 · 点击下方开启实景感应',
+          statusLive: '实景传感器运行中 · 手机平放效果最佳',
+          statusTilt: '手机倾斜较大，请屏幕朝上水平放平',
+          statusLocked: '已锁定当前方位 · 点击锁图标恢复',
+          statusAccuracy: (a) => a < 0 ? '请手持手机画“8”字校准磁力计' : `周围存在磁场干扰 (±${Math.round(a)}°)，请远离金属`,
+          doLabel: '宜这样做',
+          dontLabel: '忌这样做',
+          turnLeft: (deg, name) => `向左转动 ${deg}° 对准「${name}」`,
+          turnRight: (deg, name) => `向右转动 ${deg}° 对准「${name}」`,
+          aligned: (name) => `已对准！你正前方就是 2027「${name}」`,
+          turnClear: '取消',
+          navCompass: '测方位',
+          navHome: '我家记录',
+          navGuide: '2027 指南',
+          homeTitle: '我的 2027 家居方位本',
+          homeSub: '站在客厅正中面对各房间，点罗盘页书签按钮记录',
+          statTotal: '已记录',
+          statGood: '落在吉位',
+          statBad: '需静守避坑',
+          goTagRoom: '去罗盘标记房间',
+          copyReport: '复制报告',
+          emptyHome: '还没有记录房间。<br/>站到客厅中央，手机对准大门、主卧或书桌，点击书签图标记下来，这里会自动整理成你的 2027 专属居家布局清单。',
+          lichunNote: '<strong>生效时间：</strong>2027 丁未年流年飞星自 <strong>2027 年 2 月 4 日 09:46 立春</strong>起生效。今年流年盘与下元九运运盘完全重叠（双星叠临），吉者更吉、凶者更需静守。',
+          centerTitle: '中宫（屋宅正中央）· 九紫右弼星 (#9)',
+          centerBadge: '九运第一大吉',
+          centerDesc: '2027 双九叠临中宫，为下元九运（2024–2043）当旺第一大吉星，主喜庆、旺财、名气与晋升（五行属火）。',
+          centerDo: '保持客厅中央明亮开阔常走动；宜绿植、暖光灯或红/紫色点缀（木生火、火助火）。',
+          centerDont: '忌昏暗堆杂物；忌摆放大型鱼缸、流动水景或大面积黑蓝色（水克火）。',
+          filterAll: '全部八方 (8)',
+          filterGood: '吉位催旺 (3)',
+          filterBad: '凶位静守 (5)',
+          locateBtn: '在罗盘中定位 →',
+          helpTitle: '30 秒学会测家里方位',
+          helpOk: '明白了，开始测位',
+          saveTitle: '记下正前方的区域',
+          savePh: '或输入自定义名称（如：书房电脑桌）',
+          confirmSave: '保存到「我家记录」',
+          tuneTitle: '外观风格与角度微调',
+          themePick: '罗盘配色主题',
+          manualAngle: (v) => `模拟角度 ${v}°`,
+          offsetLbl: (v) => `校准偏移 ${v > 0 ? '+' : ''}${v}°`,
+          resetOffset: '偏移归零 (0°)',
+          done: '完成',
+          toastGranted: '实景罗盘已开启，请平放手机原地转身',
+          toastDenied: '未获得传感器权限，保持手动预览模式',
+          toastUnsupported: '当前设备不支持磁力计，可直接拖动罗盘',
+          toastNoData: '未检测到磁力计信号，已切回手动预览',
+          toastSaved: (n) => `已记录「${n}」到我家方位本`,
+          toastCopied: '已复制 2027 家居方位报告',
+          toastEmptyCopy: '请先至少记录一个区域再复制'
         },
         en: {
-          title: '2027 Feng Shui Compass',
-          sub: 'Year of the Fire Goat · 2027 流年风水罗盘',
-          langToggle: '中文',
-          enableSensor: 'Enable Phone Sensor',
+          title: '2027 Feng Shui',
+          themes: { obsidian: 'Obsidian', porcelain: 'Porcelain', mineral: 'Mineral' },
+          themesFull: { obsidian: 'Obsidian', porcelain: 'Porcelain', mineral: 'Mineral' },
+          helpBtn: 'Guide',
+          langBtn: '中文',
+          enableSensor: 'Start Live Compass',
           stopSensor: 'Stop Sensor',
-          lock: 'Lock Heading',
-          unlock: 'Locked (Tap to Unlock)',
-          statusManual: 'Manual Simulation Mode',
-          statusLive: 'Live Phone Compass Sensor',
-          statusLocked: 'Heading Locked',
-          sourceDrag: 'Drag dial or use slider',
-          sourceIOS: 'iOS Magnetometer (webkitCompassHeading)',
-          sourceAndroidAbs: 'Android Absolute Orientation',
-          sourceAndroidRel: 'Device Orientation (Relative)',
-          manualLabel: 'Manual Angle',
-          calibToggle: (v) => `Calibration Offset (${v > 0 ? '+' : ''}${v}°)`,
-          offsetLabel: (v) => `Offset ${v > 0 ? '+' : ''}${v}°`,
-          resetOffset: 'Reset',
-          accuracyLow: (acc) =>
-            acc < 0
-              ? 'Compass uncalibrated: wave your phone in a figure-8 motion or remove magnetic cases.'
-              : `Magnetometer accuracy is ±${Math.round(acc)}°. Hold phone flat away from metal/magnets.`,
-          hint: 'Tip: Hold your phone flat (screen facing up). The top edge of your phone aligns with the red arrow. If readings drift, wave the phone in a figure-8 or remove magnetic cases.',
-          toggleAll: 'View All 8 Sectors for 2027',
-          toastGranted: 'Compass sensor active! Hold phone flat and rotate.',
-          toastDenied: 'Sensor permission denied. Using manual mode.',
-          toastUnsupported: 'Device orientation sensor not available here. Use drag or slider.',
-          toastNoData: 'No magnetometer signal detected (desktop or non-HTTPS). Staying in manual mode.',
-          toastLocked: 'Compass heading locked',
-          toastUnlocked: 'Compass heading unlocked',
-          toastResetOffset: 'Calibration offset reset to 0°'
+          statusManual: 'Drag dial to preview · Tap below for live sensor',
+          statusLive: 'Live compass active · Hold phone flat',
+          statusTilt: 'Phone tilted — hold flat facing up',
+          statusLocked: 'Heading locked · Tap lock icon to resume',
+          statusAccuracy: (a) => a < 0 ? 'Wave phone in figure-8 to calibrate' : `Magnetic interference (±${Math.round(a)}°)`,
+          doLabel: 'Recommended',
+          dontLabel: 'Avoid',
+          turnLeft: (deg, name) => `Turn left ${deg}° for ${name}`,
+          turnRight: (deg, name) => `Turn right ${deg}° for ${name}`,
+          aligned: (name) => `Aligned! Directly ahead is ${name}`,
+          turnClear: 'Clear',
+          navCompass: 'Compass',
+          navHome: 'My Home',
+          navGuide: '2027 Guide',
+          homeTitle: 'My 2027 Home Audit',
+          homeSub: 'Stand at your home center, face each room, and tap the bookmark icon.',
+          statTotal: 'Saved',
+          statGood: 'Auspicious',
+          statBad: 'Caution',
+          goTagRoom: 'Tag a Room',
+          copyReport: 'Copy',
+          emptyHome: 'No rooms saved yet.<br/>Stand in your living room center, face your door, bedroom, or desk, and tap the bookmark button to build your 2027 checklist.',
+          lichunNote: '<strong>Effective Date:</strong> 2027 Flying Stars take effect from <strong>Li Chun (Feb 4, 2027, 09:46 GMT+8)</strong>. Annual and Period 9 stars overlap identically in 2027, amplifying each sector.',
+          centerTitle: 'Center Palace · #9 Purple Joy Star',
+          centerBadge: 'Top Period 9 Star',
+          centerDesc: 'Double #9 sits in the center for 2027 — the #1 prosperous star of Period 9 (2024–2043) for joy, wealth, and recognition (Fire element).',
+          centerDo: 'Keep the center of your home bright, open, and active; add plants, warm light, or red/purple accents.',
+          centerDont: 'Avoid dark clutter, large aquariums, water features, or heavy blue/black decor (Water clashes Fire).',
+          filterAll: 'All 8',
+          filterGood: 'Lucky (3)',
+          filterBad: 'Caution (5)',
+          locateBtn: 'Locate on Compass →',
+          helpTitle: '30-Second Measuring Guide',
+          helpOk: 'Got it, start measuring',
+          saveTitle: 'Save Area Ahead',
+          savePh: 'Or type a custom label (e.g. Study Desk)',
+          confirmSave: 'Save to My Home',
+          tuneTitle: 'Theme & Calibration',
+          themePick: 'Compass Theme',
+          manualAngle: (v) => `Preview ${v}°`,
+          offsetLbl: (v) => `Offset ${v > 0 ? '+' : ''}${v}°`,
+          resetOffset: 'Reset (0°)',
+          done: 'Done',
+          toastGranted: 'Live compass active! Hold phone flat and turn slowly.',
+          toastDenied: 'Sensor permission denied. Staying in preview mode.',
+          toastUnsupported: 'Compass sensor unavailable here. Drag dial to preview.',
+          toastNoData: 'No magnetometer signal detected. Staying in preview mode.',
+          toastSaved: (n) => `Saved "${n}" to My Home`,
+          toastCopied: '2027 Home Report copied to clipboard',
+          toastEmptyCopy: 'Save at least one spot first to copy a report'
         }
       };
 
-      // App State
+      const ROOMS_KEY = 'fs2027_rooms_v2';
+      const THEME_KEY = 'fs2027_theme_v2';
+
       const state = {
         lang: 'zh',
-        rawHeading: 0,       // 0 - 359.99 (where phone top points, 0 = North, 90 = East)
+        theme: 'obsidian',
+        tab: 'compass',
+        rawHeading: 0,
         hasSmoothedInit: false,
-        offset: 0,           // manual calibration offset (-30 to +30)
-        displayAngle: 0,     // continuous unwrapped angle for smooth rotation
+        offset: 0,
+        displayAngle: 0,
         targetAngle: 0,
         sensorActive: false,
         sensorReceivedData: false,
         hasAbsoluteSensor: false,
-        sensorSource: 'drag',
         compassAccuracy: null,
+        tiltBeta: 0,
+        tiltGamma: 0,
         locked: false,
-        calibExpanded: false,
-        allExpanded: false,
+        targetSectorId: null,
+        wasAligned: false,
+        loreOpen: false,
+        guideFilter: 'all',
+        rooms: [],
+        selectedPreset: '',
         dragging: false,
         dragStartPointerAngle: 0,
         dragStartHeading: 0
       };
 
-      // DOM elements
+      try {
+        const savedRooms = localStorage.getItem(ROOMS_KEY) || localStorage.getItem('fengshui_2027_rooms_v1');
+        if (savedRooms) {
+          const parsed = JSON.parse(savedRooms);
+          if (Array.isArray(parsed)) state.rooms = parsed;
+        }
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme && THEME_ORDER.includes(savedTheme)) state.theme = savedTheme;
+      } catch {}
+
+      function persistRooms() {
+        try { localStorage.setItem(ROOMS_KEY, JSON.stringify(state.rooms)); } catch {}
+      }
+
       const el = {
+        metaThemeColor: document.getElementById('metaThemeColor'),
         appTitle: document.getElementById('appTitle'),
-        appSub: document.getElementById('appSub'),
+        themeBtn: document.getElementById('themeBtn'),
+        themeBtnText: document.getElementById('themeBtnText'),
+        helpBtn: document.getElementById('helpBtn'),
+        helpBtnText: document.getElementById('helpBtnText'),
         langBtn: document.getElementById('langBtn'),
-        headingDeg: document.getElementById('headingDeg'),
-        headingDir: document.getElementById('headingDir'),
-        hudStarName: document.getElementById('hudStarName'),
-        hudRating: document.getElementById('hudRating'),
-        hudRange: document.getElementById('hudRange'),
-        dialGroup: document.getElementById('dialGroup'),
-        miniDialGroup: document.getElementById('miniDialGroup'),
-        sectorsLayer: document.getElementById('sectorsLayer'),
-        ticksLayer: document.getElementById('ticksLayer'),
+        goalStrip: document.getElementById('goalStrip'),
+        turnBanner: document.getElementById('turnBanner'),
+        turnBannerText: document.getElementById('turnBannerText'),
+        turnClearBtn: document.getElementById('turnClearBtn'),
         compassWrap: document.getElementById('compassWrap'),
+        dialRotor: document.getElementById('dialRotor'),
+        mineralFillsLayer: document.getElementById('mineralFillsLayer'),
+        rimArcsLayer: document.getElementById('rimArcsLayer'),
+        ringsAndTicksLayer: document.getElementById('ringsAndTicksLayer'),
+        labelsLayer: document.getElementById('labelsLayer'),
+        tiltBubble: document.getElementById('tiltBubble'),
+        hubDeg: document.getElementById('hubDeg'),
+        hubDir: document.getElementById('hubDir'),
+        statusLine: document.getElementById('statusLine'),
+        liveDot: document.getElementById('liveDot'),
+        statusText: document.getElementById('statusText'),
         sensorBtn: document.getElementById('sensorBtn'),
-        sensorBtnIcon: document.getElementById('sensorBtnIcon'),
         sensorBtnText: document.getElementById('sensorBtnText'),
         lockBtn: document.getElementById('lockBtn'),
-        lockBtnIcon: document.getElementById('lockBtnIcon'),
-        lockBtnText: document.getElementById('lockBtnText'),
-        statusDot: document.getElementById('statusDot'),
-        statusText: document.getElementById('statusText'),
-        sensorSourceText: document.getElementById('sensorSourceText'),
-        accuracyWarn: document.getElementById('accuracyWarn'),
-        manualSliderRow: document.getElementById('manualSliderRow'),
-        manualLabel: document.getElementById('manualLabel'),
-        calibToggleBtn: document.getElementById('calibToggleBtn'),
-        calibToggleLabel: document.getElementById('calibToggleLabel'),
-        calibToggleArrow: document.getElementById('calibToggleArrow'),
-        calibBox: document.getElementById('calibBox'),
-        offsetLabel: document.getElementById('offsetLabel'),
+        saveRoomBtn: document.getElementById('saveRoomBtn'),
+        tuneBtn: document.getElementById('tuneBtn'),
+        verdictPill: document.getElementById('verdictPill'),
+        verdictRange: document.getElementById('verdictRange'),
+        verdictHeadline: document.getElementById('verdictHeadline'),
+        loreToggleBtn: document.getElementById('loreToggleBtn'),
+        verdictSummary: document.getElementById('verdictSummary'),
+        doLabel: document.getElementById('doLabel'),
+        dontLabel: document.getElementById('dontLabel'),
+        doBody: document.getElementById('doBody'),
+        dontBody: document.getElementById('dontBody'),
+        loreDrawer: document.getElementById('loreDrawer'),
+        loreElement: document.getElementById('loreElement'),
+        loreColors: document.getElementById('loreColors'),
+        lorePeriod9: document.getElementById('lorePeriod9'),
+        viewCompass: document.getElementById('viewCompass'),
+        viewHome: document.getElementById('viewHome'),
+        viewGuide: document.getElementById('viewGuide'),
+        homeTitle: document.getElementById('homeTitle'),
+        homeSub: document.getElementById('homeSub'),
+        statTotal: document.getElementById('statTotal'),
+        statGood: document.getElementById('statGood'),
+        statBad: document.getElementById('statBad'),
+        statTotalLbl: document.getElementById('statTotalLbl'),
+        statGoodLbl: document.getElementById('statGoodLbl'),
+        statBadLbl: document.getElementById('statBadLbl'),
+        goTagRoomBtn: document.getElementById('goTagRoomBtn'),
+        copyReportBtn: document.getElementById('copyReportBtn'),
+        roomList: document.getElementById('roomList'),
+        homeCount: document.getElementById('homeCount'),
+        lichunNote: document.getElementById('lichunNote'),
+        centerTitle: document.getElementById('centerTitle'),
+        centerBadge: document.getElementById('centerBadge'),
+        centerDesc: document.getElementById('centerDesc'),
+        centerDoLbl: document.getElementById('centerDoLbl'),
+        centerDontLbl: document.getElementById('centerDontLbl'),
+        centerDo: document.getElementById('centerDo'),
+        centerDont: document.getElementById('centerDont'),
+        filterAll: document.getElementById('filterAll'),
+        filterGood: document.getElementById('filterGood'),
+        filterBad: document.getElementById('filterBad'),
+        guideList: document.getElementById('guideList'),
+        navCompass: document.getElementById('navCompass'),
+        navHome: document.getElementById('navHome'),
+        navGuide: document.getElementById('navGuide'),
+        helpTitle: document.getElementById('helpTitle'),
+        helpOkBtn: document.getElementById('helpOkBtn'),
+        saveTitle: document.getElementById('saveTitle'),
+        savePreview: document.getElementById('savePreview'),
+        presetTags: document.getElementById('presetTags'),
+        roomNameInput: document.getElementById('roomNameInput'),
+        confirmSaveBtn: document.getElementById('confirmSaveBtn'),
+        tuneTitle: document.getElementById('tuneTitle'),
+        themePickLabel: document.getElementById('themePickLabel'),
+        thObsidian: document.getElementById('thObsidian'),
+        thPorcelain: document.getElementById('thPorcelain'),
+        thMineral: document.getElementById('thMineral'),
+        manualAngleLbl: document.getElementById('manualAngleLbl'),
         angleSlider: document.getElementById('angleSlider'),
+        offsetLbl: document.getElementById('offsetLbl'),
         offsetSlider: document.getElementById('offsetSlider'),
         resetOffsetBtn: document.getElementById('resetOffsetBtn'),
-        quickDirs: document.getElementById('quickDirs'),
-        hintBox: document.getElementById('hintBox'),
-        detailChip: document.getElementById('detailChip'),
-        detailTitle: document.getElementById('detailTitle'),
-        detailStars: document.getElementById('detailStars'),
-        detailDesc: document.getElementById('detailDesc'),
-        toggleAllBtn: document.getElementById('toggleAllBtn'),
-        toggleAllLabel: document.getElementById('toggleAllLabel'),
-        toggleAllArrow: document.getElementById('toggleAllArrow'),
-        sectorList: document.getElementById('sectorList'),
+        tuneDoneBtn: document.getElementById('tuneDoneBtn'),
         toast: document.getElementById('toast')
       };
 
       let toastTimer = null;
       let sensorTimeout = null;
       let animFrameId = null;
+      let labelNodes = [];
+      let arcNodes = {};
+      let cardinalNodes = {};
+      let numNodes = {};
 
       function normalizeAngle(deg) {
         return ((deg % 360) + 360) % 360;
       }
 
-      // Circular low-pass smoothing to remove magnetometer jitter without 359° -> 0° wrap bugs
+      function shortestDelta(fromDeg, toDeg) {
+        return ((toDeg - fromDeg + 540) % 360) - 180;
+      }
+
       function smoothCircularAngle(prevDeg, nextDeg, alpha) {
         if (!state.hasSmoothedInit) {
           state.hasSmoothedInit = true;
           return normalizeAngle(nextDeg);
         }
-        const delta = ((nextDeg - prevDeg + 540) % 360) - 180;
-        return normalizeAngle(prevDeg + delta * alpha);
+        return normalizeAngle(prevDeg + shortestDelta(prevDeg, nextDeg) * alpha);
       }
 
       function getEffectiveHeading() {
         return normalizeAngle(state.rawHeading + state.offset);
       }
 
+      function getSectorById(id) {
+        return SECTORS.find((s) => s.id === id) || SECTORS[0];
+      }
+
       function getSectorForHeading(deg) {
         const h = normalizeAngle(deg);
         if (h >= 337.5 || h < 22.5) return SECTORS[0];
         for (let i = 1; i < SECTORS.length; i++) {
-          if (h >= SECTORS[i].startAngle && h < SECTORS[i].endAngle) {
-            return SECTORS[i];
-          }
+          if (h >= SECTORS[i].startAngle && h < SECTORS[i].endAngle) return SECTORS[i];
         }
         return SECTORS[0];
       }
@@ -1186,315 +1968,298 @@
         el.toast.textContent = msg;
         el.toast.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.toast.classList.remove('show');
-        }, 3200);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2800);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
       }
 
       function createSvgEl(tag, attrs) {
         const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-        for (const [k, v] of Object.entries(attrs)) {
-          node.setAttribute(k, String(v));
-        }
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
         return node;
       }
 
-      function polarToCartesian(cx, cy, r, angleDeg) {
-        // 0 deg at 12 o'clock, increasing clockwise
-        const rad = ((angleDeg - 90) * Math.PI) / 180;
-        return {
-          x: cx + r * Math.cos(rad),
-          y: cy + r * Math.sin(rad)
-        };
+      function polar(cx, cy, r, deg) {
+        const rad = ((deg - 90) * Math.PI) / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
       }
 
-      function sectorPath(cx, cy, rInner, rOuter, startDeg, endDeg) {
-        const p1 = polarToCartesian(cx, cy, rOuter, startDeg);
-        const p2 = polarToCartesian(cx, cy, rOuter, endDeg);
-        const p3 = polarToCartesian(cx, cy, rInner, endDeg);
-        const p4 = polarToCartesian(cx, cy, rInner, startDeg);
-        return [
-          `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
-          `A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
-          `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
-          `A ${rInner} ${rInner} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
-          'Z'
-        ].join(' ');
+      function arcPath(cx, cy, r, startDeg, endDeg) {
+        const p1 = polar(cx, cy, r, startDeg);
+        const p2 = polar(cx, cy, r, endDeg);
+        return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
       }
 
-      function drawStarSvg(cx, cy, outerR, style) {
-        const innerR = outerR * 0.45;
-        const pts = [];
-        for (let i = 0; i < 10; i++) {
-          const r = i % 2 === 0 ? outerR : innerR;
-          const a = ((i * 36 - 90) * Math.PI) / 180;
-          pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
-        }
-        let fill = '#111111';
-        let stroke = 'none';
-        let strokeWidth = 0;
-        if (style === 'gold') {
-          fill = '#FACC15';
-          stroke = '#713F12';
-          strokeWidth = 1;
-        } else if (style === 'hollow') {
-          fill = 'none';
-          stroke = '#FFFFFF';
-          strokeWidth = 1.25;
-        }
-        return createSvgEl('polygon', {
-          points: pts.join(' '),
-          fill,
-          stroke,
-          'stroke-width': strokeWidth
-        });
+      function wedgePath(cx, cy, rIn, rOut, startDeg, endDeg) {
+        const p1 = polar(cx, cy, rOut, startDeg);
+        const p2 = polar(cx, cy, rOut, endDeg);
+        const p3 = polar(cx, cy, rIn, endDeg);
+        const p4 = polar(cx, cy, rIn, startDeg);
+        return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
       }
 
-      function buildCompassSvg() {
-        const cx = 300;
-        const cy = 300;
-        const rInner = 56;
-        const rOuter = 285;
-        const rMidRing1 = 128;
-        const rMidRing2 = 186;
+      function semColorVar(sem) {
+        if (sem === 'good') return 'var(--sem-good)';
+        if (sem === 'warn') return 'var(--sem-warn)';
+        return 'var(--sem-bad)';
+      }
 
-        el.sectorsLayer.innerHTML = '';
-        el.ticksLayer.innerHTML = '';
+      function buildHorologicalDial() {
+        const cx = 180;
+        const cy = 180;
+        el.mineralFillsLayer.innerHTML = '';
+        el.rimArcsLayer.innerHTML = '';
+        el.ringsAndTicksLayer.innerHTML = '';
+        el.labelsLayer.innerHTML = '';
+        labelNodes = [];
+        arcNodes = {};
+        cardinalNodes = {};
+        numNodes = {};
 
+        // 1. Optional low-luminance mineral pigment wedges (visible only in 'mineral' theme)
         SECTORS.forEach((s) => {
-          const g = createSvgEl('g', {
-            class: 'sector-group',
-            'data-sector': s.id
+          const w = createSvgEl('path', {
+            d: wedgePath(cx, cy, 48, 164, s.centerAngle - 22.5, s.centerAngle + 22.5),
+            fill: s.mineralFill,
+            class: 'mineral-wedge',
+            opacity: state.theme === 'mineral' ? '1' : '0'
           });
-
-          const start = s.centerAngle - 22.5;
-          const end = s.centerAngle + 22.5;
-
-          const wedge = createSvgEl('path', {
-            d: sectorPath(cx, cy, rInner, rOuter, start, end),
-            fill: s.bgColor,
-            stroke: '#b8942e',
-            'stroke-width': '1.2'
+          w.style.cursor = 'pointer';
+          w.addEventListener('click', () => {
+            if (!state.sensorActive) setManualHeading(s.centerAngle);
           });
-          g.appendChild(wedge);
-
-          const labels = createSvgEl('g', {
-            transform: `rotate(${s.centerAngle} ${cx} ${cy})`
-          });
-
-          if (s.hasNorthPointer) {
-            const tri = createSvgEl('polygon', {
-              points: `${cx},${cy - 62} ${cx - 7},${cy - 76} ${cx + 7},${cy - 76}`,
-              fill: '#C81E1E'
-            });
-            labels.appendChild(tri);
-          }
-
-          const numText = createSvgEl('text', {
-            x: cx,
-            y: cy - 92,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'middle',
-            fill: s.textColor,
-            'font-size': '34',
-            'font-weight': '900',
-            'font-family': 'Georgia, "Times New Roman", serif'
-          });
-          numText.textContent = String(s.starNum);
-          labels.appendChild(numText);
-
-          const dirText = createSvgEl('text', {
-            x: cx,
-            y: cy - 146,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'middle',
-            fill: s.accentColor,
-            'font-size': s.dirZh.length > 1 ? '18' : '21',
-            'font-weight': '800'
-          });
-          dirText.textContent = `${s.dirZh} ${s.dirEn}`;
-          labels.appendChild(dirText);
-
-          const rangeText = createSvgEl('text', {
-            x: cx,
-            y: cy - 169,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'middle',
-            fill: s.accentColor,
-            'font-size': '10.5',
-            'font-weight': '700'
-          });
-          rangeText.textContent = s.rangeLabel;
-          labels.appendChild(rangeText);
-
-          const ratingText = createSvgEl('text', {
-            x: cx,
-            y: cy - 197,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'middle',
-            fill: s.textColor,
-            'font-size': s.ratingZh.length > 4 ? '14.5' : '18',
-            'font-weight': '800'
-          });
-          ratingText.textContent = s.ratingZh;
-          labels.appendChild(ratingText);
-
-          const starSpacing = 14.5;
-          const totalW = (s.starCount - 1) * starSpacing;
-          const startX = cx - totalW / 2;
-          for (let i = 0; i < s.starCount; i++) {
-            labels.appendChild(drawStarSvg(startX + i * starSpacing, cy - 216, 6.2, s.starStyle));
-          }
-
-          const starNameText = createSvgEl('text', {
-            x: cx,
-            y: cy - 243,
-            'text-anchor': 'middle',
-            'dominant-baseline': 'middle',
-            fill: s.accentColor,
-            'font-size': '26',
-            'font-weight': '900',
-            'letter-spacing': '2'
-          });
-          starNameText.textContent = s.starZh;
-          labels.appendChild(starNameText);
-
-          g.appendChild(labels);
-
-          g.addEventListener('click', () => {
-            if (state.sensorActive) return;
-            setManualHeading(s.centerAngle);
-          });
-
-          el.sectorsLayer.appendChild(g);
+          el.mineralFillsLayer.appendChild(w);
         });
 
-        [rMidRing1, rMidRing2, 266].forEach((r, idx) => {
-          el.sectorsLayer.appendChild(
-            createSvgEl('circle', {
-              cx,
-              cy,
-              r,
-              fill: 'none',
-              stroke: idx === 2 ? 'rgba(0,0,0,0.22)' : 'rgba(184, 148, 46, 0.45)',
-              'stroke-width': idx === 2 ? '1' : '1.1'
-            })
-          );
+        // 2. Ring 1: 8 Separated 43-degree Semantic Energy Rim Arcs (r=169)
+        SECTORS.forEach((s) => {
+          const arc = createSvgEl('path', {
+            d: arcPath(cx, cy, 169, s.centerAngle - 21.3, s.centerAngle + 21.3),
+            fill: 'none',
+            stroke: semColorVar(s.sem),
+            'stroke-width': '4.5',
+            'stroke-linecap': 'round',
+            opacity: '0.45'
+          });
+          el.rimArcsLayer.appendChild(arc);
+          arcNodes[s.id] = arc;
         });
 
-        for (let deg = 0; deg < 360; deg++) {
+        // 3. Concentric Hairline Rings & 45-deg Sector Dividers
+        [162, 146, 102, 74].forEach((r) => {
+          el.ringsAndTicksLayer.appendChild(createSvgEl('circle', {
+            cx, cy, r,
+            fill: 'none',
+            stroke: 'var(--border-hairline)',
+            'stroke-width': '0.8'
+          }));
+        });
+
+        for (let i = 0; i < 8; i++) {
+          const a = i * 45 + 22.5;
+          const p1 = polar(cx, cy, 48, a);
+          const p2 = polar(cx, cy, 162, a);
+          el.ringsAndTicksLayer.appendChild(createSvgEl('line', {
+            x1: p1.x.toFixed(2), y1: p1.y.toFixed(2),
+            x2: p2.x.toFixed(2), y2: p2.y.toFixed(2),
+            stroke: 'var(--border-hairline)',
+            'stroke-width': '0.75'
+          }));
+        }
+
+        // 4. Precision Vernier Ticks (every 2 deg; medium every 10 deg; numerals every 30 deg)
+        for (let deg = 0; deg < 360; deg += 2) {
+          const isThirty = deg % 30 === 0;
           const isTen = deg % 10 === 0;
-          const isFive = deg % 5 === 0;
-          const tickLen = isTen ? 10 : isFive ? 6.5 : 3.8;
-          const pOut = polarToCartesian(cx, cy, rOuter, deg);
-          const pIn = polarToCartesian(cx, cy, rOuter - tickLen, deg);
+          const len = isThirty ? 7 : isTen ? 5 : 2.6;
+          const pOut = polar(cx, cy, 162, deg);
+          const pIn = polar(cx, cy, 162 - len, deg);
+          el.ringsAndTicksLayer.appendChild(createSvgEl('line', {
+            x1: pOut.x.toFixed(2), y1: pOut.y.toFixed(2),
+            x2: pIn.x.toFixed(2), y2: pIn.y.toFixed(2),
+            stroke: isThirty ? 'var(--text-secondary)' : 'var(--text-muted)',
+            'stroke-width': isThirty ? '1.1' : isTen ? '0.85' : '0.6',
+            opacity: isThirty ? '0.9' : '0.65'
+          }));
 
-          const sector = getSectorForHeading(deg);
-          const tickColor = sector.textColor;
-
-          el.ticksLayer.appendChild(
-            createSvgEl('line', {
-              x1: pOut.x.toFixed(2),
-              y1: pOut.y.toFixed(2),
-              x2: pIn.x.toFixed(2),
-              y2: pIn.y.toFixed(2),
-              stroke: tickColor,
-              'stroke-width': isTen ? '1.4' : isFive ? '1' : '0.65',
-              opacity: isTen ? '0.95' : '0.72'
-            })
-          );
-
-          if (isTen) {
-            const pText = polarToCartesian(cx, cy, rOuter - 16.5, deg);
+          if (isThirty) {
+            const pNum = polar(cx, cy, 150.5, deg);
             const t = createSvgEl('text', {
-              x: pText.x.toFixed(2),
-              y: pText.y.toFixed(2),
+              x: pNum.x.toFixed(2),
+              y: pNum.y.toFixed(2),
               'text-anchor': 'middle',
               'dominant-baseline': 'middle',
-              fill: tickColor,
-              'font-size': '8.5',
-              'font-weight': '700',
-              transform: `rotate(${deg} ${pText.x.toFixed(2)} ${pText.y.toFixed(2)})`
+              fill: 'var(--text-muted)',
+              'font-size': '7.5',
+              'font-weight': '600',
+              transform: `rotate(${deg} ${pNum.x.toFixed(2)} ${pNum.y.toFixed(2)})`
             });
             t.textContent = String(deg);
-            el.ticksLayer.appendChild(t);
+            el.ringsAndTicksLayer.appendChild(t);
           }
+        }
+
+        // 5. Upright Counter-Rotated Labels for All 8 Sectors (Zero Upside-Down Text!)
+        SECTORS.forEach((s) => {
+          // Primary plain-language outcome + 1-word verdict at r=124
+          const pMain = polar(cx, cy, 124, s.centerAngle);
+          const gMain = createSvgEl('g', { 'data-x': pMain.x.toFixed(2), 'data-y': pMain.y.toFixed(2) });
+          gMain.style.cursor = 'pointer';
+          gMain.addEventListener('click', () => {
+            if (!state.sensorActive) setManualHeading(s.centerAngle);
+          });
+
+          const tTitle = createSvgEl('text', {
+            x: pMain.x.toFixed(2),
+            y: (pMain.y - 5.5).toFixed(2),
+            'text-anchor': 'middle',
+            'dominant-baseline': 'middle',
+            fill: 'var(--text-primary)',
+            'font-size': state.lang === 'zh' ? '12.5' : '10.5',
+            'font-weight': '600',
+            class: 'serif'
+          });
+          tTitle.textContent = state.lang === 'zh' ? s.shortZh : s.shortEn;
+
+          const tSub = createSvgEl('text', {
+            x: pMain.x.toFixed(2),
+            y: (pMain.y + 8).toFixed(2),
+            'text-anchor': 'middle',
+            'dominant-baseline': 'middle',
+            fill: semColorVar(s.sem),
+            'font-size': '8.8',
+            'font-weight': '600'
+          });
+          tSub.textContent = state.lang === 'zh' ? s.verdictShortZh : s.verdictShortEn;
+
+          gMain.appendChild(tTitle);
+          gMain.appendChild(tSub);
+          el.labelsLayer.appendChild(gMain);
+          labelNodes.push({ el: gMain, x: pMain.x, y: pMain.y });
+
+          // Cardinal direction at r=88
+          const pDir = polar(cx, cy, 88, s.centerAngle);
+          const gDir = createSvgEl('g', { 'data-x': pDir.x.toFixed(2), 'data-y': pDir.y.toFixed(2) });
+          const tDir = createSvgEl('text', {
+            x: pDir.x.toFixed(2),
+            y: pDir.y.toFixed(2),
+            'text-anchor': 'middle',
+            'dominant-baseline': 'middle',
+            fill: 'var(--text-secondary)',
+            'font-size': '10.5',
+            'font-weight': '500'
+          });
+          tDir.textContent = state.lang === 'zh' ? s.dirZh : s.dirEn;
+          gDir.appendChild(tDir);
+          el.labelsLayer.appendChild(gDir);
+          labelNodes.push({ el: gDir, x: pDir.x, y: pDir.y });
+          cardinalNodes[s.id] = tDir;
+
+          // Inner Lo Shu numeral at r=61
+          const pNum = polar(cx, cy, 61, s.centerAngle);
+          const gNum = createSvgEl('g', { 'data-x': pNum.x.toFixed(2), 'data-y': pNum.y.toFixed(2) });
+          const tNum = createSvgEl('text', {
+            x: pNum.x.toFixed(2),
+            y: pNum.y.toFixed(2),
+            'text-anchor': 'middle',
+            'dominant-baseline': 'middle',
+            fill: 'var(--text-muted)',
+            'font-size': '10.5',
+            'font-weight': '600',
+            class: 'serif'
+          });
+          tNum.textContent = String(s.starNum);
+          gNum.appendChild(tNum);
+          el.labelsLayer.appendChild(gNum);
+          labelNodes.push({ el: gNum, x: pNum.x, y: pNum.y });
+          numNodes[s.id] = tNum;
+        });
+
+        updateLabelCounterRotations(state.displayAngle);
+      }
+
+      function updateLabelCounterRotations(angleDeg) {
+        const counter = (-angleDeg).toFixed(2);
+        for (let i = 0; i < labelNodes.length; i++) {
+          const n = labelNodes[i];
+          n.el.setAttribute('transform', `rotate(${counter} ${n.x.toFixed(1)} ${n.y.toFixed(1)})`);
         }
       }
 
-      function buildQuickDirsAndList() {
-        el.quickDirs.innerHTML = '';
-        el.sectorList.innerHTML = '';
+      function applyTheme(themeName) {
+        state.theme = themeName;
+        document.documentElement.setAttribute('data-theme', themeName);
+        el.metaThemeColor.setAttribute('content', THEME_META_COLOR[themeName] || '#090a0d');
+        try { localStorage.setItem(THEME_KEY, themeName); } catch {}
 
-        SECTORS.forEach((s) => {
+        el.themeBtnText.textContent = I18N[state.lang].themes[themeName];
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+        });
+        el.mineralFillsLayer.querySelectorAll('.mineral-wedge').forEach((w) => {
+          w.setAttribute('opacity', themeName === 'mineral' ? '1' : '0');
+        });
+      }
+
+      function renderGoals() {
+        el.goalStrip.innerHTML = '';
+        GOALS.forEach((g) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'qdir-btn';
-          btn.dataset.sector = s.id;
-          btn.textContent = state.lang === 'zh' ? s.dirZh : s.dirEn;
+          btn.className = 'goal-chip' + (state.targetSectorId === g.sectorId ? ' active' : '');
+          btn.innerHTML = `${GOAL_ICONS[g.sectorId]}<span>${state.lang === 'zh' ? g.zh : g.en}</span>`;
           btn.addEventListener('click', () => {
-            if (state.sensorActive) {
-              stopSensor();
+            if (state.targetSectorId === g.sectorId) {
+              state.targetSectorId = null;
+            } else {
+              state.targetSectorId = g.sectorId;
+              state.wasAligned = false;
+              const target = getSectorById(g.sectorId);
+              if (!state.sensorActive) {
+                setManualHeading(target.centerAngle);
+              }
+              if (navigator.vibrate) {
+                try { navigator.vibrate(10); } catch {}
+              }
             }
-            if (state.locked) {
-              state.locked = false;
-              updateLockUI();
-            }
-            setManualHeading(s.centerAngle);
+            renderGoals();
+            renderReadout();
           });
-          el.quickDirs.appendChild(btn);
-
-          const item = document.createElement('div');
-          item.className = 'sector-item';
-          item.dataset.sector = s.id;
-          const badgeClass = `badge-${s.ratingLevel}`;
-          item.innerHTML = `
-            <div class="sector-item-top">
-              <span>${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn})` : `${s.fullEn} (${s.dirZh})`}</span>
-              <span class="badge ${badgeClass}">${state.lang === 'zh' ? s.ratingZh : s.ratingEn}</span>
-            </div>
-            <div class="sector-item-mid">#${s.starNum} · ${state.lang === 'zh' ? s.starZh : s.starEn}</div>
-            <div class="sector-item-bot">${s.rangeLabel}</div>
-          `;
-          item.addEventListener('click', () => {
-            if (state.sensorActive) stopSensor();
-            if (state.locked) {
-              state.locked = false;
-              updateLockUI();
-            }
-            setManualHeading(s.centerAngle);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          el.sectorList.appendChild(item);
+          el.goalStrip.appendChild(btn);
         });
       }
 
       function setManualHeading(deg) {
-        const norm = normalizeAngle(deg);
-        state.rawHeading = norm;
+        state.rawHeading = normalizeAngle(deg);
         state.hasSmoothedInit = false;
-        el.angleSlider.value = String(Math.round(getEffectiveHeading()) % 360);
         updateTargetRotation();
         renderReadout();
       }
 
       function updateTargetRotation() {
-        const heading = getEffectiveHeading();
-        const desired = -heading;
-        const delta = ((desired - state.targetAngle + 540) % 360) - 180;
-        state.targetAngle += delta;
+        const desired = -getEffectiveHeading();
+        state.targetAngle += shortestDelta(state.targetAngle, desired);
       }
 
       function animateCompass() {
         const diff = state.targetAngle - state.displayAngle;
-        if (Math.abs(diff) > 0.05) {
-          state.displayAngle += diff * 0.25;
-        } else {
+        if (Math.abs(diff) > 0.04) {
+          state.displayAngle += diff * 0.22;
+          el.dialRotor.style.transform = `rotate(${state.displayAngle.toFixed(2)}deg)`;
+          updateLabelCounterRotations(state.displayAngle);
+        } else if (state.displayAngle !== state.targetAngle) {
           state.displayAngle = state.targetAngle;
+          el.dialRotor.style.transform = `rotate(${state.displayAngle.toFixed(2)}deg)`;
+          updateLabelCounterRotations(state.displayAngle);
         }
-        const rot = `rotate(${state.displayAngle.toFixed(2)}deg)`;
-        el.dialGroup.style.transform = rot;
-        el.miniDialGroup.style.transform = rot;
         animFrameId = requestAnimationFrame(animateCompass);
       }
 
@@ -1504,151 +2269,291 @@
         const s = getSectorForHeading(heading);
         const t = I18N[state.lang];
 
-        el.headingDeg.textContent = `${rounded}°`;
-        el.headingDir.textContent = state.lang === 'zh' ? `${s.dirZh} ${s.dirEn}` : `${s.dirEn} (${s.dirZh})`;
-        el.hudStarName.textContent = state.lang === 'zh' ? `${s.starZh} (${s.starNum})` : `${s.starEn} (#${s.starNum})`;
-        el.hudRating.textContent = state.lang === 'zh' ? s.ratingZh : s.ratingEn;
-        el.hudRating.className = `badge badge-${s.ratingLevel}`;
-        el.hudRange.textContent = s.rangeLabel;
+        // Center hub digital complication
+        el.hubDeg.textContent = `${rounded}°`;
+        el.hubDir.textContent = state.lang === 'zh' ? `${s.fullZh} ${s.dirEn}` : `${s.fullEn} ${s.dirZh}`;
 
-        // Keep manual slider synced with effective heading
-        el.angleSlider.value = String(rounded);
-
-        // Detail card
-        el.detailChip.textContent = String(s.starNum);
-        el.detailChip.style.background = s.bgColor;
-        el.detailChip.style.color = s.textColor;
-        el.detailTitle.textContent =
-          state.lang === 'zh'
-            ? `${s.fullZh} (${s.dirEn}) · ${s.starZh}`
-            : `${s.fullEn} (${s.dirZh}) · ${s.starEn}`;
-        el.detailStars.textContent = (s.starStyle === 'hollow' ? '☆' : '★').repeat(s.starCount);
-        el.detailStars.className = `badge badge-${s.ratingLevel}`;
-        el.detailDesc.textContent = state.lang === 'zh' ? s.descZh : s.descEn;
-
-        el.quickDirs.querySelectorAll('.qdir-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.sector === s.id);
-        });
-        el.sectorList.querySelectorAll('.sector-item').forEach((item) => {
-          item.classList.toggle('active', item.dataset.sector === s.id);
+        // Active rim arc glow & inner highlights
+        SECTORS.forEach((sec) => {
+          const isActive = sec.id === s.id;
+          const arc = arcNodes[sec.id];
+          if (arc) {
+            arc.setAttribute('opacity', isActive ? '1' : '0.38');
+            arc.setAttribute('stroke-width', isActive ? '5.5' : '4');
+            arc.setAttribute('filter', isActive ? 'url(#arcGlow)' : 'none');
+          }
+          const card = cardinalNodes[sec.id];
+          if (card) {
+            card.setAttribute('fill', isActive ? 'var(--text-primary)' : 'var(--text-secondary)');
+            card.setAttribute('font-weight', isActive ? '700' : '500');
+          }
+          const num = numNodes[sec.id];
+          if (num) {
+            num.setAttribute('fill', isActive ? 'var(--accent-gold)' : 'var(--text-muted)');
+          }
         });
 
-        el.offsetLabel.textContent = t.offsetLabel(state.offset);
-        el.calibToggleLabel.textContent = t.calibToggle(state.offset);
+        // Verdict card
+        el.verdictPill.textContent = state.lang === 'zh' ? s.verdictPillZh : s.verdictPillEn;
+        el.verdictPill.className = `sem-pill ${s.sem}`;
+        el.verdictRange.textContent = s.rangeLabel;
+        el.verdictHeadline.textContent = state.lang === 'zh' ? s.plainTitleZh : s.plainTitleEn;
+        el.loreToggleBtn.textContent = `${state.lang === 'zh' ? s.starZh : s.starEn} · ${s.starNum} ${state.loreOpen ? '▴' : '▾'}`;
+        el.verdictSummary.textContent = state.lang === 'zh' ? s.summaryZh : s.summaryEn;
+        el.doBody.textContent = state.lang === 'zh' ? s.doZh : s.doEn;
+        el.dontBody.textContent = state.lang === 'zh' ? s.dontZh : s.dontEn;
+        el.loreElement.textContent = state.lang === 'zh' ? s.elementZh : s.elementEn;
+        el.loreColors.textContent = state.lang === 'zh' ? s.colorsZh : s.colorsEn;
+        el.lorePeriod9.textContent = state.lang === 'zh' ? s.period9Zh : s.period9En;
 
-        // Hide manual angle slider while live sensor is running so touch scrolling doesn't interrupt it
-        el.manualSliderRow.classList.toggle('hidden', state.sensorActive);
+        // Guided turn banner
+        if (state.targetSectorId) {
+          const target = getSectorById(state.targetSectorId);
+          const targetName = state.lang === 'zh' ? `${target.fullZh}·${target.shortZh}` : `${target.fullEn} ${target.shortEn}`;
+          const delta = shortestDelta(heading, target.centerAngle);
+          const absDelta = Math.abs(delta);
+          el.turnBanner.classList.add('show');
 
+          if (absDelta <= 18) {
+            el.turnBanner.classList.add('aligned');
+            el.compassWrap.classList.add('aligned');
+            el.turnBannerText.textContent = t.aligned(targetName);
+            if (!state.wasAligned) {
+              state.wasAligned = true;
+              if (navigator.vibrate) { try { navigator.vibrate(25); } catch {} }
+            }
+          } else {
+            state.wasAligned = false;
+            el.turnBanner.classList.remove('aligned');
+            el.compassWrap.classList.remove('aligned');
+            el.turnBannerText.textContent = delta > 0 ? t.turnRight(Math.round(absDelta), targetName) : t.turnLeft(Math.round(absDelta), targetName);
+          }
+        } else {
+          el.turnBanner.classList.remove('show', 'aligned');
+          el.compassWrap.classList.remove('aligned');
+        }
+
+        // Tilt bubble & whisper status line
+        const maxTilt = Math.max(Math.abs(state.tiltBeta), Math.abs(state.tiltGamma));
+        const bx = 180 + Math.max(-22, Math.min(22, state.tiltGamma * 0.55));
+        const by = 180 + Math.max(-22, Math.min(22, state.tiltBeta * 0.55));
+        el.tiltBubble.setAttribute('cx', bx.toFixed(1));
+        el.tiltBubble.setAttribute('cy', by.toFixed(1));
+
+        el.statusLine.classList.remove('warn');
         if (state.locked) {
-          el.statusDot.className = 'dot locked';
+          el.liveDot.className = 'live-dot locked';
           el.statusText.textContent = t.statusLocked;
         } else if (state.sensorActive) {
-          el.statusDot.className = 'dot live';
-          el.statusText.textContent = t.statusLive;
+          el.liveDot.className = 'live-dot on';
+          if (typeof state.compassAccuracy === 'number' && (state.compassAccuracy < 0 || state.compassAccuracy > 25)) {
+            el.statusLine.classList.add('warn');
+            el.statusText.textContent = t.statusAccuracy(state.compassAccuracy);
+          } else if (maxTilt > 28) {
+            el.statusLine.classList.add('warn');
+            el.statusText.textContent = t.statusTilt;
+          } else {
+            el.statusText.textContent = t.statusLive;
+          }
         } else {
-          el.statusDot.className = 'dot manual';
+          el.liveDot.className = 'live-dot';
           el.statusText.textContent = t.statusManual;
         }
 
-        if (state.sensorActive) {
-          if (state.sensorSource === 'ios') el.sensorSourceText.textContent = t.sourceIOS;
-          else if (state.sensorSource === 'android-abs') el.sensorSourceText.textContent = t.sourceAndroidAbs;
-          else el.sensorSourceText.textContent = t.sourceAndroidRel;
+        // Sync tune sheet controls
+        el.angleSlider.value = String(rounded);
+        el.manualAngleLbl.textContent = t.manualAngle(rounded);
+        el.offsetLbl.textContent = t.offsetLbl(state.offset);
+      }
 
-          if (typeof state.compassAccuracy === 'number' && (state.compassAccuracy < 0 || state.compassAccuracy > 25)) {
-            el.accuracyWarn.textContent = t.accuracyLow(state.compassAccuracy);
-            el.accuracyWarn.classList.add('show');
-          } else {
-            el.accuracyWarn.classList.remove('show');
-          }
-        } else {
-          el.sensorSourceText.textContent = t.sourceDrag;
-          el.accuracyWarn.classList.remove('show');
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function renderHomeTab() {
+        const t = I18N[state.lang];
+        const total = state.rooms.length;
+        const goodCount = state.rooms.filter((r) => getSectorById(r.sectorId).isGood).length;
+
+        el.statTotal.textContent = String(total);
+        el.statGood.textContent = String(goodCount);
+        el.statBad.textContent = String(total - goodCount);
+        el.homeCount.textContent = String(total);
+        el.homeCount.classList.toggle('show', total > 0);
+
+        if (total === 0) {
+          el.roomList.innerHTML = `<div class="empty-box">${t.emptyHome}</div>`;
+          return;
         }
+
+        el.roomList.innerHTML = '';
+        state.rooms.forEach((room) => {
+          const s = getSectorById(room.sectorId);
+          const item = document.createElement('div');
+          item.className = 'room-item';
+          item.innerHTML = `
+            <div class="room-head">
+              <div class="room-title">
+                <span>${escapeHtml(room.name)}</span>
+                <span class="sem-pill ${s.sem}">${state.lang === 'zh' ? s.verdictShortZh : s.verdictShortEn}</span>
+              </div>
+              <button type="button" class="text-btn" data-del="${room.id}">${state.lang === 'zh' ? '删除' : 'Remove'}</button>
+            </div>
+            <div style="font-size:0.76rem;color:var(--accent-gold);font-weight:600;">
+              ${room.heading}° · ${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn}) · #${s.starNum} ${s.starZh}` : `${s.fullEn} (${s.dirZh}) · #${s.starNum} ${s.starEn}`}
+            </div>
+            <div style="font-size:0.78rem;line-height:1.5;color:var(--text-secondary);">
+              ${state.lang === 'zh' ? s.doZh : s.doEn}
+            </div>
+          `;
+          item.querySelector('[data-del]').addEventListener('click', () => {
+            state.rooms = state.rooms.filter((r) => r.id !== room.id);
+            persistRooms();
+            renderHomeTab();
+          });
+          el.roomList.appendChild(item);
+        });
+      }
+
+      function renderGuideTab() {
+        const t = I18N[state.lang];
+        el.guideList.innerHTML = '';
+        const list = SECTORS.filter((s) => {
+          if (state.guideFilter === 'good') return s.isGood;
+          if (state.guideFilter === 'bad') return !s.isGood;
+          return true;
+        });
+
+        list.forEach((s) => {
+          const card = document.createElement('div');
+          card.className = 'guide-card';
+          card.innerHTML = `
+            <div class="verdict-top">
+              <div class="verdict-left">
+                <div class="verdict-badges">
+                  <span class="sem-pill ${s.sem}">${state.lang === 'zh' ? s.verdictPillZh : s.verdictPillEn}</span>
+                  <span style="font-size:0.71rem;color:var(--text-muted);">${s.rangeLabel}</span>
+                </div>
+                <div class="verdict-headline">${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn}) · #${s.starNum} ${s.starZh}` : `${s.fullEn} (${s.dirZh}) · #${s.starNum} ${s.starEn}`}</div>
+              </div>
+            </div>
+            <p class="verdict-summary">${state.lang === 'zh' ? s.period9Zh : s.period9En}</p>
+            <div class="split-advice">
+              <div class="advice-col">
+                <span class="advice-label">${t.doLabel}</span>
+                <span class="advice-body">${state.lang === 'zh' ? s.doZh : s.doEn}</span>
+              </div>
+              <div class="advice-col dont">
+                <span class="advice-label">${t.dontLabel}</span>
+                <span class="advice-body">${state.lang === 'zh' ? s.dontZh : s.dontEn}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px;">
+              <span style="font-size:0.71rem;color:var(--text-muted);">${state.lang === 'zh' ? s.colorsZh : s.colorsEn}</span>
+              <button type="button" class="locate-link" data-loc="${s.id}">${t.locateBtn}</button>
+            </div>
+          `;
+          card.querySelector('[data-loc]').addEventListener('click', () => {
+            state.targetSectorId = s.id;
+            state.wasAligned = false;
+            switchTab('compass');
+            if (!state.sensorActive) setManualHeading(s.centerAngle);
+            renderGoals();
+            renderReadout();
+          });
+          el.guideList.appendChild(card);
+        });
+      }
+
+      function switchTab(tabName) {
+        state.tab = tabName;
+        el.viewCompass.classList.toggle('active', tabName === 'compass');
+        el.viewHome.classList.toggle('active', tabName === 'home');
+        el.viewGuide.classList.toggle('active', tabName === 'guide');
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function updateLanguageUI() {
         const t = I18N[state.lang];
         el.appTitle.textContent = t.title;
-        el.appSub.textContent = t.sub;
-        el.langBtn.textContent = t.langToggle;
-        el.manualLabel.textContent = t.manualLabel;
+        el.themeBtnText.textContent = t.themes[state.theme];
+        el.helpBtnText.textContent = t.helpBtn;
+        el.langBtn.textContent = t.langBtn;
+        el.sensorBtnText.textContent = state.sensorActive ? t.stopSensor : t.enableSensor;
+        el.doLabel.textContent = t.doLabel;
+        el.dontLabel.textContent = t.dontLabel;
+        el.turnClearBtn.textContent = t.turnClear;
+        el.navCompass.textContent = t.navCompass;
+        el.navHome.textContent = t.navHome;
+        el.navGuide.textContent = t.navGuide;
+        el.homeTitle.textContent = t.homeTitle;
+        el.homeSub.textContent = t.homeSub;
+        el.statTotalLbl.textContent = t.statTotal;
+        el.statGoodLbl.textContent = t.statGood;
+        el.statBadLbl.textContent = t.statBad;
+        el.goTagRoomBtn.textContent = t.goTagRoom;
+        el.copyReportBtn.textContent = t.copyReport;
+        el.lichunNote.innerHTML = t.lichunNote;
+        el.centerTitle.textContent = t.centerTitle;
+        el.centerBadge.textContent = t.centerBadge;
+        el.centerDesc.textContent = t.centerDesc;
+        el.centerDoLbl.textContent = t.doLabel;
+        el.centerDontLbl.textContent = t.dontLabel;
+        el.centerDo.textContent = t.centerDo;
+        el.centerDont.textContent = t.centerDont;
+        el.filterAll.textContent = t.filterAll;
+        el.filterGood.textContent = t.filterGood;
+        el.filterBad.textContent = t.filterBad;
+        el.helpTitle.textContent = t.helpTitle;
+        el.helpOkBtn.textContent = t.helpOk;
+        el.saveTitle.textContent = t.saveTitle;
+        el.roomNameInput.placeholder = t.savePh;
+        el.confirmSaveBtn.textContent = t.confirmSave;
+        el.tuneTitle.textContent = t.tuneTitle;
+        el.themePickLabel.textContent = t.themePick;
+        el.thObsidian.textContent = t.themesFull.obsidian;
+        el.thPorcelain.textContent = t.themesFull.porcelain;
+        el.thMineral.textContent = t.themesFull.mineral;
         el.resetOffsetBtn.textContent = t.resetOffset;
-        el.hintBox.textContent = t.hint;
-        el.toggleAllLabel.textContent = t.toggleAll;
-        updateSensorBtnUI();
-        updateLockUI();
-        buildQuickDirsAndList();
+        el.tuneDoneBtn.textContent = t.done;
+
+        buildHorologicalDial();
+        renderGoals();
         renderReadout();
+        renderHomeTab();
+        renderGuideTab();
       }
 
-      function updateSensorBtnUI() {
-        const t = I18N[state.lang];
-        if (state.sensorActive) {
-          el.sensorBtn.classList.add('live');
-          el.sensorBtnIcon.textContent = '📡';
-          el.sensorBtnText.textContent = t.stopSensor;
-        } else {
-          el.sensorBtn.classList.remove('live');
-          el.sensorBtnIcon.textContent = '🧭';
-          el.sensorBtnText.textContent = t.enableSensor;
-        }
-      }
-
-      function updateLockUI() {
-        const t = I18N[state.lang];
-        if (state.locked) {
-          el.lockBtn.classList.add('locked');
-          el.lockBtnIcon.textContent = '🔒';
-          el.lockBtnText.textContent = t.unlock;
-        } else {
-          el.lockBtn.classList.remove('locked');
-          el.lockBtnIcon.textContent = '🔓';
-          el.lockBtnText.textContent = t.lock;
-        }
-      }
-
-      function getScreenOrientationAngle() {
+      // Sensor Logic (iOS webkitCompassHeading + Android deviceorientationabsolute)
+      function getScreenAngle() {
         if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
           return window.screen.orientation.angle;
         }
-        if (typeof window.orientation === 'number') {
-          return window.orientation;
-        }
-        return 0;
+        return typeof window.orientation === 'number' ? window.orientation : 0;
       }
 
       function handleOrientation(event) {
         if (!state.sensorActive || state.locked) return;
+        if (typeof event.beta === 'number' && !Number.isNaN(event.beta)) state.tiltBeta = event.beta;
+        if (typeof event.gamma === 'number' && !Number.isNaN(event.gamma)) state.tiltGamma = event.gamma;
 
         let heading = null;
         if (typeof event.webkitCompassHeading === 'number' && !Number.isNaN(event.webkitCompassHeading)) {
-          const screenAngle = getScreenOrientationAngle();
-          heading = normalizeAngle(event.webkitCompassHeading + screenAngle);
-          state.sensorSource = 'ios';
-          if (typeof event.webkitCompassAccuracy === 'number') {
-            state.compassAccuracy = event.webkitCompassAccuracy;
-          }
+          heading = normalizeAngle(event.webkitCompassHeading + getScreenAngle());
+          if (typeof event.webkitCompassAccuracy === 'number') state.compassAccuracy = event.webkitCompassAccuracy;
         } else if (typeof event.alpha === 'number' && !Number.isNaN(event.alpha)) {
           if (event.type === 'deviceorientationabsolute' || event.absolute === true) {
             state.hasAbsoluteSensor = true;
           } else if (state.hasAbsoluteSensor) {
-            // Ignore non-absolute fallback events once absolute magnetometer is active
             return;
           }
-          const screenAngle = getScreenOrientationAngle();
-          heading = normalizeAngle(360 - event.alpha + screenAngle);
-          state.sensorSource = event.absolute || event.type === 'deviceorientationabsolute' ? 'android-abs' : 'android-rel';
+          heading = normalizeAngle(360 - event.alpha + getScreenAngle());
         }
-
         if (heading === null) return;
 
         state.sensorReceivedData = true;
-        if (sensorTimeout) {
-          clearTimeout(sensorTimeout);
-          sensorTimeout = null;
-        }
-
+        if (sensorTimeout) { clearTimeout(sensorTimeout); sensorTimeout = null; }
         state.rawHeading = smoothCircularAngle(state.rawHeading, heading, 0.25);
         updateTargetRotation();
         renderReadout();
@@ -1660,7 +2565,8 @@
         state.hasAbsoluteSensor = false;
         state.hasSmoothedInit = false;
         state.compassAccuracy = null;
-        updateSensorBtnUI();
+        el.sensorBtn.classList.add('live');
+        el.sensorBtnText.textContent = I18N[state.lang].stopSensor;
         renderReadout();
 
         window.addEventListener('deviceorientationabsolute', handleOrientation, true);
@@ -1677,40 +2583,34 @@
 
       function stopSensor() {
         state.sensorActive = false;
-        state.sensorSource = 'drag';
         state.compassAccuracy = null;
+        state.tiltBeta = 0;
+        state.tiltGamma = 0;
         window.removeEventListener('deviceorientationabsolute', handleOrientation, true);
         window.removeEventListener('deviceorientation', handleOrientation, true);
-        if (sensorTimeout) {
-          clearTimeout(sensorTimeout);
-          sensorTimeout = null;
-        }
-        updateSensorBtnUI();
+        if (sensorTimeout) { clearTimeout(sensorTimeout); sensorTimeout = null; }
+        el.sensorBtn.classList.remove('live');
+        el.sensorBtnText.textContent = I18N[state.lang].enableSensor;
         renderReadout();
       }
 
       async function toggleSensor() {
         const t = I18N[state.lang];
-        if (state.sensorActive) {
-          stopSensor();
-          return;
-        }
-
+        if (state.sensorActive) { stopSensor(); return; }
         if (typeof window.DeviceOrientationEvent === 'undefined') {
           showToast(t.toastUnsupported);
           return;
         }
-
         if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
           try {
-            const response = await window.DeviceOrientationEvent.requestPermission();
-            if (response === 'granted') {
+            const res = await window.DeviceOrientationEvent.requestPermission();
+            if (res === 'granted') {
               startSensorListeners();
               showToast(t.toastGranted);
             } else {
               showToast(t.toastDenied);
             }
-          } catch (err) {
+          } catch {
             showToast(t.toastDenied);
           }
         } else {
@@ -1719,51 +2619,102 @@
         }
       }
 
-      function getPointerAngle(clientX, clientY) {
-        const rect = el.compassWrap.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      // Direct Drag on Dial
+      function pointerAngle(cx, cy) {
+        const r = el.compassWrap.getBoundingClientRect();
+        return (Math.atan2(cy - (r.top + r.height / 2), cx - (r.left + r.width / 2)) * 180) / Math.PI;
       }
 
       el.compassWrap.addEventListener('pointerdown', (e) => {
         if (state.locked) return;
         if (state.sensorActive) stopSensor();
         state.dragging = true;
-        state.dragStartPointerAngle = getPointerAngle(e.clientX, e.clientY);
+        state.dragStartPointerAngle = pointerAngle(e.clientX, e.clientY);
         state.dragStartHeading = state.rawHeading;
         el.compassWrap.setPointerCapture(e.pointerId);
       });
 
       el.compassWrap.addEventListener('pointermove', (e) => {
         if (!state.dragging || state.locked) return;
-        const currentPointerAngle = getPointerAngle(e.clientX, e.clientY);
-        const delta = currentPointerAngle - state.dragStartPointerAngle;
+        const delta = pointerAngle(e.clientX, e.clientY) - state.dragStartPointerAngle;
         setManualHeading(state.dragStartHeading - delta);
       });
 
-      function endDrag() {
-        state.dragging = false;
-      }
-
+      const endDrag = () => { state.dragging = false; };
       el.compassWrap.addEventListener('pointerup', endDrag);
       el.compassWrap.addEventListener('pointercancel', endDrag);
 
-      // Control Listeners
+      // Save Room Modal
+      function openSaveModal() {
+        const heading = Math.round(getEffectiveHeading()) % 360;
+        const s = getSectorForHeading(heading);
+        el.savePreview.innerHTML =
+          state.lang === 'zh'
+            ? `当前正前方：<strong>${heading}° ${s.fullZh} (${s.dirEn})</strong> · ${s.starZh}（${s.verdictShortZh}）`
+            : `Facing: <strong>${heading}° ${s.fullEn} (${s.dirZh})</strong> · ${s.starEn} (${s.verdictShortEn})`;
+
+        state.selectedPreset = ROOM_PRESETS[state.lang][0];
+        el.roomNameInput.value = '';
+        el.presetTags.innerHTML = '';
+        ROOM_PRESETS[state.lang].forEach((tag) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-btn' + (tag === state.selectedPreset ? ' active' : '');
+          btn.textContent = tag;
+          btn.addEventListener('click', () => {
+            state.selectedPreset = tag;
+            el.roomNameInput.value = '';
+            el.presetTags.querySelectorAll('.tag-btn').forEach((b) => b.classList.toggle('active', b.textContent === tag));
+          });
+          el.presetTags.appendChild(btn);
+        });
+        openModal('saveModal');
+      }
+
+      // Wire Controls
       el.sensorBtn.addEventListener('click', toggleSensor);
 
       el.lockBtn.addEventListener('click', () => {
         state.locked = !state.locked;
-        updateLockUI();
+        el.lockBtn.classList.toggle('active', state.locked);
         renderReadout();
-        showToast(state.locked ? I18N[state.lang].toastLocked : I18N[state.lang].toastUnlocked);
+      });
+
+      el.saveRoomBtn.addEventListener('click', openSaveModal);
+      el.tuneBtn.addEventListener('click', () => openModal('tuneModal'));
+      el.helpBtn.addEventListener('click', () => openModal('helpModal'));
+
+      el.themeBtn.addEventListener('click', () => {
+        const nextIdx = (THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length;
+        applyTheme(THEME_ORDER[nextIdx]);
+      });
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+      });
+
+      el.langBtn.addEventListener('click', () => {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        updateLanguageUI();
+      });
+
+      el.loreToggleBtn.addEventListener('click', () => {
+        state.loreOpen = !state.loreOpen;
+        el.loreDrawer.classList.toggle('open', state.loreOpen);
+        renderReadout();
+      });
+
+      el.turnClearBtn.addEventListener('click', () => {
+        state.targetSectorId = null;
+        renderGoals();
+        renderReadout();
       });
 
       el.angleSlider.addEventListener('input', (e) => {
         if (state.sensorActive) stopSensor();
         if (state.locked) {
           state.locked = false;
-          updateLockUI();
+          el.lockBtn.classList.remove('active');
         }
         setManualHeading(Number(e.target.value) - state.offset);
       });
@@ -1779,33 +2730,86 @@
         el.offsetSlider.value = '0';
         updateTargetRotation();
         renderReadout();
-        showToast(I18N[state.lang].toastResetOffset);
       });
 
-      el.calibToggleBtn.addEventListener('click', () => {
-        state.calibExpanded = !state.calibExpanded;
-        el.calibBox.classList.toggle('hidden', !state.calibExpanded);
-        el.calibToggleBtn.setAttribute('aria-expanded', String(state.calibExpanded));
-        el.calibToggleArrow.textContent = state.calibExpanded ? '▲' : '▼';
+      el.confirmSaveBtn.addEventListener('click', () => {
+        const name = el.roomNameInput.value.trim() || state.selectedPreset || (state.lang === 'zh' ? '我的区域' : 'My Spot');
+        const heading = Math.round(getEffectiveHeading()) % 360;
+        const s = getSectorForHeading(heading);
+        state.rooms.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          heading,
+          sectorId: s.id
+        });
+        persistRooms();
+        renderHomeTab();
+        closeModal('saveModal');
+        showToast(I18N[state.lang].toastSaved(name));
       });
 
-      el.langBtn.addEventListener('click', () => {
-        state.lang = state.lang === 'zh' ? 'en' : 'zh';
-        updateLanguageUI();
+      el.goTagRoomBtn.addEventListener('click', () => switchTab('compass'));
+
+      el.copyReportBtn.addEventListener('click', () => {
+        if (state.rooms.length === 0) {
+          showToast(I18N[state.lang].toastEmptyCopy);
+          return;
+        }
+        const lines = [
+          state.lang === 'zh' ? '【2027 丁未年居家流年方位报告】' : '[2027 Feng Shui Home Report]',
+          ...state.rooms.map((r) => {
+            const s = getSectorById(r.sectorId);
+            return state.lang === 'zh'
+              ? `• ${r.name}：${s.fullZh}(${r.heading}°) → #${s.starNum} ${s.starZh} [${s.verdictShortZh}]｜${s.summaryZh}`
+              : `• ${r.name}: ${s.fullEn}(${r.heading}°) → #${s.starNum} ${s.starEn} [${s.verdictShortEn}] | ${s.summaryEn}`;
+          })
+        ];
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang].toastCopied)).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
       });
 
-      el.toggleAllBtn.addEventListener('click', () => {
-        state.allExpanded = !state.allExpanded;
-        el.sectorList.classList.toggle('hidden', !state.allExpanded);
-        el.toggleAllBtn.setAttribute('aria-expanded', String(state.allExpanded));
-        el.toggleAllArrow.textContent = state.allExpanded ? '▲' : '▼';
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(I18N[state.lang].toastCopied); } catch {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      document.querySelectorAll('#guideFilters .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.guideFilter = btn.dataset.filter;
+          document.querySelectorAll('#guideFilters .filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderGuideTab();
+        });
+      });
+
+      document.querySelectorAll('[data-close]').forEach((b) => {
+        b.addEventListener('click', () => closeModal(b.dataset.close));
+      });
+
+      document.querySelectorAll('.backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
       });
 
       // Init
-      buildCompassSvg();
+      applyTheme(state.theme);
       updateLanguageUI();
       updateTargetRotation();
       state.displayAngle = state.targetAngle;
+      el.dialRotor.style.transform = `rotate(${state.displayAngle.toFixed(2)}deg)`;
+      updateLabelCounterRotations(state.displayAngle);
       if (animFrameId) cancelAnimationFrame(animFrameId);
       animFrameId = requestAnimationFrame(animateCompass);
     })();
