@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" id="metaThemeColor" content="#f5f2eb" />
+  <meta name="theme-color" id="metaThemeColor" content="#efe6d8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>2027 居家流年罗盘 · 丁未年九宫飞星</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
        THREE ULTRA-CLEAN GALLERY LIGHT THEMES
@@ -1036,20 +1039,1551 @@
     @media (max-width: 350px) {
       .split-advice { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V8 INTERACTIVE MICRO-MOTION, 3x3 FLOORPLAN & ITEM CHECKER
+       ============================================================ */
+    @keyframes viewFadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .view.active {
+      animation: viewFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:active {
+      transform: scale(0.965);
+    }
+
+    @keyframes rippleExpand {
+      0%   { r: 56; opacity: 0.78; stroke-width: 3; }
+      100% { r: 172; opacity: 0; stroke-width: 0.5; }
+    }
+    .ripple-active {
+      animation: rippleExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .item-checker {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 10px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-checker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .item-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .item-chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .item-chip.active {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border-color: var(--accent-gold);
+    }
+    .item-verdict-box {
+      display: none;
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      animation: viewFadeUp 0.2s ease;
+    }
+    .item-verdict-box.show { display: block; }
+    .item-verdict-box.good { background: var(--sem-good-bg); border-color: rgba(31,122,92,0.22); color: var(--text-primary); }
+    .item-verdict-box.warn { background: var(--sem-warn-bg); border-color: rgba(192,122,44,0.24); color: var(--text-primary); }
+    .item-verdict-box.bad  { background: var(--sem-bad-bg);  border-color: rgba(196,61,51,0.24); color: var(--text-primary); }
+
+    .grid-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .grid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .palace-cell {
+      position: relative;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      padding: 9px 6px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .palace-cell:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .palace-cell.has-room {
+      background: var(--bg-surface);
+      border-color: var(--accent-gold);
+      box-shadow: 0 4px 12px rgba(28, 27, 24, 0.06);
+    }
+    .palace-cell.center-cell {
+      background: var(--sem-good-bg);
+      border-color: rgba(31, 122, 92, 0.25);
+    }
+    .pc-dir { font-size: 0.66rem; color: var(--text-muted); font-weight: 600; }
+    .pc-star { font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
+    .pc-sem { font-size: 0.64rem; font-weight: 600; }
+    .pc-sem.good { color: var(--sem-good); }
+    .pc-sem.warn { color: var(--sem-warn); }
+    .pc-sem.bad  { color: var(--sem-bad); }
+    .pc-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 2px; }
+    .pc-tag {
+      font-size: 0.62rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      font-weight: 600;
+      max-width: 78px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .check-pill.done {
+      background: var(--sem-good-bg);
+      border-color: rgba(31, 122, 92, 0.35);
+      color: var(--sem-good);
+    }
+    .room-item.is-done { opacity: 0.72; }
+    .room-item.is-done .room-advice-txt { text-decoration: line-through; }
+
+    .scenario-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scenario-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scenario-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .scenario-pill.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-ink);
+    }
+    .scenario-result {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: viewFadeUp 0.2s ease;
+    }
+    .progress-bar-wrap {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sem-good);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       V9 APPLE LIQUID GLASS + ZERO BOX-IN-BOX + UNDERLINE TABS
+       (User UI Craft Standard: sculpted liquid-highlight pills,
+        single-layer surfaces, zero square-in-square nesting,
+        underline tabs, brand-tinted ambient diffused glow)
+       ============================================================ */
+    body {
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -6%, var(--accent-gold-soft), transparent 70%),
+        var(--bg-canvas);
+      background-attachment: fixed;
+    }
+
+    /* 1. Sculpted Apple Liquid Glass Pills (All Secondary / Icon / Chip Buttons) */
+    .top-pill,
+    .circle-btn,
+    .goal-chip,
+    .item-chip,
+    .check-pill,
+    .locate-link,
+    .lore-tag {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 1px rgba(28, 27, 24, 0.03),
+        0 4px 14px -2px rgba(28, 27, 24, 0.06),
+        0 1px 2px rgba(28, 27, 24, 0.04) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+    }
+
+    .top-pill:hover,
+    .circle-btn:hover,
+    .goal-chip:hover,
+    .item-chip:hover,
+    .check-pill:hover,
+    .locate-link:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 1),
+        0 8px 20px -4px rgba(28, 27, 24, 0.09),
+        0 1px 3px rgba(28, 27, 24, 0.05) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Active Liquid Glass Pill (Tinted Brand Specular Glass) */
+    .goal-chip.active,
+    .item-chip.active,
+    .circle-btn.active {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 88%, #ffffff) 0%, var(--accent-gold) 100%) !important;
+      color: var(--accent-gold-ink) !important;
+      border: 1px solid rgba(255, 255, 255, 0.32) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+        0 8px 20px -6px color-mix(in srgb, var(--accent-gold) 52%, transparent) !important;
+    }
+
+    .check-pill.done {
+      background: linear-gradient(180deg, rgba(31, 122, 92, 0.16) 0%, rgba(31, 122, 92, 0.08) 100%) !important;
+      border-color: rgba(31, 122, 92, 0.28) !important;
+      color: var(--sem-good) !important;
+    }
+
+    /* 2. Sculpted Apple Liquid Glass Primary CTA Button */
+    .cta-primary {
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 86%, #ffffff) 0%, var(--accent-gold) 100%) !important;
+      color: var(--accent-gold-ink) !important;
+      border: 1px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+        0 12px 26px -8px color-mix(in srgb, var(--accent-gold) 55%, transparent),
+        0 2px 6px rgba(28, 27, 24, 0.08) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+    }
+    .cta-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+        0 16px 30px -8px color-mix(in srgb, var(--accent-gold) 62%, transparent) !important;
+    }
+    .cta-primary.live {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.65) 100%) !important;
+      color: var(--sem-good) !important;
+      border: 1px solid rgba(31, 122, 92, 0.32) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+        0 8px 22px -6px rgba(31, 122, 92, 0.22) !important;
+    }
+
+    /* 3. Floating Apple Liquid Glass Bottom Dock */
+    .bottom-nav {
+      background: transparent !important;
+      border-top: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0 16px calc(10px + env(safe-area-inset-bottom)) !important;
+      pointer-events: none;
+    }
+    .bottom-nav-inner {
+      pointer-events: auto;
+      max-width: 390px !important;
+      margin: 0 auto !important;
+      padding: 6px 10px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.66) 100%) !important;
+      backdrop-filter: blur(24px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
+        0 14px 34px -6px rgba(28, 27, 24, 0.12),
+        0 2px 6px rgba(28, 27, 24, 0.05) !important;
+    }
+    .nav-btn {
+      border-radius: 999px !important;
+      padding: 6px 12px !important;
+    }
+    .nav-btn.active {
+      background: var(--accent-gold-soft) !important;
+    }
+
+    /* 4. Single-Layer Surfaces — ZERO Square-in-Square / Card-in-Card Nesting! */
+    .verdict-card,
+    .audit-hero,
+    .grid-card,
+    .scenario-card,
+    .center-palace,
+    .guide-card,
+    .room-item {
+      border-radius: 28px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%) !important;
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 12px 32px -10px rgba(28, 27, 24, 0.07),
+        0 1px 3px rgba(28, 27, 24, 0.03) !important;
+    }
+
+    /* Eliminate square boxes inside .audit-hero (hairline typographic strip instead!) */
+    .stats-grid {
+      gap: 0 !important;
+      padding: 6px 0 !important;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .stat-cell {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 6px 4px !important;
+    }
+    .stat-cell + .stat-cell {
+      border-left: 1px solid var(--border-hairline) !important;
+    }
+
+    /* Eliminate 9 squares inside a big square card -> Open Hairline Luo Shu Porcelain Matrix */
+    .nine-grid {
+      gap: 0 !important;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: transparent !important;
+    }
+    .palace-cell {
+      border-radius: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-right: 1px solid var(--border-hairline) !important;
+      border-bottom: 1px solid var(--border-hairline) !important;
+      padding: 12px 6px !important;
+      min-height: 84px !important;
+    }
+    .palace-cell:nth-child(3n) {
+      border-right: none !important;
+    }
+    .palace-cell:nth-last-child(-n+3) {
+      border-bottom: none !important;
+    }
+    .palace-cell:hover {
+      background: var(--accent-gold-soft) !important;
+      transform: none !important;
+    }
+    .palace-cell.has-room {
+      background: color-mix(in srgb, var(--accent-gold-soft) 75%, transparent) !important;
+      box-shadow: none !important;
+    }
+    .palace-cell.center-cell {
+      background: var(--sem-good-bg) !important;
+    }
+
+    /* Eliminate inner box inside Verdict Card (.item-verdict-box -> clean left-accented editorial note) */
+    .item-verdict-box {
+      border: none !important;
+      border-left: 2.5px solid var(--accent-gold) !important;
+      border-radius: 0 12px 12px 0 !important;
+      background: transparent !important;
+      padding: 4px 0 4px 12px !important;
+    }
+    .item-verdict-box.good { border-left-color: var(--sem-good) !important; background: transparent !important; }
+    .item-verdict-box.warn { border-left-color: var(--sem-warn) !important; background: transparent !important; }
+    .item-verdict-box.bad  { border-left-color: var(--sem-bad)  !important; background: transparent !important; }
+
+    /* Eliminate inner box inside Scenario Card -> hairline divider */
+    .scenario-result {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid var(--border-hairline) !important;
+      border-radius: 0 !important;
+      padding: 10px 0 0 !important;
+    }
+
+    /* Eliminate dashed rectangle empty state */
+    .empty-card {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 16px 8px !important;
+      color: var(--text-muted) !important;
+    }
+
+    /* Eliminate harsh box around Li Chun note */
+    .lichun-note {
+      background: transparent !important;
+      border: none !important;
+      border-left: 2.5px solid var(--accent-gold) !important;
+      border-radius: 0 !important;
+      padding: 4px 0 4px 12px !important;
+    }
+
+    /* 5. Clean Editorial Underline Tabs (Instead of Pill/Segmented Boxes!) */
+    .filter-pills,
+    .scenario-pills {
+      display: flex !important;
+      gap: 18px !important;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0 !important;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar,
+    .scenario-pills::-webkit-scrollbar { display: none; }
+
+    .filter-pill,
+    .scenario-pill {
+      position: relative;
+      height: 36px !important;
+      padding: 0 2px !important;
+      border-radius: 0 !important;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--text-muted) !important;
+      font-size: 0.82rem !important;
+      font-weight: 500 !important;
+      white-space: nowrap;
+      flex: 0 0 auto !important;
+      transition: color 0.18s ease, border-color 0.2s ease !important;
+    }
+    .filter-pill:hover,
+    .scenario-pill:hover {
+      color: var(--text-primary) !important;
+      transform: none !important;
+    }
+    .filter-pill.active,
+    .scenario-pill.active {
+      color: var(--accent-gold) !important;
+      font-weight: 700 !important;
+      border-bottom-color: var(--accent-gold) !important;
+      background: transparent !important;
+    }
+
+    /* Modal sheets & theme picker pills (round, liquid glass, zero squares) */
+    .sheet {
+      border-radius: 30px 30px 0 0 !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 100%) !important;
+      backdrop-filter: blur(26px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    }
+    .theme-opt,
+    .tag-btn,
+    .input-box {
+      border-radius: 999px !important;
+    }
+
+    /* ============================================================
+       V10 PROGRESSIVE DISCLOSURE (CLEAN BY DEFAULT, EXPAND ON TAP)
+       ============================================================ */
+    .shell {
+      padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Verdict Card collapsible body */
+    .verdict-expand-body {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border-hairline);
+      animation: viewFadeUp 0.22s ease;
+    }
+    .verdict-expand-body.open {
+      display: flex;
+    }
+
+    .verdict-head-click {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Guide Compact Accordion List (Scan all 9 palaces at a glance!) */
+    .guide-acc-card {
+      border-radius: 22px !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 24px -10px rgba(28, 27, 24, 0.06),
+        0 1px 2px rgba(28, 27, 24, 0.03);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .guide-acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+    }
+    .guide-acc-trigger:active {
+      transform: none !important;
+      background: var(--accent-gold-soft);
+    }
+    .guide-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .guide-acc-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .guide-acc-num.good { background: var(--sem-good-bg); color: var(--sem-good); }
+    .guide-acc-num.warn { background: var(--sem-warn-bg); color: var(--sem-warn); }
+    .guide-acc-num.bad  { background: var(--sem-bad-bg);  color: var(--sem-bad); }
+    .guide-acc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .guide-acc-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guide-acc-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guide-acc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .guide-chev {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: transform 0.22s ease;
+    }
+    .guide-acc-card.open .guide-chev {
+      transform: rotate(180deg);
+    }
+    .guide-acc-body {
+      display: none;
+      padding: 0 16px 15px;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px;
+      animation: viewFadeUp 0.2s ease;
+    }
+    .guide-acc-card.open .guide-acc-body {
+      display: flex;
+    }
+
+    /* Compact 1-line Li Chun caption */
+    .lichun-note {
+      font-size: 0.73rem !important;
+      color: var(--text-secondary) !important;
+      padding: 2px 0 2px 10px !important;
+    }
+
+    /* ============================================================
+       V11 LUXURY PRO MAX — SONG DYNASTY PORCELAIN, INK-WASH & GOLD
+       Applied uniformly across every page, button, card, dock & sheet
+       ============================================================ */
+    :root,
+    [data-theme="porcelain"] {
+      --bg-canvas: #efe6d8;
+      --lux-gold-1: #e4cca0;
+      --lux-gold-2: #c59f63;
+      --lux-gold-3: #9d773e;
+      --lux-gold-hair: rgba(197, 162, 106, 0.52);
+      --lux-gold-soft: rgba(197, 162, 106, 0.24);
+      --lux-paper: rgba(255, 251, 244, 0.78);
+      --lux-paper-strong: rgba(255, 252, 246, 0.90);
+      --lux-pill-bg: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(246, 238, 224, 0.84) 100%);
+      --lux-shadow-soft: 0 12px 32px rgba(98, 74, 40, 0.09), 0 2px 8px rgba(98, 74, 40, 0.04);
+      --lux-shadow-btn: 0 6px 16px rgba(98, 74, 40, 0.10), 0 1px 3px rgba(98, 74, 40, 0.06);
+      --lux-jade-1: #245746;
+      --lux-jade-2: #163b2f;
+      --lux-jade-glow: rgba(24, 72, 56, 0.34);
+      --lux-backdrop-tint: linear-gradient(180deg, rgba(246, 238, 224, 0.16) 0%, rgba(243, 234, 219, 0.04) 45%, rgba(235, 223, 203, 0.18) 100%);
+      --lux-backdrop-filter: saturate(1.02) contrast(1.01);
+      --dial-text: #27221b;
+      --dial-tick: rgba(168, 138, 92, 0.45);
+      --dial-tick-major: rgba(132, 102, 58, 0.82);
+      --dial-divider: rgba(190, 158, 110, 0.34);
+      --dial-rim: rgba(198, 164, 108, 0.72);
+      --dial-ring: rgba(198, 164, 108, 0.55);
+      --accent-gold: #1c5b48;
+      --sem-good: #1f6b53;
+      --sem-warn: #b66c2a;
+      --sem-bad: #b53429;
+    }
+
+    [data-theme="celadon"] {
+      --bg-canvas: #e5eeeb;
+      --lux-gold-1: #d4cbb4;
+      --lux-gold-2: #a59d84;
+      --lux-gold-3: #6e7d75;
+      --lux-gold-hair: rgba(132, 158, 148, 0.48);
+      --lux-gold-soft: rgba(132, 158, 148, 0.22);
+      --lux-paper: rgba(247, 252, 250, 0.80);
+      --lux-paper-strong: rgba(250, 254, 252, 0.92);
+      --lux-pill-bg: linear-gradient(180deg, rgba(251, 255, 253, 0.92) 0%, rgba(232, 243, 239, 0.84) 100%);
+      --lux-shadow-soft: 0 12px 32px rgba(28, 66, 56, 0.09), 0 2px 8px rgba(28, 66, 56, 0.04);
+      --lux-shadow-btn: 0 6px 16px rgba(28, 66, 56, 0.10), 0 1px 3px rgba(28, 66, 56, 0.06);
+      --lux-jade-1: #1e594d;
+      --lux-jade-2: #123c34;
+      --lux-jade-glow: rgba(22, 74, 63, 0.32);
+      --lux-backdrop-tint: linear-gradient(180deg, rgba(218, 236, 231, 0.50) 0%, rgba(229, 241, 238, 0.42) 50%, rgba(210, 230, 224, 0.54) 100%);
+      --lux-backdrop-filter: hue-rotate(115deg) saturate(0.55) brightness(1.03);
+      --dial-text: #1c2c28;
+      --dial-tick: rgba(104, 138, 128, 0.42);
+      --dial-tick-major: rgba(62, 102, 92, 0.80);
+      --dial-divider: rgba(112, 146, 136, 0.30);
+      --dial-rim: rgba(138, 166, 155, 0.68);
+      --dial-ring: rgba(138, 166, 155, 0.50);
+      --accent-gold: #185e50;
+    }
+
+    [data-theme="sandstone"] {
+      --bg-canvas: #eceff4;
+      --lux-gold-1: #d9d6cf;
+      --lux-gold-2: #9b9992;
+      --lux-gold-3: #646a75;
+      --lux-gold-hair: rgba(140, 148, 164, 0.44);
+      --lux-gold-soft: rgba(140, 148, 164, 0.20);
+      --lux-paper: rgba(250, 251, 253, 0.82);
+      --lux-paper-strong: rgba(252, 253, 255, 0.93);
+      --lux-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 241, 247, 0.86) 100%);
+      --lux-shadow-soft: 0 12px 32px rgba(32, 42, 62, 0.09), 0 2px 8px rgba(32, 42, 62, 0.04);
+      --lux-shadow-btn: 0 6px 16px rgba(32, 42, 62, 0.10), 0 1px 3px rgba(32, 42, 62, 0.06);
+      --lux-jade-1: #2a4563;
+      --lux-jade-2: #1b2f47;
+      --lux-jade-glow: rgba(34, 58, 86, 0.34);
+      --lux-backdrop-tint: linear-gradient(180deg, rgba(232, 237, 245, 0.56) 0%, rgba(240, 243, 248, 0.48) 50%, rgba(226, 232, 242, 0.60) 100%);
+      --lux-backdrop-filter: saturate(0.28) brightness(1.03) contrast(0.98);
+      --dial-text: #1f2530;
+      --dial-tick: rgba(124, 134, 152, 0.42);
+      --dial-tick-major: rgba(74, 86, 108, 0.78);
+      --dial-divider: rgba(132, 142, 160, 0.28);
+      --dial-rim: rgba(152, 160, 174, 0.64);
+      --dial-ring: rgba(152, 160, 174, 0.48);
+      --accent-gold: #2c4a6b;
+    }
+
+    body {
+      background: var(--bg-canvas) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", Georgia, serif !important;
+    }
+
+    /* Full-bleed Song Dynasty Ink-Wash Landscape & Xuan Paper Ambient Backdrop */
+    .ambient-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    .ambient-scene-art {
+      position: absolute;
+      inset: -12px;
+      background-image: url('assets/bg-landscape.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      filter: var(--lux-backdrop-filter);
+      transform: scale(1.015);
+      transition: filter 0.65s ease;
+    }
+
+    .ambient-scene-tint {
+      position: absolute;
+      inset: 0;
+      background: var(--lux-backdrop-tint);
+      transition: background 0.65s ease;
+    }
+
+    /* Subtle warm gallery halo behind center dial */
+    .ambient-scene-halo {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      width: min(520px, 115vw);
+      height: min(520px, 115vw);
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 250, 238, 0.56) 0%, rgba(244, 224, 185, 0.16) 44%, rgba(244, 224, 185, 0) 72%);
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      background: transparent !important;
+    }
+
+    /* ---- HEADER & BRAND DIVIDER ---- */
+    .topbar {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: 10px;
+      background: transparent !important;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 21px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em;
+      color: var(--dial-text) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background: linear-gradient(180deg, transparent 0%, var(--lux-gold-2) 50%, transparent 100%);
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
+    .brand-year {
+      background: linear-gradient(180deg, rgba(222, 230, 219, 0.85) 0%, rgba(208, 219, 206, 0.78) 100%) !important;
+      color: var(--lux-jade-2) !important;
+      border: 1px solid rgba(182, 165, 128, 0.42) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 6px rgba(70, 56, 36, 0.05);
+      font-weight: 600 !important;
+      letter-spacing: 0.03em;
+      padding: 4px 11px !important;
+    }
+
+    /* Gold-Rimmed Frosted Porcelain Top Action Pills */
+    .top-pill {
+      background: var(--lux-pill-bg) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), var(--lux-shadow-btn) !important;
+      backdrop-filter: blur(14px) saturate(1.15);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+      color: var(--dial-text) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+    }
+
+    .top-pill:hover {
+      border-color: var(--lux-gold-2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 20px rgba(132, 98, 48, 0.15) !important;
+      transform: translateY(-1px);
+    }
+
+    .top-pill:active {
+      transform: scale(0.93) !important;
+    }
+
+    .top-pill svg {
+      color: #5e4b32;
+    }
+
+    /* ---- GOAL STRIP CHIPS ---- */
+    .goal-strip {
+      gap: 7px !important;
+      padding: 4px 2px 10px !important;
+    }
+
+    .goal-chip {
+      background: var(--lux-pill-bg) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 4px 12px rgba(102, 78, 42, 0.08) !important;
+      backdrop-filter: blur(12px) saturate(1.12);
+      -webkit-backdrop-filter: blur(12px) saturate(1.12);
+      color: #3a3126 !important;
+      font-weight: 500 !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease !important;
+    }
+
+    .goal-chip svg {
+      color: #7c6240 !important;
+      opacity: 0.9;
+    }
+
+    .goal-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--lux-gold-2) !important;
+    }
+
+    .goal-chip:active {
+      transform: scale(0.94) !important;
+    }
+
+    .goal-chip.active {
+      background: linear-gradient(135deg, rgba(35, 86, 68, 0.94) 0%, rgba(20, 56, 44, 0.96) 100%) !important;
+      border-color: var(--lux-gold-1) !important;
+      color: #fdf6e7 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 206, 0.45), 0 8px 20px var(--lux-jade-glow) !important;
+    }
+
+    .goal-chip.active svg {
+      color: #ebd39f !important;
+      opacity: 1;
+    }
+
+    /* Guided Turn Banner */
+    .turn-banner {
+      background: linear-gradient(135deg, rgba(255, 252, 244, 0.90) 0%, rgba(244, 235, 218, 0.88) 100%) !important;
+      border: 1px solid var(--lux-gold-2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(108, 82, 42, 0.12) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .turn-banner.aligned {
+      background: linear-gradient(135deg, rgba(26, 76, 59, 0.94) 0%, rgba(16, 48, 37, 0.96) 100%) !important;
+      border-color: var(--lux-gold-1) !important;
+      color: #fdf6e7 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 244, 216, 0.4), 0 10px 26px var(--lux-jade-glow) !important;
+    }
+
+    .turn-clear {
+      border: 1px solid var(--lux-gold-hair) !important;
+      background: rgba(255, 255, 255, 0.65) !important;
+    }
+
+    /* ---- 3D SCULPTED GOLD-BEZEL LUOPAN COMPASS ---- */
+    .dial-stage {
+      padding: 4px 0 6px !important;
+    }
+
+    .wheel-shell {
+      position: relative;
+      border-radius: 50%;
+      box-shadow:
+        0 24px 52px rgba(96, 70, 34, 0.18),
+        0 8px 20px rgba(96, 70, 34, 0.10),
+        0 0 0 1px rgba(226, 198, 146, 0.55) !important;
+      transition: box-shadow 0.45s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel-shell.aligned-glow {
+      box-shadow:
+        0 24px 56px rgba(24, 90, 68, 0.24),
+        0 0 0 2px rgba(214, 182, 120, 0.85),
+        0 0 34px rgba(214, 182, 120, 0.42) !important;
+    }
+
+    #compassSvg {
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(102, 78, 42, 0.08));
+    }
+
+    /* Status Line with 4-Point Champagne Gold Star */
+    .dial-subhint {
+      color: #6b5d4d !important;
+      font-size: 12.5px !important;
+      letter-spacing: 0.02em;
+      gap: 7px !important;
+      margin: 4px 0 10px !important;
+    }
+
+    .live-dot {
+      width: 12px !important;
+      height: 12px !important;
+      border-radius: 0 !important;
+      background: linear-gradient(135deg, #d7b272 0%, #a88246 100%) !important;
+      clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+      box-shadow: none !important;
+      transition: all 0.3s ease;
+    }
+
+    .live-dot.live {
+      width: 9px !important;
+      height: 9px !important;
+      border-radius: 50% !important;
+      clip-path: none !important;
+      background: var(--sem-good) !important;
+      box-shadow: 0 0 0 4px rgba(31, 107, 83, 0.20) !important;
+      animation: luxPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes luxPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(31, 107, 83, 0.24); }
+      50% { box-shadow: 0 0 0 7px rgba(31, 107, 83, 0.06); }
+    }
+
+    /* ---- EMERALD-JADE GOLD-VEIN MARBLE PRIMARY CTA ---- */
+    .action-row {
+      gap: 10px !important;
+      margin-bottom: 14px !important;
+    }
+
+    .cta-primary {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(180deg, rgba(255, 248, 228, 0.16) 0%, rgba(20, 56, 44, 0.26) 48%, rgba(11, 34, 26, 0.44) 100%),
+        url('assets/jade-marble.jpg') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border: 1.5px solid rgba(216, 185, 126, 0.82) !important;
+      color: #fdf7eb !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 224, 0.46),
+        inset 0 -1px 2px rgba(8, 26, 20, 0.48),
+        0 10px 26px var(--lux-jade-glow),
+        0 3px 8px rgba(14, 42, 33, 0.20) !important;
+      text-shadow: 0 1px 2px rgba(8, 24, 18, 0.42);
+      letter-spacing: 0.05em;
+      font-weight: 600 !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease !important;
+    }
+
+    [data-theme="sandstone"] .cta-primary {
+      background-image:
+        linear-gradient(135deg, rgba(36, 62, 92, 0.84) 0%, rgba(22, 40, 62, 0.90) 100%),
+        url('assets/jade-marble.jpg') !important;
+      border-color: rgba(206, 198, 180, 0.78) !important;
+    }
+
+    .cta-primary svg {
+      color: #ebd39f !important;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Animated Diagonal Gold Sheen Sweep */
+    .cta-primary::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -65%;
+      width: 48%;
+      height: 140%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 242, 205, 0.30) 50%, transparent 100%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: goldSheenSweep 5.5s ease-in-out infinite;
+    }
+
+    @keyframes goldSheenSweep {
+      0%, 72% { left: -65%; opacity: 0; }
+      78% { opacity: 1; }
+      100% { left: 135%; opacity: 0; }
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 228, 0.56),
+        0 14px 32px var(--lux-jade-glow),
+        0 4px 10px rgba(14, 42, 33, 0.24) !important;
+      filter: brightness(1.04);
+    }
+
+    .cta-primary:active {
+      transform: scale(0.97) !important;
+    }
+
+    .cta-primary.active {
+      border-color: #f0d79e !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 228, 0.55),
+        0 0 0 3px rgba(214, 182, 120, 0.28),
+        0 12px 28px var(--lux-jade-glow) !important;
+    }
+
+    /* Gold-Rimmed Frosted Porcelain Circular Buttons */
+    .circle-btn {
+      background: var(--lux-pill-bg) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(178, 146, 98, 0.14),
+        var(--lux-shadow-btn) !important;
+      backdrop-filter: blur(14px) saturate(1.15);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+      color: #4a3b28 !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+    }
+
+    .circle-btn:hover {
+      transform: translateY(-1.5px);
+      border-color: var(--lux-gold-2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 22px rgba(126, 94, 48, 0.16) !important;
+    }
+
+    .circle-btn:active {
+      transform: scale(0.92) !important;
+    }
+
+    .circle-btn.active {
+      background: linear-gradient(145deg, var(--lux-jade-1) 0%, var(--lux-jade-2) 100%) !important;
+      border-color: var(--lux-gold-1) !important;
+      color: #f6e6c2 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.4), 0 8px 20px var(--lux-jade-glow) !important;
+    }
+
+    /* ---- LUXURY SINGLE-LAYER PORCELAIN-GOLD CARDS (ALL 3 TABS) ---- */
+    .verdict-card,
+    .audit-hero,
+    .grid-card,
+    .room-item,
+    .scenario-card,
+    .guide-acc-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--lux-paper) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        inset 0 0 0 3px rgba(255, 251, 242, 0.38),
+        var(--lux-shadow-soft) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border-radius: 22px !important;
+    }
+
+    /* Subtle Ink-Wash Mountain Watermark on Hero Cards (Matches Image 2) */
+    .verdict-card::after,
+    .audit-hero::after,
+    .scenario-card::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 190px;
+      height: 100px;
+      background-image: url('assets/card-mountain.jpg');
+      background-size: cover;
+      background-position: right bottom;
+      mix-blend-mode: multiply;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 90% 92%, #000 35%, transparent 86%);
+      mask-image: radial-gradient(ellipse 92% 88% at 90% 92%, #000 35%, transparent 86%);
+    }
+
+    .verdict-card > *,
+    .audit-hero > *,
+    .scenario-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .verdict-title,
+    .audit-title,
+    .grid-title,
+    .scenario-title,
+    .guide-acc-title {
+      color: var(--dial-text) !important;
+    }
+
+    /* Verdict Expand Button (Champagne Porcelain Pill) */
+    .lore-toggle-btn {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(244, 235, 220, 0.84) 100%) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      color: #5c4b34 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(108, 82, 42, 0.08) !important;
+      font-weight: 500 !important;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .lore-toggle-btn:hover {
+      border-color: var(--lux-gold-2) !important;
+      transform: translateY(-1px);
+    }
+
+    .lore-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Item Chips inside Verdict Drawer & Secondary Pills */
+    .item-chip,
+    .btn-secondary,
+    .room-btn {
+      background: var(--lux-pill-bg) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      color: #3f3428 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 8px rgba(102, 78, 42, 0.07) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease !important;
+    }
+
+    .item-chip:hover,
+    .btn-secondary:hover,
+    .room-btn:hover {
+      border-color: var(--lux-gold-2) !important;
+      transform: translateY(-1px);
+    }
+
+    .item-chip:active,
+    .btn-secondary:active,
+    .room-btn:active {
+      transform: scale(0.95);
+    }
+
+    .item-chip.active {
+      background: linear-gradient(135deg, var(--lux-jade-1) 0%, var(--lux-jade-2) 100%) !important;
+      border-color: var(--lux-gold-1) !important;
+      color: #fdf6e7 !important;
+      box-shadow: 0 5px 14px var(--lux-jade-glow) !important;
+    }
+
+    /* Primary Buttons in Tab 2 & Modals */
+    .btn-primary {
+      background-image:
+        linear-gradient(180deg, rgba(255, 248, 228, 0.14) 0%, rgba(16, 48, 37, 0.32) 100%),
+        url('assets/jade-marble.jpg') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border: 1.2px solid rgba(216, 185, 126, 0.80) !important;
+      color: #fdf7eb !important;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.42), 0 8px 20px var(--lux-jade-glow) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* ---- TAB 2: 3x3 LUO SHU NINE-PALACE FLOORPLAN ---- */
+    .nine-grid {
+      gap: 8px !important;
+    }
+
+    .grid-cell {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(246, 239, 226, 0.78) 100%) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(102, 78, 42, 0.06) !important;
+      border-radius: 14px !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+    }
+
+    .grid-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--lux-gold-2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 18px rgba(118, 90, 46, 0.12) !important;
+    }
+
+    .grid-cell:active {
+      transform: scale(0.96);
+    }
+
+    .grid-cell.center-cell {
+      background: linear-gradient(145deg, rgba(244, 232, 206, 0.84) 0%, rgba(235, 218, 184, 0.76) 100%) !important;
+      border-color: rgba(196, 158, 96, 0.65) !important;
+    }
+
+    .room-item {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease !important;
+    }
+
+    .room-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--lux-gold-2) !important;
+    }
+
+    /* ---- TAB 3: 2027 GUIDE, SHIMMERING PROGRESS & GOLD UNDERLINE TABS ---- */
+    .lichun-note {
+      background: linear-gradient(135deg, rgba(255, 251, 242, 0.86) 0%, rgba(245, 235, 216, 0.80) 100%) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px rgba(102, 78, 42, 0.06) !important;
+      border-radius: 16px !important;
+      backdrop-filter: blur(14px);
+    }
+
+    .guide-progress-track {
+      background: rgba(194, 162, 110, 0.20) !important;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .guide-progress-bar {
+      background: linear-gradient(90deg, var(--lux-jade-1) 0%, #3a856b 55%, var(--lux-gold-2) 100%) !important;
+      box-shadow: 0 0 10px rgba(31, 107, 83, 0.35);
+    }
+
+    /* Underline Tabs (Clean Gold Indicator — Zero Clunky Boxes) */
+    .scenario-pills,
+    .guide-filters {
+      border-bottom: 1px solid rgba(194, 162, 110, 0.28) !important;
+      padding-bottom: 0 !important;
+      gap: 4px !important;
+    }
+
+    .scenario-pill,
+    .guide-filter {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 2.5px solid transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      color: #70604c !important;
+      padding: 8px 12px !important;
+      transition: color 0.22s ease, border-color 0.22s ease !important;
+    }
+
+    .scenario-pill.active,
+    .guide-filter.active {
+      background: transparent !important;
+      color: var(--lux-jade-2) !important;
+      border-bottom-color: var(--lux-gold-2) !important;
+      font-weight: 600 !important;
+    }
+
+    .guide-acc-card {
+      transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.22s ease !important;
+    }
+
+    .guide-acc-card.open {
+      border-color: var(--lux-gold-2) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 16px 38px rgba(102, 78, 42, 0.12) !important;
+    }
+
+    .guide-star-badge {
+      background: linear-gradient(145deg, rgba(255, 252, 245, 0.95) 0%, rgba(242, 232, 212, 0.90) 100%) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px rgba(102, 78, 42, 0.10) !important;
+    }
+
+    /* ---- FLOATING PORCELAIN-GOLD BOTTOM DOCK WITH 3D EMERALD MEDALLION ---- */
+    .bottom-nav {
+      z-index: 30;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      background: linear-gradient(180deg, rgba(255, 252, 245, 0.88) 0%, rgba(244, 236, 222, 0.84) 100%) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 14px 36px rgba(92, 68, 34, 0.15),
+        0 4px 12px rgba(92, 68, 34, 0.07) !important;
+      backdrop-filter: blur(22px) saturate(1.2) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+      border-radius: 36px !important;
+      padding: 6px !important;
+    }
+
+    .nav-btn {
+      position: relative;
+      border-radius: 30px !important;
+      padding: 6px 10px 7px !important;
+      gap: 3px !important;
+      background: transparent !important;
+      color: #6b5d4c !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease, color 0.22s ease !important;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    .nav-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-btn svg {
+      width: 20px !important;
+      height: 20px !important;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, rgba(255, 254, 250, 0.78) 0%, rgba(238, 229, 212, 0.62) 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(102, 78, 42, 0.07) !important;
+      color: var(--lux-jade-2) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-btn.active .nav-icon-wrap {
+      width: 34px;
+      height: 34px;
+      background-image:
+        linear-gradient(180deg, rgba(255, 248, 228, 0.16) 0%, rgba(14, 44, 34, 0.42) 100%),
+        url('assets/jade-marble.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 1.5px solid rgba(220, 190, 132, 0.88);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 220, 0.50),
+        0 5px 14px var(--lux-jade-glow);
+      color: #f6e7c4 !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active .nav-icon-wrap svg {
+      width: 18px !important;
+      height: 18px !important;
+      color: #f6e7c4 !important;
+    }
+
+    .nav-count {
+      background: linear-gradient(135deg, var(--lux-jade-1), var(--lux-jade-2)) !important;
+      border: 1px solid rgba(220, 190, 132, 0.75) !important;
+      color: #fdf6e7 !important;
+    }
+
+    /* ---- LUXURY BOTTOM SHEETS, SLIDERS & TOAST ---- */
+    .backdrop {
+      background: rgba(34, 26, 16, 0.36) !important;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .sheet {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(246, 239, 226, 0.95) 100%) !important;
+      border-top: 1.5px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 -16px 44px rgba(68, 48, 22, 0.18) !important;
+      padding-top: 22px !important;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--lux-gold-2), transparent);
+      opacity: 0.75;
+    }
+
+    .sheet-close {
+      background: var(--lux-pill-bg) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 8px rgba(102, 78, 42, 0.08) !important;
+    }
+
+    .step-num {
+      background: linear-gradient(145deg, var(--lux-jade-1), var(--lux-jade-2)) !important;
+      border: 1px solid var(--lux-gold-1) !important;
+      color: #f6e7c4 !important;
+      box-shadow: 0 4px 10px var(--lux-jade-glow);
+    }
+
+    .preset-chip {
+      background: var(--lux-pill-bg) !important;
+      border: 1px solid var(--lux-gold-hair) !important;
+      color: #3f3428 !important;
+      transition: transform 0.2s ease, border-color 0.2s ease !important;
+    }
+
+    .preset-chip:active {
+      transform: scale(0.95);
+    }
+
+    .sheet-input {
+      background: rgba(255, 253, 249, 0.92) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 2px 5px rgba(102, 78, 42, 0.05) !important;
+    }
+
+    .sheet-input:focus {
+      border-color: var(--lux-gold-2) !important;
+      box-shadow: 0 0 0 3px rgba(197, 159, 99, 0.18) !important;
+    }
+
+    /* Custom Champagne-Gold Range Sliders */
+    input[type="range"] {
+      accent-color: var(--lux-jade-1);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf8 0%, #e5cfa4 60%, #b99356 100%);
+      border: 1.5px solid #fff;
+      box-shadow: 0 3px 10px rgba(96, 70, 32, 0.28);
+      cursor: pointer;
+    }
+
+    .theme-card {
+      background: var(--lux-pill-bg) !important;
+      border: 1.2px solid var(--lux-gold-hair) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(102, 78, 42, 0.06) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease !important;
+    }
+
+    .theme-card.active {
+      border-color: var(--lux-gold-2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 0 0 2px rgba(197, 159, 99, 0.34), 0 8px 20px rgba(102, 78, 42, 0.12) !important;
+    }
+
+    /* Gold-Rimmed Floating Toast */
+    .toast {
+      background: linear-gradient(135deg, rgba(28, 62, 50, 0.94) 0%, rgba(16, 40, 32, 0.96) 100%) !important;
+      border: 1px solid rgba(220, 190, 132, 0.72) !important;
+      color: #fdf6e7 !important;
+      box-shadow: 0 12px 30px rgba(16, 42, 32, 0.32) !important;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Smooth View Entrance Transition */
+    .view.active {
+      animation: luxViewFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes luxViewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
   </style>
 </head>
 <body>
+  <!-- Song Dynasty Xuan-Paper, Ink-Wash Landscape & Gold Clouds Ambient Backdrop -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-scene-art"></div>
+    <div class="ambient-scene-tint"></div>
+    <div class="ambient-scene-halo"></div>
+  </div>
+
   <div class="shell">
     <!-- Clean Single-Line Header (Guaranteed Zero Wrapping) -->
     <header class="topbar">
       <div class="brand-left">
         <h1 class="brand-title serif" id="appTitle">流年罗盘</h1>
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-year">2027 丁未</span>
       </div>
       <div class="top-actions">
         <button type="button" class="top-pill" id="themeBtn" aria-label="切换罗盘风格">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
           <span id="themeBtnText">玉瓷</span>
+        </button>
+        <button type="button" class="top-pill icon-only" id="soundBtn" aria-label="开关玉磬音效" title="音效开关">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="soundIconOff" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
         <button type="button" class="top-pill icon-only" id="helpBtn" aria-label="30秒新手教程" title="怎么测">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1074,21 +2608,65 @@
         <div class="wheel-shell" id="compassWrap" title="拖动旋转罗盘">
           <svg id="compassSvg" viewBox="0 0 400 400" role="img" aria-label="2027 丁未年九宫飞星罗盘">
             <defs>
-              <!-- Whisper-Soft Gallery Elevation Shadow for Center Porcelain Island -->
-              <filter id="hubFloatShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1c1b18" flood-opacity="0.09" />
-                <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#1c1b18" flood-opacity="0.05" />
-              </filter>
+              <!-- Brushed Champagne-Gold 3D Outer Bezel Gradient -->
+              <linearGradient id="goldBezelGrad" x1="12%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#f7ebd2" />
+                <stop offset="22%" stop-color="#d5b378" />
+                <stop offset="50%" stop-color="#f2dfb8" />
+                <stop offset="76%" stop-color="#ba9252" />
+                <stop offset="100%" stop-color="#ebd5a7" />
+              </linearGradient>
+
+              <!-- Fine Inner Champagne Gold Hairline Gradient -->
+              <linearGradient id="goldHairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e5caa0" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#b78f50" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#ecd6ad" stop-opacity="0.92" />
+              </linearGradient>
+
+              <!-- Warm Song Ivory Porcelain Dial Face -->
+              <radialGradient id="porcelainFaceGrad" cx="46%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#fffdf9" />
+                <stop offset="68%" stop-color="#faf3e6" />
+                <stop offset="100%" stop-color="#eee2cd" />
+              </radialGradient>
+
+              <!-- Recessed Inner Porcelain Sanctuary -->
+              <radialGradient id="porcelainInnerGrad" cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stop-color="#fffcf6" />
+                <stop offset="76%" stop-color="#f7efe1" />
+                <stop offset="100%" stop-color="#ede0ca" />
+              </radialGradient>
+
+              <!-- Elevated Center Tianchi Island Porcelain -->
+              <radialGradient id="tianchiHubGrad" cx="42%" cy="34%" r="68%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="70%" stop-color="#fbf5ea" />
+                <stop offset="100%" stop-color="#efe3ce" />
+              </radialGradient>
 
               <!-- Soft 12 O'Clock Active Focus Wash -->
               <linearGradient id="topFocusWash" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.11" />
-                <stop offset="75%" stop-color="var(--accent-gold)" stop-opacity="0.02" />
-                <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0" />
+                <stop offset="0%" stop-color="#b88d4c" stop-opacity="0.16" />
+                <stop offset="70%" stop-color="#b88d4c" stop-opacity="0.03" />
+                <stop offset="100%" stop-color="#b88d4c" stop-opacity="0" />
               </linearGradient>
 
+              <!-- Faceted Ruby Jewel Gradient for 12 O'Clock Pointer -->
+              <radialGradient id="rubyGemGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff9b8c" />
+                <stop offset="40%" stop-color="#c9382b" />
+                <stop offset="100%" stop-color="#7c1810" />
+              </radialGradient>
+
+              <!-- Gallery Elevation Shadow for Center Porcelain Island -->
+              <filter id="hubFloatShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#5a4222" flood-opacity="0.14" />
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5a4222" flood-opacity="0.08" />
+              </filter>
+
               <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="2" result="b" />
+                <feGaussianBlur stdDeviation="2.2" result="b" />
                 <feMerge>
                   <feMergeNode in="b" />
                   <feMergeNode in="SourceGraphic" />
@@ -1096,12 +2674,13 @@
               </filter>
             </defs>
 
-            <!-- 1. Pure Architectural Matte Porcelain Disc (Zero fake metallic plastic!) -->
-            <circle cx="200" cy="200" r="196" fill="var(--dial-face)" stroke="var(--dial-rim)" stroke-width="2" />
-            <!-- Subtle Recessed Inner Porcelain Ring -->
-            <circle cx="200" cy="200" r="172" fill="var(--dial-face-inner)" stroke="var(--dial-divider)" stroke-width="0.9" />
-            <!-- Pure White Inner Sanctuary -->
-            <circle cx="200" cy="200" r="88" fill="var(--dial-face)" stroke="var(--dial-divider)" stroke-width="0.8" />
+            <!-- 1. Sculpted 3D Brushed Champagne-Gold Outer Bezel + Warm Porcelain Disc -->
+            <circle cx="200" cy="200" r="196.5" fill="url(#porcelainFaceGrad)" stroke="url(#goldBezelGrad)" stroke-width="5.5" />
+            <circle cx="200" cy="200" r="193.5" fill="none" stroke="rgba(255,252,244,0.85)" stroke-width="1" />
+            <!-- Recessed Inner Porcelain Ring with Fine Gold Hairline -->
+            <circle cx="200" cy="200" r="172" fill="url(#porcelainInnerGrad)" stroke="url(#goldHairGrad)" stroke-width="1.2" />
+            <!-- Pure Inner Sanctuary Ring -->
+            <circle cx="200" cy="200" r="88" fill="url(#porcelainFaceGrad)" stroke="url(#goldHairGrad)" stroke-width="1" />
 
             <!-- 2. Fixed 12 O'Clock Subtle Focus Sector Cone -->
             <path d="M 200 200 L 134 41 A 172 172 0 0 1 266 41 Z" fill="url(#topFocusWash)" pointer-events="none" />
@@ -1115,20 +2694,25 @@
               <g id="sectorLabelsLayer"></g>
             </g>
 
-            <!-- 4. Minimalist Architectural 12 O'Clock Vernier Index (Braun / Leica inspired) -->
-            <g id="topPointer" pointer-events="none">
-              <line x1="200" y1="6" x2="200" y2="27" stroke="var(--sem-bad)" stroke-width="2.4" stroke-linecap="round" />
-              <circle cx="200" cy="34" r="3" fill="var(--sem-bad)" />
+            <!-- 4. Glowing Cinnabar-Ruby 12 O'Clock Vernier Index -->
+            <g id="topPointer" pointer-events="none" filter="url(#softGlow)">
+              <line x1="200" y1="6" x2="200" y2="27" stroke="#b93226" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="200" cy="30" r="4.6" fill="url(#rubyGemGrad)" stroke="#f6e3ba" stroke-width="1.1" />
+              <circle cx="198.8" cy="28.6" r="1.2" fill="#ffffff" opacity="0.85" />
             </g>
 
-            <!-- 5. Floating Pure-Porcelain Center Island (天池) -->
+            <!-- 4.5 Celebratory Alignment Ripple Wave -->
+            <circle id="alignRipple" cx="200" cy="200" r="56" fill="none" stroke="var(--sem-good)" stroke-width="2.2" opacity="0" pointer-events="none" />
+
+            <!-- 5. Floating Double-Gold-Rimmed Porcelain Center Island (天池) -->
             <g id="centerHub" filter="url(#hubFloatShadow)" pointer-events="none">
-              <circle cx="200" cy="200" r="56" fill="var(--dial-hub)" stroke="var(--dial-rim)" stroke-width="1.2" />
+              <circle cx="200" cy="200" r="57" fill="url(#tianchiHubGrad)" stroke="url(#goldBezelGrad)" stroke-width="2.2" />
+              <circle cx="200" cy="200" r="53.5" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="1" />
               <!-- Subtle Shifting Level Ring -->
               <circle id="levelRing" cx="200" cy="200" r="47" fill="none" stroke="var(--dial-ring)" stroke-width="1" stroke-dasharray="2 4" />
-              <!-- Crisp Swiss-Horology Numerals -->
-              <text id="hubDeg" x="200" y="193" text-anchor="middle" dominant-baseline="middle" fill="var(--dial-text)" font-size="29" font-weight="300" style="font-variant-numeric: tabular-nums;">0°</text>
-              <text id="hubDir" x="200" y="218" text-anchor="middle" dominant-baseline="middle" fill="var(--accent-gold)" font-size="11.5" font-weight="600" letter-spacing="1.6">正北 N</text>
+              <!-- Crisp Horology Numerals -->
+              <text id="hubDeg" x="200" y="192" text-anchor="middle" dominant-baseline="middle" fill="var(--dial-text)" font-size="32" font-weight="300" style="font-variant-numeric: tabular-nums;">0°</text>
+              <text id="hubDir" x="200" y="220" text-anchor="middle" dominant-baseline="middle" fill="var(--accent-gold)" font-size="12.5" font-weight="600" letter-spacing="1.5">正北 N</text>
             </g>
           </svg>
         </div>
@@ -1157,36 +2741,49 @@
         </button>
       </section>
 
-      <!-- Active Sector Verdict Card -->
+      <!-- Active Sector Verdict Card (Clean Summary by Default, Tap to Expand!) -->
       <section class="verdict-card" aria-live="polite">
-        <div class="verdict-top">
-          <div class="verdict-left">
-            <div class="verdict-badges">
-              <span class="sem-pill bad" id="verdictPill">大凶 · 宜静避动</span>
-              <span style="font-size:0.71rem;color:var(--text-muted);" id="verdictRange">337.6° - 22.5°</span>
+        <div class="verdict-head-click" id="verdictHeadClick">
+          <div class="verdict-top">
+            <div class="verdict-left">
+              <div class="verdict-badges">
+                <span class="sem-pill bad" id="verdictPill">大凶 · 宜静避动</span>
+                <span style="font-size:0.71rem;color:var(--text-muted);" id="verdictRange">337.6° - 22.5°</span>
+              </div>
+              <div class="verdict-headline" id="verdictHeadline">正北 · 避动土位</div>
             </div>
-            <div class="verdict-headline" id="verdictHeadline">正北 · 避动土位</div>
+            <button type="button" class="lore-tag" id="loreToggleBtn">详情 ▾</button>
           </div>
-          <button type="button" class="lore-tag" id="loreToggleBtn">五黄廉贞星 · 5 ▾</button>
+          <p class="verdict-summary" id="verdictSummary"></p>
         </div>
 
-        <p class="verdict-summary" id="verdictSummary"></p>
-
-        <div class="split-advice">
-          <div class="advice-col">
-            <span class="advice-label" id="doLabel">宜这样做</span>
-            <span class="advice-body" id="doBody"></span>
+        <!-- Hidden until user taps to expand -->
+        <div class="verdict-expand-body" id="loreDrawer">
+          <div class="split-advice">
+            <div class="advice-col">
+              <span class="advice-label" id="doLabel">宜这样做</span>
+              <span class="advice-body" id="doBody"></span>
+            </div>
+            <div class="advice-col dont">
+              <span class="advice-label" id="dontLabel">忌这样做</span>
+              <span class="advice-body" id="dontBody"></span>
+            </div>
           </div>
-          <div class="advice-col dont">
-            <span class="advice-label" id="dontLabel">忌这样做</span>
-            <span class="advice-body" id="dontBody"></span>
-          </div>
-        </div>
 
-        <div class="lore-drawer" id="loreDrawer">
-          <div id="loreElement"></div>
-          <div id="loreColors"></div>
-          <div id="lorePeriod9"></div>
+          <div style="font-size:0.74rem;line-height:1.55;color:var(--text-muted);display:flex;flex-direction:column;gap:3px;">
+            <div id="loreElement"></div>
+            <div id="loreColors"></div>
+            <div id="lorePeriod9"></div>
+          </div>
+
+          <!-- Interactive Quick Furniture / Item Compatibility Checker -->
+          <div class="item-checker">
+            <div class="item-checker-head">
+              <span id="itemCheckerTitle">点选物品，秒查此方位能不能放：</span>
+            </div>
+            <div class="item-chips" id="itemChips"></div>
+            <div class="item-verdict-box" id="itemVerdictBox"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -1212,10 +2809,20 @@
             <div class="stat-lbl" id="statBadLbl">需静守避坑</div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="cta-primary" style="height:40px;font-size:0.82rem;" id="goTagRoomBtn">去罗盘标记房间</button>
-          <button type="button" class="top-pill" style="height:40px;padding:0 14px;" id="copyReportBtn">复制报告</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="cta-primary" style="height:40px;font-size:0.82rem;flex:1;min-width:130px;" id="goTagRoomBtn">去罗盘标记房间</button>
+          <button type="button" class="top-pill" style="height:40px;padding:0 12px;" id="demoHomeBtn">示例户型</button>
+          <button type="button" class="top-pill" style="height:40px;padding:0 12px;" id="copyReportBtn">复制报告</button>
         </div>
+      </section>
+
+      <!-- Interactive 3x3 Nine-Palace Floorplan Grid -->
+      <section class="grid-card">
+        <div class="grid-head">
+          <strong class="serif" style="font-size:0.9rem;color:var(--text-primary);" id="gridTitle">九宫户型交互盘（点任意宫位标记）</strong>
+          <span style="font-size:0.7rem;color:var(--text-muted);" id="gridHint">上北下南</span>
+        </div>
+        <div class="nine-grid" id="nineGrid"></div>
       </section>
 
       <section class="room-list" id="roomList"></section>
@@ -1225,20 +2832,41 @@
     <main class="view" id="viewGuide">
       <div class="lichun-note" id="lichunNote"></div>
 
-      <section class="center-palace">
+      <!-- Interactive 2027 Goal Scenario Matcher -->
+      <section class="scenario-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <strong class="serif" style="font-size:0.95rem;color:var(--text-primary);" id="centerTitle"></strong>
-          <span class="sem-pill good" id="centerBadge"></span>
+          <strong class="serif" style="font-size:0.92rem;color:var(--text-primary);" id="scenarioTitle">2027 你最想先搞定哪件事？</strong>
+          <span style="font-size:0.71rem;color:var(--sem-good);font-weight:600;" id="guideProgressText">已布置 0/8</span>
         </div>
-        <p style="margin:0;font-size:0.79rem;line-height:1.55;color:var(--text-secondary);" id="centerDesc"></p>
-        <div class="split-advice">
-          <div class="advice-col">
-            <span class="advice-label" id="centerDoLbl">宜这样做</span>
-            <span class="advice-body" id="centerDo"></span>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="guideProgressBar"></div></div>
+        <div class="scenario-pills" id="scenarioPills"></div>
+        <div class="scenario-result" id="scenarioResult"></div>
+      </section>
+
+      <section class="guide-acc-card" id="centerAccCard">
+        <button type="button" class="guide-acc-trigger" id="centerAccTrigger">
+          <div class="guide-acc-left">
+            <span class="guide-acc-num good">9</span>
+            <div class="guide-acc-meta">
+              <span class="guide-acc-title" id="centerTitle">中宫 · 九紫右弼星</span>
+              <span class="guide-acc-sub" id="centerDesc"></span>
+            </div>
           </div>
-          <div class="advice-col dont">
-            <span class="advice-label" id="centerDontLbl">忌这样做</span>
-            <span class="advice-body" id="centerDont"></span>
+          <div class="guide-acc-right">
+            <span class="sem-pill good" id="centerBadge"></span>
+            <span class="guide-chev">▾</span>
+          </div>
+        </button>
+        <div class="guide-acc-body">
+          <div class="split-advice">
+            <div class="advice-col">
+              <span class="advice-label" id="centerDoLbl">宜这样做</span>
+              <span class="advice-body" id="centerDo"></span>
+            </div>
+            <div class="advice-col dont">
+              <span class="advice-label" id="centerDontLbl">忌这样做</span>
+              <span class="advice-body" id="centerDont"></span>
+            </div>
           </div>
         </div>
       </section>
@@ -1257,16 +2885,16 @@
   <nav class="bottom-nav" aria-label="主导航">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="compass">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
         <span id="navCompass">测方位</span>
       </button>
       <button type="button" class="nav-btn" data-tab="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
         <span id="navHome">我家记录</span>
         <span class="nav-count" id="homeCount">0</span>
       </button>
       <button type="button" class="nav-btn" data-tab="guide">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
         <span id="navGuide">2027 指南</span>
       </button>
     </div>
@@ -1481,9 +3109,9 @@
       ];
 
       const GOAL_ICONS = {
-        SE: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="0.5"/></svg>',
-        S: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7a3 3 0 0 1 3 3v10a2 2 0 0 0-2-2H2z"/><path d="M22 6h-7a3 3 0 0 0-3 3v10a2 2 0 0 1 2-2h8z"/></svg>',
-        NW: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg>',
+        SE: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        S: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+        NW: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-2.2 3-2.8 6.4 0 10.5C14.8 10.4 14.2 7 12 4z"/><path d="M12 14.5C9 12.5 5.6 12.2 4 14.5c2.2 2.4 5.2 2.8 8 0z"/><path d="M12 14.5c3-2 6.4-2.3 8 0-2.2 2.4-5.2 2.8-8 0z"/><path d="M7.5 8.5c-.6 2.5.4 4.8 4.5 6"/><path d="M16.5 8.5c.6 2.5-.4 4.8-4.5 6"/></svg>',
         N: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
         W: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
       };
@@ -1497,7 +3125,7 @@
       ];
 
       const THEME_ORDER = ['porcelain', 'celadon', 'sandstone'];
-      const THEME_META_COLOR = { porcelain: '#f5f2ec', celadon: '#ebf2f0', sandstone: '#f3f4f6' };
+      const THEME_META_COLOR = { porcelain: '#efe6d8', celadon: '#e5eeeb', sandstone: '#eceff4' };
 
       const ROOM_PRESETS = {
         zh: ['大门', '客厅', '主卧', '书桌', '次卧', '厨房', '阳台', '床头'],
@@ -1534,10 +3162,10 @@
           goTagRoom: '去罗盘标记房间',
           copyReport: '复制报告',
           emptyHome: '还没有记录房间。<br/>站到客厅中央，手机对准大门、主卧或书桌，点击书签图标记下来，这里会自动整理成你的 2027 专属居家布局清单。',
-          lichunNote: '<strong>生效时间：</strong>2027 丁未年流年飞星自 <strong>2027 年 2 月 4 日 09:46 立春</strong>起生效。今年流年盘与下元九运运盘完全重叠（双星叠临），吉者更吉、凶者更需静守。',
+          lichunNote: '2027 丁未年 · <strong>2月4日 09:46 立春</strong>生效（与九运双星叠临，点任意方位展开详情）',
           centerTitle: '中宫（屋宅正中央）· 九紫右弼星 (#9)',
           centerBadge: '九运第一大吉',
-          centerDesc: '2027 双九叠临中宫，为下元九运（2024–2043）当旺第一大吉星，主喜庆、旺财、名气与晋升（五行属火）。',
+          centerDesc: '九运当旺第一大吉 · 主喜庆旺财晋升',
           centerDo: '保持客厅中央明亮开阔常走动；宜绿植、暖光灯或红/紫色点缀（木生火、火助火）。',
           centerDont: '忌昏暗堆杂物；忌摆放大型鱼缸、流动水景或大面积黑蓝色（水克火）。',
           filterAll: '全部八方 (8)',
@@ -1592,10 +3220,10 @@
           goTagRoom: 'Tag a Room',
           copyReport: 'Copy',
           emptyHome: 'No rooms saved yet.<br/>Stand in your living room center, face your door, bedroom, or desk, and tap the bookmark button to build your 2027 checklist.',
-          lichunNote: '<strong>Effective Date:</strong> 2027 Flying Stars take effect from <strong>Li Chun (Feb 4, 2027, 09:46 GMT+8)</strong>. Annual and Period 9 stars overlap identically in 2027.',
+          lichunNote: '2027 Fire Goat · Effective <strong>Feb 4, 2027 (Li Chun)</strong> · Tap any palace to expand',
           centerTitle: 'Center Palace · #9 Purple Joy Star',
           centerBadge: 'Top Period 9 Star',
-          centerDesc: 'Double #9 sits in the center for 2027 — the #1 prosperous star of Period 9 (2024–2043) for joy, wealth, and recognition (Fire element).',
+          centerDesc: '#1 Period 9 star · Joy, wealth & recognition',
           centerDo: 'Keep the center of your home bright, open, and active; add plants, warm light, or red/purple accents.',
           centerDont: 'Avoid dark clutter, large aquariums, water features, or heavy blue/black decor (Water clashes Fire).',
           filterAll: 'All 8',
@@ -1625,6 +3253,132 @@
 
       const ROOMS_KEY = 'fs2027_rooms_v2';
       const THEME_KEY = 'fs2027_theme_v5_light';
+      const CHECKED_KEY = 'fs2027_checked_v1';
+
+      const QUICK_ITEMS = [
+        { id: 'plant', zh: '绿植', en: 'Plants' },
+        { id: 'water', zh: '鱼缸水景', en: 'Aquarium' },
+        { id: 'desk',  zh: '书桌/床', en: 'Desk / Bed' },
+        { id: 'lamp',  zh: '暖光灯', en: 'Warm Lamp' },
+        { id: 'metal', zh: '铜器/金属', en: 'Brass / Metal' },
+        { id: 'reno',  zh: '装修动土', en: 'Renovation' }
+      ];
+
+      function evalItemInSector(itemId, sectorId, lang) {
+        const rules = {
+          N: {
+            plant: ['warn', '正北 #5 五黄属土，忌繁茂杂乱，不建议摆大型绿植。', 'North #5 is Earth; avoid cluttered large plants here.'],
+            water: ['warn', '正北宜静不宜动，流动鱼缸会惊动五黄大凶位，不建议摆放。', 'Keep North still; avoid moving water/aquariums that activate #5.'],
+            desk:  ['warn', '若书桌/床落在正北，保持整洁安静，旁边放铜葫芦或浅灰白床品化解。', 'If your desk/bed is in North, keep it calm and add brass or white/silver accents.'],
+            lamp:  ['bad',  '❌ 忌强光暖灯！五黄属土，火生土会助长凶星煞气。', 'Avoid strong warm/red lamps — Fire feeds #5 Earth affliction.'],
+            metal: ['good', '✅ 极佳化解！金泄土气，铜葫芦、六帝钱或银白金属摆件最适合正北。', 'Ideal remedy! Metal drains #5 Earth — brass gourd or white/silver works best.'],
+            reno:  ['bad',  '❌ 全年第一动土禁区！2027 双五黄叠临正北，严禁敲打钻孔。', 'Strict No-Renovation zone! Double #5 in North forbids drilling/digging.']
+          },
+          NE: {
+            plant: ['bad',  '❌ 忌大型绿植/仙人掌！东北 #3 是非星属木，再放植物会助旺口舌摩擦。', 'Avoid tall plants or cacti — Wood fuels #3 Quarrelsome Star.'],
+            water: ['bad',  '❌ 忌鱼缸水景！水生木会直接催旺三碧是非星，易招误会争执。', 'Avoid aquariums — Water feeds #3 Wood friction.'],
+            desk:  ['warn', '书桌或客厅在东北时，可添暖色调抱枕或柔和台灯，沟通多留余地。', 'Add warm pink/red accents or soft lighting to ease friction.'],
+            lamp:  ['good', '✅ 推荐！东北 #3 属木，用暖光小夜灯（火泄木）能有效柔和口舌是非。', 'Great choice! A soft warm lamp (Fire) gently drains #3 Wood.'],
+            metal: ['warn', '东北兼临岁破，优先用柔和暖灯与粉红色化解比尖锐金属更稳妥。', 'Warm red/pink lighting is gentler and safer here than sharp metal.'],
+            reno:  ['bad',  '❌ 忌动土！东北为 2027 岁破位，严禁敲墙钻孔施工。', 'Avoid renovations — Northeast is the 2027 Year Breaker (Sui Po).']
+          },
+          E: {
+            plant: ['warn', '普通小绿植尚可，但正东 #7 破军属金，优先用水系/蓝灰色调泄金气。', 'Small plants are neutral; blue/black/still water works better to calm #7.'],
+            water: ['good', '✅ 推荐静水！正东 #7 属金，水泄金气，蓝黑色摆件或清水花瓶有助化解漏财。', 'Helpful! Still water or blue/black decor drains #7 Metal energy.'],
+            desk:  ['warn', '办公或门窗在正东，注意门锁安全、文件备份，配色多用蓝/黑/浅灰。', 'Check locks and backups; favor blue, black, or cool gray tones.'],
+            lamp:  ['warn', '保持正常柔和照明即可，避免刺眼红光或堆放尖锐金属器物。', 'Keep lighting soft; avoid sharp metal clutter.'],
+            metal: ['bad',  '❌ 忌堆放尖锐金属或剪刀工具！正东 #7 本身属金，金重易引发破损磕碰。', 'Avoid sharp metal clutter — extra Metal intensifies #7 Star.'],
+            reno:  ['warn', '非三大禁区，但 #7 破军主破损，动工需注意防磕碰与物品收纳。', 'Exercise caution with tools and valuables if doing minor work here.']
+          },
+          SE: {
+            plant: ['bad',  '❌ 忌放高大发财树或茂密绿植！东南 #8 正财属土，木克土反而压制财运。', 'Avoid tall lush plants — Wood clashes with #8 Earth wealth star.'],
+            water: ['warn', '东南属土，大鱼缸易土克水显浑浊，催财优先用暖光灯、黄水晶或陶瓷。', 'Prefer citrine, ceramics, or warm light over large aquariums here.'],
+            desk:  ['good', '✅ 非常合适！东南为 2027 正财位，在此办公或常走动有助稳健收入与储蓄。', 'Great spot for work or daily activity to support steady 2027 wealth.'],
+            lamp:  ['good', '✅ 强力催旺！火生土，在东南放一盏暖光台灯保持明亮，最利八白正财。', 'Excellent booster! Warm light (Fire) nourishes #8 Earth wealth.'],
+            metal: ['warn', '少量金属无妨，但过多金属会泄土气，建议以米黄/陶瓷/暖光为主。', 'Keep metal minimal so it does not drain #8 Earth; use ceramics/warm tones.'],
+            reno:  ['good', '✅ 2027 吉位可正常整理焕新，保持明亮整洁不要堆垃圾即可。', 'Safe to refresh and tidy; keep bright and free of clutter.']
+          },
+          S: {
+            plant: ['good', '✅ 极佳催旺！正南 #4 文昌属木，水养 4 支富贵竹或常绿盆栽最利考试灵感。', 'Top booster! 4 stalks of lucky bamboo or fresh greenery activate #4 Academic Star.'],
+            water: ['good', '✅ 推荐清雅水培！水生木，干净的水培绿植或蓝/绿文具能助旺文昌。', 'Great! Clean water-grown plants (Water feeds Wood) boost #4.'],
+            desk:  ['good', '✅ 2027 第一书桌位！极利学业考试、创意写作、策划与文职晋升。', '#1 desk placement for 2027 — ideal for study, exams, and career writing.'],
+            lamp:  ['warn', '正常护眼台灯没问题，避免大面积刺眼大红装饰（火过旺会泄木气）。', 'Normal study light is fine; avoid excessive bright red decor.'],
+            metal: ['bad',  '❌ 忌堆放过多尖锐金属摆件！金克木会削弱四绿文昌星的文思灵气。', 'Avoid heavy or sharp metal clutter — Metal cuts #4 Wood energy.'],
+            reno:  ['good', '✅ 吉位可安心布置书房、换书桌或轻装焕新。', 'Safe to refresh or upgrade your study space here.']
+          },
+          SW: {
+            plant: ['warn', '普通小盆栽即可，西南 #6 属金且临太岁，整体宜端庄整洁、少折腾。', 'Keep plants minimal; favor calm, dignified ceramic or white-gold styling.'],
+            water: ['warn', '西南兼临太岁宜静，不建议摆放大型流动水景或频繁换水折腾。', 'Keep Southwest still for Tai Sui; avoid noisy water features.'],
+            desk:  ['good', '✅ 适合职场管理层办公，利贵人与执行力，但桌面保持整洁忌敲打。', 'Supports leadership and authority — keep tidy and avoid noisy impacts.'],
+            lamp:  ['bad',  '❌ 忌大面积红紫暖光或高温发热电器！火克金会压制六白权力星。', 'Avoid heavy red/purple lighting or high-heat appliances (Fire melts #6 Metal).'],
+            metal: ['good', '✅ 宜陶瓷、玉石、白金色系饰品（土生金、金助金），稳固贵人运。', 'Ceramics, jade, and white-gold accents nicely support #6 Metal.'],
+            reno:  ['bad',  '❌ 严禁动土！西南为 2027 太岁位（太岁头上不可动土），忌钻孔装修。', 'Strict No-Renovation zone — Southwest hosts the 2027 Grand Duke (Tai Sui).']
+          },
+          W: {
+            plant: ['warn', '正西 #2 病符且临三煞，潮湿泥土易滋生病气，不建议多放水土盆栽。', 'Avoid damp potted soil here; keep West dry, airy, and clean.'],
+            water: ['bad',  '❌ 忌潮湿积水与鱼缸！正西兼临三煞与病符，潮湿最易影响睡眠与健康。', 'Avoid dampness or aquariums — keep #2 Illness + Three Killings dry.'],
+            desk:  ['warn', '若卧室或床在正西，务必保持通风除湿，床头放铜葫芦、换白/浅灰床品。', 'If sleeping in West, ventilate/dehumidify well and add brass or white/silver.'],
+            lamp:  ['bad',  '❌ 忌大红/暖黄强光灯！二黑病符属土，火生土会加重病符煞气。', 'Avoid red, purple, or strong warm yellow lamps (Fire feeds #2 Earth).'],
+            metal: ['good', '✅ 最佳化解！金泄土气，铜葫芦、白/银/金属元素最能卸掉病符与三煞。', 'Best remedy! Brass gourd and white/silver metal drain #2 Earth affliction.'],
+            reno:  ['bad',  '❌ 严禁动土！正西为 2027 三煞位 + 二黑病符叠临，切忌施工敲打。', 'Strict No-Renovation zone — West has both #2 Illness Star and Three Killings.']
+          },
+          NW: {
+            plant: ['good', '✅ 宜鲜花水培！西北 #1 桃花贵人属水，清水插鲜花最旺人缘与良缘（枯萎即换）。', 'Fresh flowers in clear water activate #1 Peach Blossom & Future Prosperity.'],
+            water: ['good', '✅ 极佳催旺！一白属水，洁净水景、鲜花或白/金/蓝色系都能催旺贵人运。', 'Excellent! Clean water, fresh flowers, or white/gold/blue boosts #1 Water.'],
+            desk:  ['good', '✅ 2027 九运未来生气大吉位！极适合做客厅、卧室或办公谈判区。', 'Top auspicious palace for 2027 — great for living, sleeping, or networking.'],
+            lamp:  ['good', '✅ 保持明亮通透即可，白光或柔和中性光都很契合西北一白星。', 'Bright, clean lighting keeps this auspicious sector vibrant.'],
+            metal: ['good', '✅ 推荐！金生水，白色、金色或精致金属摆件能持续生旺一白贵人星。', 'Great booster! Metal generates Water, empowering #1 Star.'],
+            reno:  ['good', '✅ 2027 大吉位，可安心整理布置，但忌堆放厚重土黄色杂物（土克水）。', 'Safe to refresh; just avoid heavy brown/yellow stoneware (Earth blocks Water).']
+          }
+        };
+        const r = (rules[sectorId] && rules[sectorId][itemId]) || ['warn', '保持整洁明亮即可。', 'Keep tidy and bright.'];
+        return { sem: r[0], text: lang === 'zh' ? r[1] : r[2] };
+      }
+
+      const SCENARIOS = [
+        {
+          id: 'wealth', zh: '旺财存钱', en: 'Wealth',
+          sectors: ['SE'],
+          titleZh: '2027 招财重点：中宫 #9 九紫 + 东南 #8 正财',
+          titleEn: '2027 Wealth Focus: Center #9 + SE #8',
+          descZh: '今年中宫双九紫是九运第一大财星，东南八白稳守本职收入。先把客厅正中央收拾明亮开阔，再在东南放一盏暖光台灯或黄水晶（忌放高大绿植）。',
+          descEn: 'Center #9 is the top Period 9 wealth star, while SE #8 supports steady savings. Brighten your home center and place a warm lamp or citrine in the Southeast.'
+        },
+        {
+          id: 'career', zh: '考试升职', en: 'Study & Career',
+          sectors: ['S', 'SW'],
+          titleZh: '2027 学业升职重点：正南 #4 文昌 + 西南 #6 权力',
+          titleEn: '2027 Study & Career: South #4 + SW #6',
+          descZh: '书桌首选移到正南文昌位，放 4 支水养富贵竹最提灵感；职场冲管理岗可把西南收拾端庄整洁（忌动土与大红暖灯）。',
+          descEn: 'Place your desk in the South with 4 stalks of lucky bamboo for exams/focus; keep Southwest dignified and tidy for leadership authority.'
+        },
+        {
+          id: 'love', zh: '脱单贵人', en: 'Love & Network',
+          sectors: ['NW'],
+          titleZh: '2027 桃花贵人重点：西北 #1 贪狼星',
+          titleEn: '2027 Romance & Allies: Northwest #1',
+          descZh: '西北一白既是桃花位也是九运未来生气位！在西北放一瓶清水鲜花，或选用白/金/蓝色饰品，记得花枯萎前及时更换。',
+          descEn: 'Northwest #1 brings romance, mentors, and future prosperity. Display fresh flowers in clear water and replace them before they wilt.'
+        },
+        {
+          id: 'health', zh: '全家安康', en: 'Health & Peace',
+          sectors: ['W', 'N'],
+          titleZh: '2027 健康避煞重点：正西 #2 病符 + 正北 #5 五黄',
+          titleEn: '2027 Health Shield: West #2 + North #5',
+          descZh: '正西（二黑+三煞）与正北（双五黄）都要保持干燥、安静、整洁；最省心的通用化解法是各放一件铜葫芦或白/银灰色金属饰品泄土气。',
+          descEn: 'Keep West (#2 + Three Killings) and North (Double #5) dry, quiet, and tidy. Add brass gourds or white/silver metal accents to drain Earth afflictions.'
+        },
+        {
+          id: 'reno', zh: '今年要装修', en: 'Renovation',
+          sectors: ['N', 'SW', 'NE', 'W'],
+          titleZh: '2027 装修动土避坑：四大禁区切忌先动锤',
+          titleEn: '2027 Renovation Alert: 4 No-Dig Sectors',
+          descZh: '正北（五黄）、西南（太岁）、东北（岁破）、正西（三煞）在 2027 年均忌直接敲打钻孔。若全屋必须翻新，务必从正南、东南或西北吉位动工起锤。',
+          descEn: 'Avoid starting drilling/demolition in North (#5), SW (Tai Sui), NE (Sui Po), or West (Three Killings). Start necessary work from South, SE, or NW instead.'
+        }
+      ];
+
+      const NINE_PALACE_LAYOUT = ['NW', 'N', 'NE', 'W', 'C', 'E', 'SW', 'S', 'SE'];
 
       const state = {
         lang: 'zh',
@@ -1650,7 +3404,14 @@
         selectedPreset: '',
         dragging: false,
         dragStartPointerAngle: 0,
-        dragStartHeading: 0
+        dragStartHeading: 0,
+        soundEnabled: true,
+        lastSectorId: 'N',
+        selectedItemId: null,
+        selectedScenarioId: 'wealth',
+        checkedSectors: {},
+        pendingSaveSectorId: null,
+        expandedGuideId: null
       };
 
       try {
@@ -1661,6 +3422,11 @@
         }
         const savedTheme = localStorage.getItem(THEME_KEY);
         if (savedTheme && THEME_ORDER.includes(savedTheme)) state.theme = savedTheme;
+        const savedChecked = localStorage.getItem(CHECKED_KEY);
+        if (savedChecked) {
+          const parsedC = JSON.parse(savedChecked);
+          if (parsedC && typeof parsedC === 'object') state.checkedSectors = parsedC;
+        }
       } catch {}
 
       function persistRooms() {
@@ -1757,6 +3523,22 @@
         offsetSlider: document.getElementById('offsetSlider'),
         resetOffsetBtn: document.getElementById('resetOffsetBtn'),
         tuneDoneBtn: document.getElementById('tuneDoneBtn'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        alignRipple: document.getElementById('alignRipple'),
+        itemCheckerTitle: document.getElementById('itemCheckerTitle'),
+        itemChips: document.getElementById('itemChips'),
+        itemVerdictBox: document.getElementById('itemVerdictBox'),
+        demoHomeBtn: document.getElementById('demoHomeBtn'),
+        gridTitle: document.getElementById('gridTitle'),
+        gridHint: document.getElementById('gridHint'),
+        nineGrid: document.getElementById('nineGrid'),
+        scenarioTitle: document.getElementById('scenarioTitle'),
+        guideProgressText: document.getElementById('guideProgressText'),
+        guideProgressBar: document.getElementById('guideProgressBar'),
+        scenarioPills: document.getElementById('scenarioPills'),
+        scenarioResult: document.getElementById('scenarioResult'),
         toast: document.getElementById('toast')
       };
 
@@ -1782,6 +3564,94 @@
           if (h >= SECTORS[i].startAngle && h < SECTORS[i].endAngle) return SECTORS[i];
         }
         return SECTORS[0];
+      }
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!state.soundEnabled) return null;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch { return null; }
+      }
+
+      function playDetentTick() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1150, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.025);
+          gain.gain.setValueAtTime(0.055, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.03);
+        } catch {}
+      }
+
+      function playJadeChime() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          [528, 792].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const t0 = ctx.currentTime + idx * 0.06;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(0.065, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.58);
+          });
+        } catch {}
+      }
+
+      function triggerAlignRipple(colorVar) {
+        if (!el.alignRipple) return;
+        el.alignRipple.setAttribute('stroke', colorVar || 'var(--sem-good)');
+        el.alignRipple.classList.remove('ripple-active');
+        void el.alignRipple.offsetWidth;
+        el.alignRipple.classList.add('ripple-active');
+      }
+
+      function persistChecked() {
+        try { localStorage.setItem(CHECKED_KEY, JSON.stringify(state.checkedSectors)); } catch {}
+      }
+
+      function renderItemChecker(sectorId) {
+        el.itemCheckerTitle.textContent = state.lang === 'zh' ? '点选物品，秒查此方位能不能放：' : 'Tap an item to check compatibility here:';
+        el.itemChips.innerHTML = '';
+        QUICK_ITEMS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'item-chip' + (state.selectedItemId === item.id ? ' active' : '');
+          btn.textContent = state.lang === 'zh' ? item.zh : item.en;
+          btn.addEventListener('click', () => {
+            state.selectedItemId = state.selectedItemId === item.id ? null : item.id;
+            playDetentTick();
+            renderItemChecker(sectorId);
+          });
+          el.itemChips.appendChild(btn);
+        });
+        if (state.selectedItemId) {
+          const res = evalItemInSector(state.selectedItemId, sectorId, state.lang);
+          el.itemVerdictBox.className = `item-verdict-box show ${res.sem}`;
+          el.itemVerdictBox.textContent = res.text;
+        } else {
+          el.itemVerdictBox.className = 'item-verdict-box';
+          el.itemVerdictBox.textContent = '';
+        }
       }
 
       function showToast(msg) {
@@ -1841,7 +3711,7 @@
           el.chapterTicksLayer.appendChild(svgEl('line', {
             x1: p1.x.toFixed(2), y1: p1.y.toFixed(2),
             x2: p2.x.toFixed(2), y2: p2.y.toFixed(2),
-            stroke: deg === 0 ? 'var(--sem-bad)' : isCardinal ? 'var(--dial-tick-major)' : 'var(--dial-tick)',
+            stroke: (deg === 0 || deg === 180) ? 'var(--sem-bad)' : isCardinal ? 'var(--dial-tick-major)' : 'var(--dial-tick)',
             'stroke-width': isCardinal ? '1.8' : isInter ? '1.2' : '0.85',
             'stroke-linecap': 'round'
           }));
@@ -1874,24 +3744,29 @@
           }));
         }
 
-        // 4. Creative Signature: Orbiting Vermilion North Bead & Cardinal Micro-Ticks on Inner Ring (r=64)
-        const pNorthBead = polar(cx, cy, 64, 0);
-        el.dividersLayer.appendChild(svgEl('circle', {
-          cx: pNorthBead.x.toFixed(2), cy: pNorthBead.y.toFixed(2),
-          r: '3.2',
+        // 4. Luxury Signature: Crimson North Triangle & Cardinal Gold Micro-Arrows on Inner Ring (r=63)
+        el.dividersLayer.appendChild(svgEl('polygon', {
+          points: `${cx},${cy - 65.5} ${cx - 3.3},${cy - 60.5} ${cx + 3.3},${cy - 60.5}`,
           fill: 'var(--sem-bad)'
         }));
-        [90, 180, 270].forEach((deg) => {
-          const pDot = polar(cx, cy, 64, deg);
-          el.dividersLayer.appendChild(svgEl('circle', {
-            cx: pDot.x.toFixed(2), cy: pDot.y.toFixed(2),
-            r: '1.6',
-            fill: 'var(--dial-tick-major)',
-            opacity: '0.45'
-          }));
-        });
+        // East, South, West subtle champagne-bronze micro-arrows
+        el.dividersLayer.appendChild(svgEl('polygon', {
+          points: `${cx + 65},${cy} ${cx + 61},${cy - 2.4} ${cx + 61},${cy + 2.4}`,
+          fill: 'var(--dial-tick-major)',
+          opacity: '0.48'
+        }));
+        el.dividersLayer.appendChild(svgEl('polygon', {
+          points: `${cx},${cy + 65} ${cx - 2.4},${cy + 61} ${cx + 2.4},${cy + 61}`,
+          fill: 'var(--dial-tick-major)',
+          opacity: '0.48'
+        }));
+        el.dividersLayer.appendChild(svgEl('polygon', {
+          points: `${cx - 65},${cy} ${cx - 61},${cy - 2.4} ${cx - 61},${cy + 2.4}`,
+          fill: 'var(--dial-tick-major)',
+          opacity: '0.48'
+        }));
 
-        // 5. Spacious Editorial Typography per Sector (Clean Star Name + Crisp Semantic Sub-Label)
+        // 5. Golden-Ratio Editorial Typography per Sector (Balanced Elegance + Clarity)
         SECTORS.forEach((s) => {
           const pMain = polar(cx, cy, 130, s.centerAngle);
           const gMain = svgEl('g', {});
@@ -1902,11 +3777,11 @@
 
           const tName = svgEl('text', {
             x: pMain.x.toFixed(1),
-            y: (pMain.y - 6).toFixed(1),
+            y: (pMain.y - 7.5).toFixed(1),
             'text-anchor': 'middle',
             'dominant-baseline': 'middle',
             fill: 'var(--dial-text)',
-            'font-size': state.lang === 'zh' ? '16' : '12',
+            'font-size': state.lang === 'zh' ? '18.5' : '13.5',
             'font-weight': '600',
             class: 'serif'
           });
@@ -1914,13 +3789,13 @@
 
           const tVerdict = svgEl('text', {
             x: pMain.x.toFixed(1),
-            y: (pMain.y + 12).toFixed(1),
+            y: (pMain.y + 12.5).toFixed(1),
             'text-anchor': 'middle',
             'dominant-baseline': 'middle',
             fill: semVar(s.sem),
-            'font-size': '10',
+            'font-size': state.lang === 'zh' ? '11.5' : '10.5',
             'font-weight': '600',
-            'letter-spacing': '0.4'
+            'letter-spacing': '0.45'
           });
           tVerdict.textContent = state.lang === 'zh' ? `${s.verdictShortZh} · ${s.starNum}` : `${s.verdictShortEn} · ${s.starNum}`;
 
@@ -1930,16 +3805,17 @@
           labelNodes.push({ el: gMain, x: pMain.x, y: pMain.y });
           badgeNodes[s.id] = tName;
 
-          // Clean Direction Label inside Inner Sanctuary (r=77)
-          const pDir = polar(cx, cy, 77, s.centerAngle);
+          // Balanced Inner Sanctuary Direction Label (r=77.5 for crisp breathing room)
+          const pDir = polar(cx, cy, 77.5, s.centerAngle);
           const gDir = svgEl('g', {});
           const tDir = svgEl('text', {
             x: pDir.x.toFixed(1),
             y: pDir.y.toFixed(1),
             'text-anchor': 'middle',
             'dominant-baseline': 'middle',
-            fill: s.id === 'N' ? 'var(--sem-bad)' : 'var(--dial-text-dim)',
-            'font-size': '10',
+            fill: s.id === 'N' ? 'var(--sem-bad)' : 'var(--dial-text)',
+            opacity: s.id === 'N' ? '1' : '0.72',
+            'font-size': state.lang === 'zh' ? '11.5' : '10',
             'font-weight': s.id === 'N' ? '700' : '500'
           });
           tDir.textContent = state.lang === 'zh' ? s.shortDirZh : s.dirEn;
@@ -2045,13 +3921,20 @@
         el.verdictPill.className = `sem-pill ${s.sem}`;
         el.verdictRange.textContent = s.rangeLabel;
         el.verdictHeadline.textContent = state.lang === 'zh' ? s.plainTitleZh : s.plainTitleEn;
-        el.loreToggleBtn.textContent = `${state.lang === 'zh' ? s.starZh : s.starEn} · ${s.starNum} ${state.loreOpen ? '▴' : '▾'}`;
+        el.loreToggleBtn.textContent = state.loreOpen ? (state.lang === 'zh' ? '收起 ▴' : 'Hide ▴') : (state.lang === 'zh' ? '展开建议与速查 ▾' : 'Details & Items ▾');
         el.verdictSummary.textContent = state.lang === 'zh' ? s.summaryZh : s.summaryEn;
         el.doBody.textContent = state.lang === 'zh' ? s.doZh : s.doEn;
         el.dontBody.textContent = state.lang === 'zh' ? s.dontZh : s.dontEn;
         el.loreElement.textContent = state.lang === 'zh' ? s.elementZh : s.elementEn;
         el.loreColors.textContent = state.lang === 'zh' ? s.colorsZh : s.colorsEn;
         el.lorePeriod9.textContent = state.lang === 'zh' ? s.period9Zh : s.period9En;
+
+        if (state.lastSectorId !== s.id) {
+          state.lastSectorId = s.id;
+          playDetentTick();
+          if (navigator.vibrate) { try { navigator.vibrate(6); } catch {} }
+        }
+        renderItemChecker(s.id);
 
         // Guided turn banner
         if (state.targetSectorId) {
@@ -2066,7 +3949,9 @@
             el.turnBannerText.textContent = t.aligned(targetName);
             if (!state.wasAligned) {
               state.wasAligned = true;
-              if (navigator.vibrate) { try { navigator.vibrate(25); } catch {} }
+              playJadeChime();
+              triggerAlignRipple(semVar(target.sem));
+              if (navigator.vibrate) { try { navigator.vibrate([18, 35, 18]); } catch {} }
             }
           } else {
             state.wasAligned = false;
@@ -2116,41 +4001,98 @@
         return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
-      function renderHomeTab() {
-        const t = I18N[state.lang];
-        const total = state.rooms.length;
-        const goodCount = state.rooms.filter((r) => getSectorById(r.sectorId).isGood).length;
-        el.statTotal.textContent = String(total);
-        el.statGood.textContent = String(goodCount);
-        el.statBad.textContent = String(total - goodCount);
-        el.homeCount.textContent = String(total);
-        el.homeCount.classList.toggle('show', total > 0);
+      function renderNinePalaceGrid() {
+        el.gridTitle.textContent = state.lang === 'zh' ? '九宫户型交互盘（点任意宫位标记）' : 'Interactive 3×3 Floorplan (Tap any palace)';
+        el.gridHint.textContent = state.lang === 'zh' ? '上北下南' : 'North Up';
+        el.nineGrid.innerHTML = '';
 
-        if (total === 0) {
-          el.roomList.innerHTML = `<div class="empty-box">${t.emptyHome}</div>`;
+        NINE_PALACE_LAYOUT.forEach((pid) => {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          if (pid === 'C') {
+            cell.className = 'palace-cell center-cell';
+            cell.innerHTML = `
+              <span class="pc-dir">${state.lang === 'zh' ? '中宫' : 'Center'}</span>
+              <span class="pc-star serif">${state.lang === 'zh' ? '九紫 · 9' : '#9 Joy'}</span>
+              <span class="pc-sem good">${state.lang === 'zh' ? '九运第一吉' : 'Top Star'}</span>
+            `;
+            cell.addEventListener('click', () => {
+              playDetentTick();
+              switchTab('guide');
+              showToast(state.lang === 'zh' ? '中宫九紫为 2027 第一大吉星，保持明亮开阔' : 'Center #9 is the #1 star of 2027 — keep bright & open');
+            });
+          } else {
+            const s = getSectorById(pid);
+            const matchedRooms = state.rooms.filter((r) => r.sectorId === pid);
+            cell.className = 'palace-cell' + (matchedRooms.length ? ' has-room' : '');
+            const tagsHtml = matchedRooms.slice(0, 2).map((r) => `<span class="pc-tag">${escapeHtml(r.name)}</span>`).join('');
+            cell.innerHTML = `
+              <span class="pc-dir">${state.lang === 'zh' ? s.fullZh : s.dirEn}</span>
+              <span class="pc-star serif">${state.lang === 'zh' ? s.shortZh : s.shortEn}</span>
+              <span class="pc-sem ${s.sem}">${state.lang === 'zh' ? `${s.verdictShortZh}·${s.starNum}` : `${s.verdictShortEn}·${s.starNum}`}</span>
+              ${tagsHtml ? `<div class="pc-tags">${tagsHtml}</div>` : ''}
+            `;
+            cell.addEventListener('click', () => {
+              playDetentTick();
+              openSaveModalForSector(pid);
+            });
+          }
+          el.nineGrid.appendChild(cell);
+        });
+      }
+
+      function renderHomeTab() {
+        const goodCount = state.rooms.filter((r) => getSectorById(r.sectorId).isGood).length;
+        const badCount = state.rooms.length - goodCount;
+        el.statTotal.textContent = String(state.rooms.length);
+        el.statGood.textContent = String(goodCount);
+        el.statBad.textContent = String(badCount);
+        el.homeCount.textContent = String(state.rooms.length);
+        el.homeCount.classList.toggle('show', state.rooms.length > 0);
+        el.demoHomeBtn.textContent = state.lang === 'zh' ? '示例户型' : 'Sample Home';
+
+        renderNinePalaceGrid();
+
+        el.roomList.innerHTML = '';
+        if (state.rooms.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-card';
+          empty.innerHTML = state.lang === 'zh'
+            ? '点上方任意「九宫格」直接标记房间，或点「示例户型」一键体验完整布局清单。'
+            : 'Tap any palace in the 3×3 grid above to tag a room, or tap "Sample Home" to preview.';
+          el.roomList.appendChild(empty);
           return;
         }
 
-        el.roomList.innerHTML = '';
         state.rooms.forEach((room) => {
           const s = getSectorById(room.sectorId);
+          const isDone = Boolean(room.done);
           const item = document.createElement('div');
-          item.className = 'room-item';
+          item.className = 'room-item' + (isDone ? ' is-done' : '');
           item.innerHTML = `
             <div class="room-head">
               <div class="room-title">
                 <span>${escapeHtml(room.name)}</span>
                 <span class="sem-pill ${s.sem}">${state.lang === 'zh' ? s.verdictShortZh : s.verdictShortEn}</span>
               </div>
-              <button type="button" class="text-btn" data-del="${room.id}">${state.lang === 'zh' ? '删除' : 'Remove'}</button>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="check-pill ${isDone ? 'done' : ''}" data-toggle-done="${room.id}">${isDone ? (state.lang === 'zh' ? '✓ 已布置' : '✓ Done') : (state.lang === 'zh' ? '标记已布置' : 'Mark Done')}</button>
+                <button type="button" class="text-btn" data-del="${room.id}">${state.lang === 'zh' ? '删除' : 'Remove'}</button>
+              </div>
             </div>
             <div style="font-size:0.76rem;color:var(--accent-gold);font-weight:600;">
               ${room.heading}° · ${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn}) · #${s.starNum} ${s.starZh}` : `${s.fullEn} (${s.dirZh}) · #${s.starNum} ${s.starEn}`}
             </div>
-            <div style="font-size:0.78rem;line-height:1.5;color:var(--text-secondary);">
+            <div class="room-advice-txt" style="font-size:0.78rem;line-height:1.5;color:var(--text-secondary);">
               ${state.lang === 'zh' ? s.doZh : s.doEn}
             </div>
           `;
+          item.querySelector('[data-toggle-done]').addEventListener('click', () => {
+            room.done = !room.done;
+            if (room.done) playJadeChime(); else playDetentTick();
+            persistRooms();
+            renderHomeTab();
+          });
           item.querySelector('[data-del]').addEventListener('click', () => {
             state.rooms = state.rooms.filter((r) => r.id !== room.id);
             persistRooms();
@@ -2160,40 +4102,105 @@
         });
       }
 
+      function renderScenarioPicker() {
+        el.scenarioTitle.textContent = state.lang === 'zh' ? '2027 你最想先搞定哪件事？' : 'What is your top 2027 priority?';
+        const doneCount = SECTORS.filter((s) => state.checkedSectors[s.id]).length;
+        el.guideProgressText.textContent = state.lang === 'zh' ? `已布置 ${doneCount}/8` : `${doneCount}/8 Set Up`;
+        el.guideProgressBar.style.width = `${Math.round((doneCount / 8) * 100)}%`;
+
+        el.scenarioPills.innerHTML = '';
+        SCENARIOS.forEach((sc) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scenario-pill' + (state.selectedScenarioId === sc.id ? ' active' : '');
+          btn.textContent = state.lang === 'zh' ? sc.zh : sc.en;
+          btn.addEventListener('click', () => {
+            state.selectedScenarioId = sc.id;
+            playDetentTick();
+            renderScenarioPicker();
+          });
+          el.scenarioPills.appendChild(btn);
+        });
+
+        const activeSc = SCENARIOS.find((x) => x.id === state.selectedScenarioId) || SCENARIOS[0];
+        const primarySec = activeSc.sectors[0];
+        el.scenarioResult.innerHTML = `
+          <strong style="color:var(--accent-gold);">${state.lang === 'zh' ? activeSc.titleZh : activeSc.titleEn}</strong>
+          <span style="color:var(--text-secondary);">${state.lang === 'zh' ? activeSc.descZh : activeSc.descEn}</span>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px;">
+            <button type="button" class="locate-link" id="scenarioGoBtn">${state.lang === 'zh' ? '立即用罗盘找这个方位 →' : 'Locate on Compass →'}</button>
+          </div>
+        `;
+        const goBtn = document.getElementById('scenarioGoBtn');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => {
+            const target = getSectorById(primarySec);
+            state.targetSectorId = target.id;
+            state.wasAligned = false;
+            switchTab('compass');
+            if (!state.sensorActive) setManualHeading(target.centerAngle);
+            renderGoals();
+            renderReadout();
+          });
+        }
+      }
+
       function renderGuideTab() {
         const t = I18N[state.lang];
+        renderScenarioPicker();
         el.guideList.innerHTML = '';
         const list = SECTORS.filter((s) => (state.guideFilter === 'good' ? s.isGood : state.guideFilter === 'bad' ? !s.isGood : true));
         list.forEach((s) => {
+          const isChecked = Boolean(state.checkedSectors[s.id]);
+          const isOpen = state.expandedGuideId === s.id;
           const card = document.createElement('div');
-          card.className = 'guide-card';
+          card.className = 'guide-acc-card' + (isOpen ? ' open' : '');
           card.innerHTML = `
-            <div class="verdict-top">
-              <div class="verdict-left">
-                <div class="verdict-badges">
-                  <span class="sem-pill ${s.sem}">${state.lang === 'zh' ? s.verdictPillZh : s.verdictPillEn}</span>
-                  <span style="font-size:0.71rem;color:var(--text-muted);">${s.rangeLabel}</span>
+            <button type="button" class="guide-acc-trigger" data-acc="${s.id}">
+              <div class="guide-acc-left">
+                <span class="guide-acc-num ${s.sem}">${s.starNum}</span>
+                <div class="guide-acc-meta">
+                  <span class="guide-acc-title">${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn}) · ${s.starZh}` : `${s.fullEn} (${s.dirZh}) · ${s.starEn}`}</span>
+                  <span class="guide-acc-sub">${isChecked ? (state.lang === 'zh' ? '✓ 已布置 · ' : '✓ Done · ') : ''}${state.lang === 'zh' ? s.plainTitleZh.split(' · ')[1] || s.verdictShortZh : s.plainTitleEn.split(' · ')[1] || s.verdictShortEn} · ${s.rangeLabel}</span>
                 </div>
-                <div class="verdict-headline">${state.lang === 'zh' ? `${s.fullZh} (${s.dirEn}) · #${s.starNum} ${s.starZh}` : `${s.fullEn} (${s.dirZh}) · #${s.starNum} ${s.starEn}`}</div>
               </div>
-            </div>
-            <p class="verdict-summary">${state.lang === 'zh' ? s.period9Zh : s.period9En}</p>
-            <div class="split-advice">
-              <div class="advice-col">
-                <span class="advice-label">${t.doLabel}</span>
-                <span class="advice-body">${state.lang === 'zh' ? s.doZh : s.doEn}</span>
+              <div class="guide-acc-right">
+                <span class="sem-pill ${s.sem}">${state.lang === 'zh' ? s.verdictShortZh : s.verdictShortEn}</span>
+                <span class="guide-chev">▾</span>
               </div>
-              <div class="advice-col dont">
-                <span class="advice-label">${t.dontLabel}</span>
-                <span class="advice-body">${state.lang === 'zh' ? s.dontZh : s.dontEn}</span>
+            </button>
+            <div class="guide-acc-body">
+              <p class="verdict-summary" style="margin:0;">${state.lang === 'zh' ? s.period9Zh : s.period9En}</p>
+              <div class="split-advice">
+                <div class="advice-col">
+                  <span class="advice-label">${t.doLabel}</span>
+                  <span class="advice-body">${state.lang === 'zh' ? s.doZh : s.doEn}</span>
+                </div>
+                <div class="advice-col dont">
+                  <span class="advice-label">${t.dontLabel}</span>
+                  <span class="advice-body">${state.lang === 'zh' ? s.dontZh : s.dontEn}</span>
+                </div>
               </div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px;">
-              <span style="font-size:0.71rem;color:var(--text-muted);">${state.lang === 'zh' ? s.colorsZh : s.colorsEn}</span>
-              <button type="button" class="locate-link" data-loc="${s.id}">${t.locateBtn}</button>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                <button type="button" class="check-pill ${isChecked ? 'done' : ''}" data-chk="${s.id}">${isChecked ? (state.lang === 'zh' ? '✓ 已布置' : '✓ Done') : (state.lang === 'zh' ? '打卡已布置' : 'Mark Done')}</button>
+                <button type="button" class="locate-link" data-loc="${s.id}">${t.locateBtn}</button>
+              </div>
             </div>
           `;
-          card.querySelector('[data-loc]').addEventListener('click', () => {
+          card.querySelector('[data-acc]').addEventListener('click', () => {
+            state.expandedGuideId = state.expandedGuideId === s.id ? null : s.id;
+            playDetentTick();
+            renderGuideTab();
+          });
+          card.querySelector('[data-chk]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.checkedSectors[s.id] = !state.checkedSectors[s.id];
+            if (state.checkedSectors[s.id]) playJadeChime(); else playDetentTick();
+            persistChecked();
+            renderGuideTab();
+          });
+          card.querySelector('[data-loc]').addEventListener('click', (e) => {
+            e.stopPropagation();
             state.targetSectorId = s.id;
             state.wasAligned = false;
             switchTab('compass');
@@ -2456,9 +4463,20 @@
       el.compassWrap.addEventListener('pointerup', endDrag);
       el.compassWrap.addEventListener('pointercancel', endDrag);
 
+      function openSaveModalForSector(sectorId) {
+        const s = getSectorById(sectorId);
+        state.pendingSaveSectorId = s.id;
+        openSaveModalWith(s.centerAngle, s);
+      }
+
       function openSaveModal() {
+        state.pendingSaveSectorId = null;
         const heading = Math.round(getEffectiveHeading()) % 360;
         const s = getSectorForHeading(heading);
+        openSaveModalWith(heading, s);
+      }
+
+      function openSaveModalWith(heading, s) {
         el.savePreview.innerHTML =
           state.lang === 'zh'
             ? `当前正前方：<strong>${heading}° ${s.fullZh} (${s.dirEn})</strong> · ${s.starZh}（${s.verdictShortZh}）`
@@ -2492,6 +4510,29 @@
       el.saveRoomBtn.addEventListener('click', openSaveModal);
       el.tuneBtn.addEventListener('click', () => openModal('tuneModal'));
       el.helpBtn.addEventListener('click', () => openModal('helpModal'));
+      el.soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.soundIconOn.style.display = state.soundEnabled ? '' : 'none';
+        el.soundIconOff.style.display = state.soundEnabled ? 'none' : '';
+        if (state.soundEnabled) playDetentTick();
+        showToast(state.soundEnabled
+          ? (state.lang === 'zh' ? '已开启玉磬与刻度音效' : 'Compass sound enabled')
+          : (state.lang === 'zh' ? '已静音' : 'Sound muted'));
+      });
+      el.demoHomeBtn.addEventListener('click', () => {
+        const isZh = state.lang === 'zh';
+        state.rooms = [
+          { id: Date.now() + 1, name: isZh ? '大门' : 'Main Door', heading: 135, sectorId: 'SE', done: false },
+          { id: Date.now() + 2, name: isZh ? '书桌' : 'Study Desk', heading: 180, sectorId: 'S', done: true },
+          { id: Date.now() + 3, name: isZh ? '主卧' : 'Master Bed', heading: 315, sectorId: 'NW', done: false },
+          { id: Date.now() + 4, name: isZh ? '厨房/储物' : 'Kitchen', heading: 0, sectorId: 'N', done: false },
+          { id: Date.now() + 5, name: isZh ? '次卧' : 'Bedroom 2', heading: 270, sectorId: 'W', done: false }
+        ];
+        persistRooms();
+        playJadeChime();
+        renderHomeTab();
+        showToast(isZh ? '已载入示例户型，可点击九宫格自由修改' : 'Sample home loaded — tap any palace to edit');
+      });
 
       el.themeBtn.addEventListener('click', () => {
         const nextIdx = (THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length;
@@ -2507,11 +4548,23 @@
         updateLanguageUI();
       });
 
-      el.loreToggleBtn.addEventListener('click', () => {
+      const toggleVerdictDrawer = () => {
         state.loreOpen = !state.loreOpen;
         el.loreDrawer.classList.toggle('open', state.loreOpen);
+        playDetentTick();
         renderReadout();
-      });
+      };
+      el.loreToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleVerdictDrawer(); });
+      const verdictHeadClick = document.getElementById('verdictHeadClick');
+      if (verdictHeadClick) verdictHeadClick.addEventListener('click', toggleVerdictDrawer);
+      const centerAccTrigger = document.getElementById('centerAccTrigger');
+      const centerAccCard = document.getElementById('centerAccCard');
+      if (centerAccTrigger && centerAccCard) {
+        centerAccTrigger.addEventListener('click', () => {
+          centerAccCard.classList.toggle('open');
+          playDetentTick();
+        });
+      }
 
       el.turnClearBtn.addEventListener('click', () => {
         state.targetSectorId = null;
@@ -2540,9 +4593,11 @@
 
       el.confirmSaveBtn.addEventListener('click', () => {
         const name = el.roomNameInput.value.trim() || state.selectedPreset || (state.lang === 'zh' ? '我的区域' : 'My Spot');
-        const heading = Math.round(getEffectiveHeading()) % 360;
-        const s = getSectorForHeading(heading);
-        state.rooms.unshift({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, name, heading, sectorId: s.id });
+        const s = state.pendingSaveSectorId ? getSectorById(state.pendingSaveSectorId) : getSectorForHeading(getEffectiveHeading());
+        const heading = state.pendingSaveSectorId ? s.centerAngle : (Math.round(getEffectiveHeading()) % 360);
+        state.rooms.unshift({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, name, heading, sectorId: s.id, done: false });
+        state.pendingSaveSectorId = null;
+        playJadeChime();
         persistRooms();
         renderHomeTab();
         closeModal('saveModal');
